@@ -623,7 +623,7 @@ export function buildRankingsAndBrandPages(db) {
         <h2>5. 机场基本介绍与定位分析</h2>
         <p>${esc(a.description)}</p>
         ${deep ? `<p>${esc(deep.positioning)}</p>` : ""}
-        <p>${a.coupon ? `当前参考可用优惠码：<code>${esc(a.coupon)}</code>。` : ""}直达入口：<a href="${esc(affLink)}" target="_blank" rel="noopener noreferrer nofollow">${esc(affLink)}</a>（含本站推广追踪参数，价格与本站无利益加价）。</p>
+        <p>${a.coupon ? `当前参考可用优惠码：<code>${esc(a.coupon)}</code>。` : ""}直达入口：<a class="btn btn-primary btn-sm" href="${esc(affLink)}" target="_blank" rel="noopener noreferrer nofollow">立刻前往${esc(a.name.replace(/\s+[A-Za-z]+$/, ""))}</a> <span style="font-size:0.86rem;color:var(--muted)">（含本站推广追踪参数，价格与本站无利益加价）</span></p>
 
         <h2>6. 套餐价格表与定量成本拆解</h2>
         <div class="table-wrap">
