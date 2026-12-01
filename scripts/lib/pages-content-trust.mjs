@@ -1,126 +1,19 @@
 import { SITE, esc, rel, canonicalUrl, renderPager, renderRelatedBox } from "./layout.mjs";
+import { TUTORIALS_30 } from "./catalog/tutorials-30.mjs";
+import { ARTICLES_PART_1 } from "./catalog/articles-part1.mjs";
+import { ARTICLES_PART_2 } from "./catalog/articles-part2.mjs";
+import { ARTICLES_PART_3 } from "./catalog/articles-part3.mjs";
+import { ARTICLES_PART_4 } from "./catalog/articles-part4.mjs";
 
 export function buildContentAndTrustPages(db) {
   const pages = [];
   const pubDate = db.metadata.lastUpdated;
 
   // =========================================================
-  // 1. GUIDES (Index + 4 OS Tutorials)
+  // 1. GUIDES (Index + 30 Tutorials)
   // =========================================================
-  const osGuides = [
-    {
-      slug: "windows",
-      title: "Windows VPN 与代理客户端使用教程：安装、分流与排错 | jichangt.blog",
-      h1: "Windows 端配置与分流使用教程",
-      desc: "Windows 10/11 使用商业 VPN 客户端或通用代理客户端的完整指南：系统代理与 TUN 模式切换、分流规则与防火墙排查。",
-      kw: "Windows梯子教程,Windows VPN设置,Clash Verge TUN模式",
-      summary: "Windows 桌面端的核心差异在于「官方专属 VPN 客户端」与「第三方多协议内核客户端（如 Clash Verge Rev / v2rayN）」。理解系统代理与虚拟网卡 TUN 模式的边界，能解决 90% 的终端、游戏或桌面应用不走代理问题。",
-      sections: [
-        {
-          h2: "一、区分两类客户端：通用代理客户端 vs 自研客户端",
-          p: "绝大多数机场节点（如微风网络、飞猫云、隐形人、闪跃、全球云等）都提供标准订阅链接，在 Windows 上推荐下载开源通用客户端 Clash Verge Rev 或 v2rayN 导入订阅即可使用；部分提供自研集成客户端的服务（如浪网 WaveNet）可直接登录软件使用，但闭源软件建议谨慎核查来源。"
-        },
-        {
-          h2: "二、系统代理与 TUN 模式的正确切换时机",
-          p: "浏览网页时，开启「系统代理（System Proxy）」即可让 Chrome、Edge 读取本地代理端口（常见为 7890 或 10808）；但命令行工具（git、npm、curl）、Docker、以及部分 UWP 应用并不遵循系统代理设置。此时应开启管理员权限下的「TUN 模式（虚拟网卡）」，将三层网络流量统一路由。"
-        },
-        {
-          h2: "三、Windows 常见连接故障排查 4 步法",
-          list: [
-            "核对本地系统时间：TLS/Trojan/VLESS 协议通常要求设备时间与标准 UTC 误差不超过 60 秒，建议开启 Windows 自动同步时间。",
-            "检查安全软件与多重代理冲突：同时开启两个 VPN 客户端、或浏览器残留旧的代理扩展（如 SwitchyOmega 冲突规则）会导致网页全部无法打开。",
-            "排查 DNS 污染与泄露：在规则分流中确保境外域名使用 DoH/远程 DNS 解析，避免本地运营商返回错误 IP。",
-            "验证出口连通性：确认不是订阅过期或节点端口在当地运营商网络被临时阻断。"
-          ]
-        }
-      ],
-      relatedGlossary: [
-        { label: "TUN 模式与系统代理有什么区别？", file: "glossary/tun-vs-system-proxy/index.html" },
-        { label: "DNS 泄露原理与分流规则基础", file: "glossary/dns-leak-and-routing/index.html" }
-      ]
-    },
-    {
-      slug: "android",
-      title: "Android VPN 与手机客户端配置教程：后台保活与规则分流 | jichangt.blog",
-      h1: "Android 端安装配置与保活教程",
-      desc: "安卓手机安装与配置 VPN/代理客户端指南：安装包校验、电池优化白名单、分应用代理（Per-App VPN）与常见问题排查。",
-      kw: "Android梯子教程,安卓VPN设置,安卓代理保活",
-      summary: "Android 系统基于系统 VpnService 接口统一管理加密通道，天然支持「分应用代理（Per-App VPN）」，同时也是最容易因国产 ROM 后台杀进程而出现断连的平台。",
-      sections: [
-        {
-          h2: "一、安全获取客户端：只从官方或开源发布页下载",
-          p: "Android 安装包（APK）切忌通过不明网盘或搜索引擎广告位下载，以免遇到植入恶意代码的二次打包软件。商业 VPN 应从 Google Play 或官网验证页下载；开源代理客户端（如 Clash Meta for Android、v2rayNG、sing-box）应核对 GitHub Releases 官方发布签名。"
-        },
-        {
-          h2: "二、必做的两项系统设置：分应用代理与后台保活",
-          list: [
-            "开启分应用代理（绕过模式/白名单）：让国内支付、银行、打车与外卖应用直连，既能减少延迟、避免风控弹窗，又能节省按流量计费机场的 GB 额度。",
-            "关闭电池优化限制：在系统「设置 → 应用管理 → 电池优化」中将客户端设为「无限制/允许后台高耗电」，并在最近任务卡片中锁定该应用，防止锁屏 5 分钟后被系统强杀。"
-          ]
-        },
-        {
-          h2: "三、移动网络（4G/5G）与 Wi-Fi 切换掉线处理",
-          p: "WireGuard 等无状态协议在 Wi-Fi 与蜂窝数据切换时通常可快速恢复；若使用基于长连接的 TCP 协议遇到卡死，可手动开关一次飞行模式或点击客户端内测速刷新连接。"
-        }
-      ],
-      relatedGlossary: [
-        { label: "机场节点倍率与实际流量消耗计算", file: "glossary/node-multiplier/index.html" },
-        { label: "DNS 泄露与分流规则配置基础", file: "glossary/dns-leak-and-routing/index.html" }
-      ]
-    },
-    {
-      slug: "ios",
-      title: "iOS / iPhone VPN 与客户端下载教程：外区 Apple ID 与配置 | jichangt.blog",
-      h1: "iOS 端获取应用与配置指南",
-      desc: "iPhone 与 iPad 使用 VPN 及 Shadowrocket/Stash/Surge 等客户端的安全指引：App Store 区域差异、账号安全与分流注意事项。",
-      kw: "iOS梯子教程,iPhone VPN教程,外区Apple ID注意事项",
-      summary: "由于中国大陆区 App Store 已下架绝大多数 VPN 与网络代理工具，iOS 用户通常需要使用海外区域（如美区、港区或日区）Apple ID 登录 App Store 下载官方客户端或 Shadowrocket 等工具。",
-      sections: [
-        {
-          h2: "一、Apple ID 安全红线：绝不在「iCloud 系统设置」登录他人共享账号",
-          p: "购买或借用第三方共享 Apple ID 时，最大的安全风险是误在系统「设置 → 顶部 Apple ID（iCloud）」登录，这会导致他人远程锁定设备（开启丢失模式勒索）或同步你的私密照片通讯录。正确做法是：仅在 App Store 右上角头像内退出并登录外区账号，或自行注册个人专属外区 Apple ID 并绑定双重认证。"
-        },
-        {
-          h2: "二、客户端选择：Shadowrocket / Stash 等规则工具",
-          p: "绝大多数按流量计费的机场订阅（VLESS / Trojan / Shadowsocks）在 iOS 端需使用外区 Apple ID 一次性购买 Shadowrocket、Stash 或 Quantumult X 等第三方规则工具，再复制机场控制台的一键订阅链接导入即可。若品牌提供独立封装客户端，也需从官网指引的合规渠道获取。"
-        },
-        {
-          h2: "三、iOS 端省电与规则分流建议",
-          p: "在通用工具中使用按域名/IP 规则分流（Rule 模式）比全局代理（Global）更省电且不会拖慢国内常用软件；开启「按需连接（Connect On Demand）」可在网络切换时自动重连。"
-        }
-      ],
-      relatedGlossary: [
-        { label: "TUN 虚拟网卡模式与系统代理对比", file: "glossary/tun-vs-system-proxy/index.html" },
-        { label: "DNS 泄露原理与分流规则配置基础", file: "glossary/dns-leak-and-routing/index.html" }
-      ]
-    },
-    {
-      slug: "macos",
-      title: "macOS VPN 与桌面代理设置教程：TUN 模式与终端变量 | jichangt.blog",
-      h1: "macOS 端客户端配置与终端代理教程",
-      desc: "MacBook（Apple Silicon 与 Intel）配置 VPN、增强模式以及 Terminal/zsh 命令行代理环境变量的完整步骤。",
-      kw: "macOS梯子教程,Mac VPN设置,终端代理配置",
-      summary: "macOS 是开发与设计群体使用频率最高的桌面系统之一。除了图形界面浏览器之外，Homebrew、Git、Python pip 与 Node.js 等命令行工具经常需要正确配置终端代理或开启增强（TUN）模式才能正常拉取依赖。",
-      sections: [
-        {
-          h2: "一、选择原生 Apple Silicon 客户端",
-          p: "使用 M1/M2/M3/M4 系列芯片的 Mac 用户，下载软件时优先选择「arm64 / Universal」版本，能大幅降低内存占用与发热。商业 VPN 均提供 macOS 通用包，开源代理客户端如 Clash Verge Rev、sing-box 与 Mihomo Party 也提供原生包。"
-        },
-        {
-          h2: "二、两种方式让 Terminal 终端走代理",
-          p: "方式 A：直接在客户端开启「增强模式 / TUN 模式」（首次需输入开机密码授权安装虚拟网卡驱动），开启后终端流量自动接管。方式 B：不开启全局 TUN 时，可在 ~/.zshrc 中添加临时快捷函数，按需在当前终端窗口注入代理变量（注意端口需与你的客户端一致）："
-        },
-        {
-          h2: "三、macOS 示例终端环境变量",
-          code: `export https_proxy=http://127.0.0.1:7890\nexport http_proxy=http://127.0.0.1:7890\nexport all_proxy=socks5://127.0.0.1:7890`
-        }
-      ],
-      relatedGlossary: [
-        { label: "TUN 模式与系统代理有什么区别？", file: "glossary/tun-vs-system-proxy/index.html" },
-        { label: "BGP 中转与直连线路解析", file: "glossary/bgp-transit-vs-direct/index.html" }
-      ]
-    }
-  ];
+  const osGuides = TUTORIALS_30;
+  const guideCategories = Array.from(new Set(osGuides.map((g) => g.category)));
 
   // Guides Index
   {
@@ -128,20 +21,35 @@ export function buildContentAndTrustPages(db) {
     const bodyHtml = `
     <section class="page-head">
       <div class="container">
-        <h1>新手使用教程中心（全平台安装与排错指南）</h1>
-        <p class="section-subtitle">覆盖 Windows、Android、iOS 与 macOS 四大系统，聚焦账号安全、客户端区分、分流规则与终端设置。</p>
+        <h1>新手使用教程中心（全平台 ${osGuides.length} 篇实战与排错指南）</h1>
+        <p class="section-subtitle">覆盖 Windows、macOS、iOS、Android、软路由与排错技巧，共计 ${osGuides.length} 篇独立分步教程，点击分类即可快速筛选。</p>
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <div class="grid grid-2">
+        <div class="toolbar" data-filter-bar="#guides-grid">
+          <strong>按平台筛选：</strong>
+          <button type="button" class="btn btn-primary btn-sm" data-filter-cat="all">全部 (${osGuides.length})</button>
+          ${guideCategories
+            .map(
+              (cat) =>
+                `<button type="button" class="btn btn-outline btn-sm" data-filter-cat="${esc(cat)}">${esc(cat)} (${osGuides.filter((x) => x.category === cat).length})</button>`
+            )
+            .join("\n          ")}
+          <span data-filter-count style="margin-left:auto;font-size:0.86rem;color:var(--muted)">当前显示 ${osGuides.length} 篇</span>
+        </div>
+        <div id="guides-grid" class="grid grid-3">
           ${osGuides
             .map(
-              (g) => `<article class="card">
-            <h2><a href="${esc(rel(filePath, `guides/${g.slug}/index.html`))}">${esc(g.h1)}</a></h2>
-            <p>${esc(g.summary)}</p>
+              (g, idx) => `<article class="card" data-category="${esc(g.category)}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">${esc(g.category)}</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#${String(idx + 1).padStart(2, "0")}</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="${esc(rel(filePath, `guides/${g.slug}/index.html`))}">${esc(g.h1)}</a></h2>
+            <p style="font-size:0.88rem">${esc(g.summary)}</p>
             <div class="card-footer">
-              <span style="font-size:0.84rem;color:var(--muted)">更新日期：${esc(pubDate)}</span>
+              <span style="font-size:0.8rem;color:var(--muted)">更新：${esc(pubDate)}</span>
               <a class="btn btn-primary btn-sm" href="${esc(rel(filePath, `guides/${g.slug}/index.html`))}">阅读教程</a>
             </div>
           </article>`
@@ -150,15 +58,15 @@ export function buildContentAndTrustPages(db) {
         </div>
         <div class="callout" style="margin-top:2rem">
           <div class="callout-title">教程前置知识与选型链接</div>
-          <p style="margin:0">如果还没有选定服务商，建议先看 <a href="${esc(rel(filePath, "recommend/beginner/index.html"))}">新手梯子推荐专题</a>，并结合 <a href="${esc(rel(filePath, "glossary/index.html"))}">术语知识百科</a> 理解基本概念。</p>
+          <p style="margin:0">如果还没有选定服务商，建议先看 <a href="${esc(rel(filePath, "recommend/beginner/index.html"))}">新手梯子推荐专题</a>，并结合 <a href="${esc(rel(filePath, "glossary/index.html"))}">术语知识百科</a> 与 <a href="${esc(rel(filePath, "blog/index.html"))}">100 篇深度选型文章</a> 系统掌握配置思路。</p>
         </div>
       </div>
     </section>`;
     pages.push({
       filePath,
-      title: "新手使用教程中心：Windows/Android/iOS/macOS 客户端配置指南 | jichangt.blog",
-      description: "完整的新手 VPN 与代理客户端使用教程：包含 Windows、Android、iOS 与 macOS 安装、安全红线、分流规则及终端代理配置。",
-      keywords: "梯子教程,VPN使用教程,客户端配置",
+      title: "新手使用教程中心：30 篇全平台客户端配置与排错指南 | jichangt.blog",
+      description: `收录 ${osGuides.length} 篇全平台代理与 VPN 使用教程：覆盖 Windows、macOS、iOS、Android、软路由配置、安全校验及常见断网排错。`,
+      keywords: "梯子教程,VPN使用教程,Clash配置教程,Shadowrocket教程,客户端配置",
       navActive: "guides",
       breadcrumbs: [
         { label: "首页", file: "index.html" },
@@ -173,12 +81,13 @@ export function buildContentAndTrustPages(db) {
     const filePath = `guides/${g.slug}/index.html`;
     const prevGuide =
       i === 0
-        ? { file: "guides/index.html", kicker: "返回总览", title: "新手使用教程中心" }
+        ? { file: "guides/index.html", kicker: "返回总览", title: "新手使用教程中心（30 篇）" }
         : { file: `guides/${osGuides[i - 1].slug}/index.html`, kicker: "上一篇教程", title: osGuides[i - 1].h1 };
     const nextGuide =
       i === osGuides.length - 1
         ? { file: "glossary/iepl-iplc/index.html", kicker: "下一站 · 术语百科", title: "IEPL 与 IPLC 专线技术原理解析" }
         : { file: `guides/${osGuides[i + 1].slug}/index.html`, kicker: "下一篇教程", title: osGuides[i + 1].h1 };
+    const sameCategoryGuides = osGuides.filter((x) => x.category === g.category);
     const guideRelated = renderRelatedBox(filePath, "教程关联推荐", [
       ...g.relatedGlossary,
       { label: "新手梯子推荐与选型专题", file: "recommend/beginner/index.html" },
@@ -198,10 +107,11 @@ export function buildContentAndTrustPages(db) {
     const bodyHtml = `
     <section class="page-head">
       <div class="container">
-        <h1>${esc(g.h1)}</h1>
+        <span class="badge badge-verified">${esc(g.category)} · 第 ${i + 1} / ${osGuides.length} 篇</span>
+        <h1 style="margin-top:0.45rem">${esc(g.h1)}</h1>
         <p class="section-subtitle">${esc(g.desc)}</p>
         <div class="page-meta">
-          <span>栏目：使用教程</span>
+          <span>栏目：使用教程（${esc(g.category)}）</span>
           <span>发布与更新：${esc(pubDate)}</span>
         </div>
       </div>
@@ -224,16 +134,16 @@ export function buildContentAndTrustPages(db) {
         <h2>相关基础知识与选型建议</h2>
         <ul>
           ${g.relatedGlossary.map((r) => `<li><a href="${esc(rel(filePath, r.file))}">${esc(r.label)}</a></li>`).join("")}
-          <li><a href="${esc(rel(filePath, "recommend/beginner/index.html"))}">返回新手梯子推荐与选型专题</a></li>
+          <li><a href="${esc(rel(filePath, "guides/index.html"))}">浏览全部 ${osGuides.length} 篇教程目录</a></li>
         </ul>
         ${guideRelated}
         ${renderPager(filePath, prevGuide, nextGuide)}
       </article>
       <aside class="sidebar">
         <div class="sidebar-box">
-          <h3>全平台教程切换</h3>
+          <h3>本平台同系列教程</h3>
           <ul class="sidebar-links">
-            ${osGuides
+            ${sameCategoryGuides
               .map(
                 (x) =>
                   `<li><a href="${esc(rel(filePath, `guides/${x.slug}/index.html`))}"${
@@ -244,9 +154,12 @@ export function buildContentAndTrustPages(db) {
           </ul>
         </div>
         <div class="sidebar-box">
-          <h3>推荐延伸阅读</h3>
+          <h3>四大系统快速切换</h3>
           <ul class="sidebar-links">
-            <li><a href="${esc(rel(filePath, "blog/how-to-choose-airport-vpn/index.html"))}">2026 机场与 VPN 选型清单</a></li>
+            <li><a href="${esc(rel(filePath, "guides/windows/index.html"))}">Windows 教程专区</a></li>
+            <li><a href="${esc(rel(filePath, "guides/macos/index.html"))}">macOS 教程专区</a></li>
+            <li><a href="${esc(rel(filePath, "guides/ios/index.html"))}">iOS / Shadowrocket 专区</a></li>
+            <li><a href="${esc(rel(filePath, "guides/android/index.html"))}">Android 教程专区</a></li>
             <li><a href="${esc(rel(filePath, "compare/index.html"))}">多品牌横向对比工具</a></li>
           </ul>
         </div>
@@ -270,150 +183,15 @@ export function buildContentAndTrustPages(db) {
   }
 
   // =========================================================
-  // 2. BLOG / SELECTION GUIDES (Index + 5 Deep Articles)
+  // 2. BLOG / SELECTION GUIDES (Index + 100 Deep Articles)
   // =========================================================
   const blogArticles = [
-    {
-      slug: "how-to-choose-airport-vpn",
-      title: "机场和 VPN 怎么选？2026 新手选型 6 步核查清单 | jichangt.blog",
-      h1: "2026 机场与 VPN 选型完整核查清单",
-      desc: "不知道机场和 VPN 怎么选？按本文 6 步核查清单依次确认场景、协议、计费周期、设备数与隐私风险，大幅减少踩坑。",
-      kw: "机场怎么选,VPN怎么选,梯子选型",
-      directAnswer: "选择机场或 VPN 的核心原则是：先定需求（隐私办公 / AI 开发 / 轻量查阅），再定付费周期（首次永远优先月付或免费/周付试错），最后核验协议与设备限制，绝不因为宣传海报上的“不限速、永久用”一次性预付大额年费。",
-      blocks: [
-        {
-          h2: "第一步：明确你是需要「纯月付平价机场」还是「IEPL/IPLC 专线机场」",
-          p: "如果日常只是查资料与轻度视频，¥4.9–¥16/月的平价机场（如飞V、微风网络、飞猫云畅享月付版）即可满足；如果是高频率跨境办公或对晚高峰稳定性敏感，再重点比较隐形人、闪跃 FlashLeap、灵猫、跨界等专线定位方案。"
-        },
-        {
-          h2: "第二步：核对同时在线设备与客户端生态",
-          p: "统计自己手头常驻设备数量：手机 + 电脑通常至少需要 2 台，加上平板或备用机可能需要 4–6 台。例如飞V、萤火虫入门档为 3 台，微风、暮光、无忧等入门档为 4 台，隐形人与浪网 WaveNet 支持 5–8 台设备。"
-        },
-        {
-          h2: "第三步：看懂真实账单周期，警惕“年付折算”文字游戏",
-          p: "部分服务商标注的低起步价（如飞猫云 ¥7/月起、萤火虫 ¥8/月起）属于年付折算月均价；而纯月付（如微风网络 ¥8/月、飞V ¥4.9/月）才能真正做到按月低现金试错。"
-        },
-        {
-          h2: "第四步：核验协议支持与抗干扰备份能力",
-          p: "优先选择支持 VLESS、Trojan 或具备双协议切换（如全球云支持 VLESS / Trojan 双协议）的服务，以降低单一协议特征受限带来的断连风险。"
-        },
-        {
-          h2: "第五步：检查优惠码、支付方式与账号安全",
-          p: "结账前核对是否有可用优惠码（如 weifeng90、flycat888、wuyou666、shanyue、yxr888、tt88），并使用独立备用邮箱注册，避免复用核心个人密码。"
-        },
-        {
-          h2: "第六步：小成本实测自己的本地网络",
-          p: "由于国内不同城市、不同运营商（电信/联通/移动）以及小区宽带出口策略差异极大，任何第三方测速图都无法替代你自己在晚高峰（20:00–23:00）的真实试用。"
-        }
-      ],
-      relatedRecommend: { label: "查看新手梯子推荐专题", file: "recommend/beginner/index.html" }
-    },
-    {
-      slug: "airport-vs-traditional-vpn",
-      title: "VPN 与代理机场有什么区别？架构、隐私与成本客观对比 | jichangt.blog",
-      h1: "商业 VPN 与代理机场节点的本质区别",
-      desc: "全面解析传统商业 VPN 与代理机场节点（SS/Trojan/VLESS）在底层网络原理、计费方式、安全性与适用人群上的区别。",
-      kw: "vpn,vpn机场,机场和VPN区别",
-      directAnswer: "商业 VPN 在系统层建立全局加密虚拟网卡（常用 WireGuard / OpenVPN / IKEv2），以订阅时长和不限流量计费；而“机场”是基于代理协议（Shadowsocks / VMess / VLESS / Trojan / Hysteria2）的多节点分发服务，主要按月流量 GB 计费并依赖第三方规则客户端分流。",
-      blocks: [
-        {
-          h2: "1. 底层协议与系统接管方式不同",
-          p: "商业 VPN 通常以三层 IP 隧道方式运作，安装官方客户端后接管整机流量；代理机场多在应用层（SOCKS5/HTTP）或通过客户端 TUN 虚拟网卡运作，擅长按域名列表做精细化国内外分流。"
-        },
-        {
-          h2: "2. 计费模型与隐性成本差异",
-          p: "商业 VPN 绝大多数提供不限月流量套餐，按月/年/两年付费，重点比较的是单月现金成本和设备数；机场则几乎全部按流量配额（如 100GB/月）计费，并且存在 0.5x、1x、2x 等节点倍率扣费机制。"
-        },
-        {
-          h2: "3. 运营主体透明度与安全审计",
-          p: "成熟商业 VPN 通常注册在隐私保护完善的司法辖区（如瑞典、瑞士），公开公司信息并接受独立安全审计与无盘服务器验证；相比之下，大量匿名机场的运营主体、服务器安全性和日志记录策略难以被外部核实。"
-        },
-        {
-          h2: "4. 我该如何选？",
-          p: "追求长期主体可信度、隐私匿名与一键省心客户端的用户，优先考虑经过核验的商业 VPN；如果确实需要自定义 Clash/sing-box 精细分流且能承受更高筛选与维护成本，则务必从短周期试起并注意隐私隔离。"
-        }
-      ],
-      relatedRecommend: { label: "进入综合评估排行榜", file: "ranking/overall/index.html" }
-    },
-    {
-      slug: "how-to-calculate-per-gb-cost",
-      title: "性价比机场每 GB 成本怎么算？倍率折算与年付风险提示 | jichangt.blog",
-      h1: "如何计算机场每 GB 真实单价与倍率成本",
-      desc: "详细拆解性价比机场的单价核算公式，说明节点倍率折算、月付与年付区别以及不限时流量包的常见认知误区。",
-      kw: "性价比机场,每GB单价计算,机场节点倍率",
-      directAnswer: "评估按流量计费机场是否划算，不能只看标称的“10 元 200GB”，而必须套用公式：每 GB 真实成本 = 周期实付金额 ÷（标称流量 ÷ 常用节点倍率）。如果主力专线节点为 2x 倍率，200GB 实际上只相当于 100GB 真实可用额度。",
-      blocks: [
-        {
-          h2: "一、标准计算公式与举例",
-          p: "假设某套餐标价 24 元/月、标称 120GB 流量：如果全部使用 1x 倍率普通节点，单价为 24 ÷ 120 = 0.20 元/GB；如果你常连的专线节点标为 2x 倍率，那么实际可传输数据量为 120 ÷ 2 = 60GB，真实单价瞬间翻倍至 0.40 元/GB。"
-        },
-        {
-          h2: "二、为什么月付和年付不能混为一谈？",
-          p: "按年一次性预付往往表面单价更低，但一旦中途遇到线路质量下滑、节点被大面积封锁或服务商停止运营，剩余数月的预付款极难追回。核算风险收益比时，短周期试错的容错价值必须计入考量。"
-        },
-        {
-          h2: "三、警惕“不限时流量包”的隐性陷阱",
-          p: "部分服务商出售“不限时 200GB 套餐”，虽然流量不清零，但仍可能附带“超过 90 天未活跃自动回收账号”或“仅限低优先级中转节点”等条款。它属于一次性消耗包，绝不能直接与按月重置的订阅相比较。"
-        },
-        {
-          h2: "四、不限时流量包适合哪类人？",
-          p: "如果你已有主力节点、只是偶尔出差或低频应急，可以选择类似飞V ¥29/200GB 的不限时流量包，避免月租过期作废；但需留意不限时套餐通常不能直接按月付公式与其他包月产品混排。"
-        }
-      ],
-      relatedRecommend: { label: "使用在线每 GB 成本计算器", file: "ranking/value/index.html" }
-    },
-    {
-      slug: "airport-node-protocols-compared",
-      title: "机场节点协议与线路解析：SS/Trojan/VLESS/WireGuard 对比 | jichangt.blog",
-      h1: "机场节点常用协议与线路架构全解析",
-      desc: "深入浅出讲解 Shadowsocks、Trojan、VLESS、Hysteria2 与 WireGuard 协议的工作特点与使用场景。",
-      kw: "机场节点,vpn节点,Trojan协议,VLESS,WireGuard",
-      directAnswer: "主流 VPN 与机场节点协议并无绝对“最强”之分：WireGuard 以极简代码、高吞吐与低功耗著称；Trojan 与 VLESS（配合 Reality/XTLS）注重伪装正常 HTTPS 流量特征；Hysteria2 基于 QUIC 优化高丢包弱网环境；而 Shadowsocks 则以轻量省电见长。",
-      blocks: [
-        {
-          h2: "1. WireGuard（隧道级现代协议）",
-          p: "特点是内核级转发效率高、移动切换无感、代码库极精简易于审计。弱点是原生 UDP 握手特征较明显，在严格限制 UDP 或深度包检测环境中往往需要搭配混淆层。"
-        },
-        {
-          h2: "2. Trojan 与 VLESS + Reality",
-          p: "这类代理协议的核心思路是把代理数据包裹在标准 TLS 1.3 加密流量中，模拟常规 HTTPS 网站访问特征（如微风网络、暮光、浪网、灵动云、全球云均有采用）。"
-        },
-        {
-          h2: "3. Hysteria2（基于 QUIC / UDP）",
-          p: "针对跨国长距离高丢包链路设计的拥塞控制方案，在晚高峰丢包严重的公网上往往能跑出更高的瞬时带宽；但部分地区运营商会对大流量 UDP 进行 QoS 限速，导致表现因地制宜。"
-        },
-        {
-          h2: "4. Shadowsocks（轻量通用协议）",
-          p: "如跨界、无忧等依然保留或支持 Shadowsocks/AEAD，优势在于几乎全平台客户端与软路由完美兼容、CPU 加密开销极低。"
-        }
-      ],
-      relatedRecommend: { label: "查看高稳定性与抗干扰专题", file: "recommend/stable/index.html" }
-    },
-    {
-      slug: "how-to-avoid-runaway-airports",
-      title: "如何识别高风险机场？避免跑路与隐私泄露的 8 个检查点 | jichangt.blog",
-      h1: "购前避坑：识别高风险机场的 8 个检查点",
-      desc: "买机场或梯子前必读：从域名年龄、支付方式、超低价年付诱饵到客户端安全性，汇总 8 个可落地的风险识别信号。",
-      kw: "机场跑路,梯子避坑,安全VPN选择",
-      directAnswer: "高风险“跑路机场”通常具备四个共同特征：极度低廉的年付/终身套餐诱饵、完全匿名的客服渠道、强制要求关闭系统安全软件运行专用破解客户端，以及大量水军刷屏却没有任何可追溯的公开资料。",
-      blocks: [
-        {
-          h2: "8 个购买前自查清单",
-          list: [
-            "1. 警惕“终身会员”或“10 元用一年不限流量”：带宽与服务器成本客观存在，违背常识的低价大概率靠超售或短期卷款维持。",
-            "2. 拒绝来源不明的闭源“专用一键软件”：如果第三方机场不提供通用订阅、强制要求下载未知可执行文件且报毒，存在极高木马风险。",
-            "3. 避免首次就买年付或两年付：哪怕再心仪，也先走最小周期（周付/月付）检验真实质量。",
-            "4. 注册邮箱做隔离：不要使用绑定银行、工作账号或主手机号码的常用邮箱注册高风险小站。",
-            "5. 警惕“返利佣金高于套餐价值”的软文：当全网某个小机场的推广返佣比例高达 40%–50% 时，你看到的评测很可能全是利益驱动。",
-            "6. 检查退款条款是否清晰：正规商业服务通常明确写出 14 天或 30 天退款条件与例外项。",
-            "7. 查看服务商历史透明记录：是否有独立安全审计、漏洞悬赏或服务器架构说明。",
-            "8. 永远准备备用方案：不要把全部工作流寄托在单一节点商上。"
-          ]
-        }
-      ],
-      relatedRecommend: { label: "查看低预算与低试错成本方案", file: "recommend/budget/index.html" }
-    }
+    ...ARTICLES_PART_1,
+    ...ARTICLES_PART_2,
+    ...ARTICLES_PART_3,
+    ...ARTICLES_PART_4
   ];
+  const blogCategories = Array.from(new Set(blogArticles.map((b) => b.category)));
 
   // Blog Index
   {
@@ -421,20 +199,35 @@ export function buildContentAndTrustPages(db) {
     const bodyHtml = `
     <section class="page-head">
       <div class="container">
-        <h1>深度选型文章与指南列表</h1>
-        <p class="section-subtitle">所有文章均围绕真实搜索问题编写，不堆砌关键词、不抄袭洗稿、不虚构用户评价或测速结论。</p>
+        <h1>深度选型文章与知识专栏（共 ${blogArticles.length} 篇）</h1>
+        <p class="section-subtitle">涵盖选型避坑、14 品牌横向对比、协议与专线解析、AI 开发、流媒体流量核算及隐私安全排错，全量静态收录供检索与连续阅读。</p>
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <div class="grid grid-2">
+        <div class="toolbar" data-filter-bar="#blog-grid">
+          <strong>按专栏筛选：</strong>
+          <button type="button" class="btn btn-primary btn-sm" data-filter-cat="all">全部 (${blogArticles.length})</button>
+          ${blogCategories
+            .map(
+              (cat) =>
+                `<button type="button" class="btn btn-outline btn-sm" data-filter-cat="${esc(cat)}">${esc(cat)} (${blogArticles.filter((x) => x.category === cat).length})</button>`
+            )
+            .join("\n          ")}
+          <span data-filter-count style="margin-left:auto;font-size:0.86rem;color:var(--muted)">当前显示 ${blogArticles.length} 篇</span>
+        </div>
+        <div id="blog-grid" class="grid grid-3">
           ${blogArticles
             .map(
-              (b) => `<article class="card">
-            <h2><a href="${esc(rel(filePath, `blog/${b.slug}/index.html`))}">${esc(b.h1)}</a></h2>
-            <p>${esc(b.desc)}</p>
+              (b, idx) => `<article class="card" data-category="${esc(b.category)}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-official">${esc(b.category)}</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#${String(idx + 1).padStart(3, "0")}</span>
+            </div>
+            <h2 style="font-size:1.03rem"><a href="${esc(rel(filePath, `blog/${b.slug}/index.html`))}">${esc(b.h1)}</a></h2>
+            <p style="font-size:0.87rem">${esc(b.desc)}</p>
             <div class="card-footer">
-              <span style="font-size:0.84rem;color:var(--muted)">发布/更新：${esc(pubDate)}</span>
+              <span style="font-size:0.8rem;color:var(--muted)">更新：${esc(pubDate)}</span>
               <a class="btn btn-outline btn-sm" href="${esc(rel(filePath, `blog/${b.slug}/index.html`))}">阅读全文</a>
             </div>
           </article>`
@@ -445,9 +238,9 @@ export function buildContentAndTrustPages(db) {
     </section>`;
     pages.push({
       filePath,
-      title: "深度选型文章与机场知识专栏 | jichangt.blog",
-      description: "阅读 jichangt.blog 原创深度指南：机场和 VPN 区别、每 GB 成本核算、常用节点协议对比与防踩坑核查清单。",
-      keywords: "机场文章,VPN指南,选型攻略",
+      title: `深度选型文章与机场知识专栏（共 ${blogArticles.length} 篇）| jichangt.blog`,
+      description: `阅读 jichangt.blog ${blogArticles.length} 篇原创机场与 VPN 深度文章：选型避坑、品牌横向对比、VLESS/Trojan 协议科普、AI 访问与流媒体流量实战。`,
+      keywords: "机场文章,VPN指南,选型攻略,机场对比,节点科普",
       navActive: "blog",
       breadcrumbs: [
         { label: "首页", file: "index.html" },
@@ -462,19 +255,20 @@ export function buildContentAndTrustPages(db) {
     const filePath = `blog/${b.slug}/index.html`;
     const prevBlog =
       i === 0
-        ? { file: "blog/index.html", kicker: "返回专栏", title: "深度选型文章与指南列表" }
+        ? { file: "blog/index.html", kicker: "返回专栏", title: `深度选型文章列表（${blogArticles.length} 篇）` }
         : { file: `blog/${blogArticles[i - 1].slug}/index.html`, kicker: "上一篇文章", title: blogArticles[i - 1].h1 };
     const nextBlog =
       i === blogArticles.length - 1
         ? { file: "ranking/value/index.html", kicker: "下一步 · 实战比价", title: "性价比机场与每 GB 成本核算排行榜" }
         : { file: `blog/${blogArticles[i + 1].slug}/index.html`, kicker: "下一篇文章", title: blogArticles[i + 1].h1 };
+    const sameCatArticles = blogArticles.filter((x) => x.category === b.category && x.slug !== b.slug).slice(0, 8);
     const blogRelated = renderRelatedBox(filePath, "相关评测与专题内链", [
       b.relatedRecommend,
       { label: "微风网络 Breezenet 深度评测", file: "review/breezenet/index.html" },
       { label: "飞猫云深度评测（¥16/350GB）", file: "review/feimaoyun/index.html" },
       { label: "隐形人 IEPL 纯专线深度评测", file: "review/yinxingren/index.html" },
       { label: "IEPL 与 IPLC 专线技术解析", file: "glossary/iepl-iplc/index.html" },
-      { label: "四端客户端使用教程中心", file: "guides/index.html" }
+      { label: `全部 ${osGuides.length} 篇四端使用教程`, file: "guides/index.html" }
     ]);
     const blogSchema = {
       "@context": "https://schema.org",
@@ -490,10 +284,11 @@ export function buildContentAndTrustPages(db) {
     const bodyHtml = `
     <section class="page-head">
       <div class="container">
-        <h1>${esc(b.h1)}</h1>
+        <span class="badge badge-official">${esc(b.category)} · 第 ${i + 1} / ${blogArticles.length} 篇</span>
+        <h1 style="margin-top:0.45rem">${esc(b.h1)}</h1>
         <p class="section-subtitle">${esc(b.desc)}</p>
         <div class="page-meta">
-          <span>栏目：选型指南</span>
+          <span>专栏：${esc(b.category)}</span>
           <span>发布日期：${esc(pubDate)}</span>
           <span>最近更新：${esc(pubDate)}</span>
         </div>
@@ -517,17 +312,16 @@ export function buildContentAndTrustPages(db) {
         <ul>
           <li><a href="${esc(rel(filePath, b.relatedRecommend.file))}">${esc(b.relatedRecommend.label)}</a></li>
           <li><a href="${esc(rel(filePath, "compare/index.html"))}">多品牌参数横向对比工具</a></li>
-          <li><a href="${esc(rel(filePath, "editorial-policy/index.html"))}">了解本站资料核验与编辑政策</a></li>
+          <li><a href="${esc(rel(filePath, "blog/index.html"))}">浏览全部 ${blogArticles.length} 篇选型文章目录</a></li>
         </ul>
         ${blogRelated}
         ${renderPager(filePath, prevBlog, nextBlog)}
       </article>
       <aside class="sidebar">
         <div class="sidebar-box">
-          <h3>其他必读选型指南</h3>
+          <h3>同专栏延伸文章（${esc(b.category)}）</h3>
           <ul class="sidebar-links">
-            ${blogArticles
-              .filter((x) => x.slug !== b.slug)
+            ${sameCatArticles
               .map((x) => `<li><a href="${esc(rel(filePath, `blog/${x.slug}/index.html`))}">${esc(x.h1)}</a></li>`)
               .join("")}
           </ul>
@@ -537,7 +331,7 @@ export function buildContentAndTrustPages(db) {
           <ul class="sidebar-links">
             <li><a href="${esc(rel(filePath, "recommend/index.html"))}">按场景推荐专题总览</a></li>
             <li><a href="${esc(rel(filePath, "ranking/value/index.html"))}">性价比与单价核算榜</a></li>
-            <li><a href="${esc(rel(filePath, "guides/index.html"))}">四端使用教程中心</a></li>
+            <li><a href="${esc(rel(filePath, "guides/index.html"))}">30 篇客户端教程中心</a></li>
           </ul>
         </div>
       </aside>

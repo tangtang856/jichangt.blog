@@ -165,6 +165,34 @@
     });
   });
 
+  // Category filter buttons on blog/index.html and guides/index.html
+  document.querySelectorAll("[data-filter-bar]").forEach(function (bar) {
+    var targetSelector = bar.getAttribute("data-filter-bar");
+    var items = document.querySelectorAll(targetSelector + " [data-category]");
+    var countEl = document.querySelector("[data-filter-count]");
+    bar.querySelectorAll("[data-filter-cat]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cat = btn.getAttribute("data-filter-cat");
+        bar.querySelectorAll("[data-filter-cat]").forEach(function (b) {
+          b.classList.remove("btn-primary");
+          b.classList.add("btn-outline");
+        });
+        btn.classList.remove("btn-outline");
+        btn.classList.add("btn-primary");
+
+        var visible = 0;
+        items.forEach(function (el) {
+          var show = cat === "all" || el.getAttribute("data-category") === cat;
+          el.style.display = show ? "" : "none";
+          if (show) visible++;
+        });
+        if (countEl) {
+          countEl.textContent = "当前显示 " + visible + " 篇";
+        }
+      });
+    });
+  });
+
   // Interactive per-GB & multiplier calculator on ranking/value
   var calcBtn = document.getElementById("gb-calc-btn");
   if (calcBtn) {

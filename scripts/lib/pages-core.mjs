@@ -345,8 +345,8 @@ export function buildCorePages(db) {
         <div class="digest-3">
           <div class="digest-col">
             <div class="digest-col-head">
-              <h3 style="margin:0">9. 新手使用教程</h3>
-              <a href="${esc(rel(filePath, "guides/index.html"))}" style="font-size:0.84rem">全部 →</a>
+              <h3 style="margin:0">9. 客户端教程（30 篇）</h3>
+              <a href="${esc(rel(filePath, "guides/index.html"))}" style="font-size:0.84rem">全部 30 篇 →</a>
             </div>
             <ul class="digest-list">
               <li>
@@ -399,8 +399,8 @@ export function buildCorePages(db) {
 
           <div class="digest-col">
             <div class="digest-col-head">
-              <h3 style="margin:0">11. 深度选型文章</h3>
-              <a href="${esc(rel(filePath, "blog/index.html"))}" style="font-size:0.84rem">全部 →</a>
+              <h3 style="margin:0">11. 选型文章（100 篇）</h3>
+              <a href="${esc(rel(filePath, "blog/index.html"))}" style="font-size:0.84rem">全部 100 篇 →</a>
             </div>
             <ul class="digest-list">
               <li>

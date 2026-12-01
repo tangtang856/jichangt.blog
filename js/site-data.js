@@ -2459,45 +2459,227 @@ window.SITE_DATA = {
     },
     {
       "path": "guides/index.html",
-      "title": "新手使用教程中心：Windows/Android/iOS/macOS 客户端配置指南",
-      "keywords": "梯子教程,VPN使用教程,客户端配置",
+      "title": "新手使用教程中心：30 篇全平台客户端配置与排错指南",
+      "keywords": "梯子教程,VPN使用教程,Clash配置教程,Shadowrocket教程,客户端配置",
       "category": "使用教程",
-      "summary": "完整的新手 VPN 与代理客户端使用教程：包含 Windows、Android、iOS 与 macOS 安装、安全红线、分流规则及终端代理配置。"
+      "summary": "收录 30 篇全平台代理与 VPN 使用教程：覆盖 Windows、macOS、iOS、Android、软路由配置、安全校验及常见断网排错。"
     },
     {
       "path": "guides/windows/index.html",
       "title": "Windows VPN 与代理客户端使用教程：安装、分流与排错",
-      "keywords": "Windows梯子教程,Windows VPN设置,Clash Verge TUN模式",
+      "keywords": "Windows梯子教程,Windows代理设置,Clash Verge教程",
       "category": "使用教程",
-      "summary": "Windows 10/11 使用商业 VPN 客户端或通用代理客户端的完整指南：系统代理与 TUN 模式切换、分流规则与防火墙排查。"
+      "summary": "Windows 10/11 使用通用代理客户端的完整指南：Clash Verge Rev 与 v2rayN 安装、系统代理与 TUN 模式切换及排错。"
     },
     {
-      "path": "guides/android/index.html",
-      "title": "Android VPN 与手机客户端配置教程：后台保活与规则分流",
-      "keywords": "Android梯子教程,安卓VPN设置,安卓代理保活",
+      "path": "guides/clash-verge-rev-windows/index.html",
+      "title": "Clash Verge Rev Windows 安装与订阅导入详解",
+      "keywords": "Clash Verge Rev教程,Windows导入订阅,Clash配置",
       "category": "使用教程",
-      "summary": "安卓手机安装与配置 VPN/代理客户端指南：安装包校验、电池优化白名单、分应用代理（Per-App VPN）与常见问题排查。"
+      "summary": "手把手讲解 Windows 10/11 下载安装 Clash Verge Rev、导入机场订阅链接、切换 Rule 分流与测速选节点流程。"
+    },
+    {
+      "path": "guides/v2rayn-windows-guide/index.html",
+      "title": "v2rayN Windows 客户端配置、内核切换与路由规则教程",
+      "keywords": "v2rayN教程,Windows v2rayN设置,Xray sing-box内核",
+      "category": "使用教程",
+      "summary": "详解 Windows 轻量老牌工具 v2rayN 的下载版本区分（含内核 vs 不含内核）、订阅分组更新与绕过大陆路由配置。"
+    },
+    {
+      "path": "guides/windows-tun-driver-fix/index.html",
+      "title": "Windows TUN 虚拟网卡开启失败与权限排查指南",
+      "keywords": "Windows TUN模式失败,Clash服务模式安装失败,虚拟网卡断网",
+      "category": "使用教程",
+      "summary": "解决 Clash Verge Rev / v2rayN 在 Windows 10/11 开启 TUN 模式报错、服务安装失败或开启后断网的常见问题。"
+    },
+    {
+      "path": "guides/windows-uwp-loopback/index.html",
+      "title": "Windows UWP 应用与微软商店走代理设置教程",
+      "keywords": "Windows UWP代理,微软商店无法联网,EnableLoopback教程",
+      "category": "使用教程",
+      "summary": "解决开启系统代理后 Microsoft Store、OneNote、Xbox 等 Windows UWP 应用仍无法联网的问题（Loopback 解除与 TUN 方案）。"
+    },
+    {
+      "path": "guides/windows-git-npm-proxy/index.html",
+      "title": "Windows 终端 Git、npm、pip 与 PowerShell 代理配置",
+      "keywords": "Windows Git代理,PowerShell代理,npm代理设置",
+      "category": "使用教程",
+      "summary": "不开启全局 TUN 时，在 Windows CMD、PowerShell、Git 和 Node npm 中快速配置与取消本地 HTTP/SOCKS5 代理端口。"
+    },
+    {
+      "path": "guides/macos/index.html",
+      "title": "macOS VPN 与桌面代理设置教程：TUN 模式与终端变量",
+      "keywords": "macOS梯子教程,Mac代理设置,终端代理配置",
+      "category": "使用教程",
+      "summary": "MacBook（Apple Silicon 与 Intel）配置代理客户端、增强模式以及 Terminal/zsh 命令行代理环境变量的完整步骤。"
+    },
+    {
+      "path": "guides/clash-verge-macos-arm/index.html",
+      "title": "Apple Silicon Mac 安装 Clash Verge Rev 与权限修复",
+      "keywords": "Mac Clash Verge已损坏,Apple Silicon代理软件,macOS代理教程",
+      "category": "使用教程",
+      "summary": "解决 MacBook（M1/M2/M3/M4）下载 dmg 提示“已损坏无法打开”的安全放行方法，以及状态栏图标与开机自启配置。"
+    },
+    {
+      "path": "guides/macos-homebrew-curl-proxy/index.html",
+      "title": "macOS 下 Homebrew、curl 与 Docker 拉取镜像代理设置",
+      "keywords": "Mac brew代理,Docker Desktop代理,macOS curl代理",
+      "category": "使用教程",
+      "summary": "讲解在 macOS Terminal 中为 brew install、curl 请求及 Docker Desktop 配置 HTTP/SOCKS5 代理端口的具体方式。"
+    },
+    {
+      "path": "guides/macos-enhanced-mode-dns/index.html",
+      "title": "macOS 增强模式 DNS 接管与局域网共享设置",
+      "keywords": "Mac局域网共享代理,Allow LAN设置,macOS增强模式",
+      "category": "使用教程",
+      "summary": "如何用一台 Mac 电脑开启 Allow LAN 局域网共享，让同 Wi-Fi 下的测试机、Apple TV 或游戏主机共享稳定代理。"
+    },
+    {
+      "path": "guides/macos-safari-system-proxy/index.html",
+      "title": "macOS 退出客户端后 Safari/Chrome 无法上网恢复方法",
+      "keywords": "Mac关闭代理断网,macOS系统代理残留,Safari无法上网",
+      "category": "使用教程",
+      "summary": "解决在 macOS 未正常关闭代理软件就强制退出或重启电脑，导致系统代理残留、所有网页打不开的修复步骤。"
+    },
+    {
+      "path": "guides/macos-ssh-over-proxy/index.html",
+      "title": "macOS 终端通过本地代理端口建立 SSH 远程连接教程",
+      "keywords": "Mac SSH代理,ProxyCommand SOCKS5,SSH卡顿优化",
+      "category": "使用教程",
+      "summary": "通过 ~/.ssh/config 的 ProxyCommand（nc 命令）让指定海外服务器的 SSH 连接走本地代理端口，改善直连卡顿与断连。"
     },
     {
       "path": "guides/ios/index.html",
       "title": "iOS / iPhone VPN 与客户端下载教程：外区 Apple ID 与配置",
       "keywords": "iOS梯子教程,iPhone VPN教程,外区Apple ID注意事项",
       "category": "使用教程",
-      "summary": "iPhone 与 iPad 使用 VPN 及 Shadowrocket/Stash/Surge 等客户端的安全指引：App Store 区域差异、账号安全与分流注意事项。"
+      "summary": "iPhone 与 iPad 使用 Shadowrocket/Stash/Quantumult X 的安全指引：外区 Apple ID 登录位置红线、订阅导入与分流模式。"
     },
     {
-      "path": "guides/macos/index.html",
-      "title": "macOS VPN 与桌面代理设置教程：TUN 模式与终端变量",
-      "keywords": "macOS梯子教程,Mac VPN设置,终端代理配置",
+      "path": "guides/shadowrocket-ios-setup/index.html",
+      "title": "Shadowrocket（小火箭）订阅导入、测速与节点切换教程",
+      "keywords": "Shadowrocket教程,小火箭怎么用,iPhone导入订阅",
       "category": "使用教程",
-      "summary": "MacBook（Apple Silicon 与 Intel）配置 VPN、增强模式以及 Terminal/zsh 命令行代理环境变量的完整步骤。"
+      "summary": "图文思路详解 iPhone 端 Shadowrocket 如何导入机场订阅、开启连通性测试、切换「配置」分流及设置自动更新订阅。"
+    },
+    {
+      "path": "guides/shadowrocket-rule-routing/index.html",
+      "title": "Shadowrocket 规则分流（Rule/Proxy/Direct）与去重配置",
+      "keywords": "Shadowrocket分流规则,小火箭规则配置,iOS分流",
+      "category": "使用教程",
+      "summary": "解析 Shadowrocket「配置」与「代理」路由模式区别，讲解如何为特定 AI 域名或流媒体域名单独指定节点策略。"
+    },
+    {
+      "path": "guides/ios-apple-id-safety/index.html",
+      "title": "外区 Apple ID 注册、双重认证与防锁机安全红线教程",
+      "keywords": "外区Apple ID安全,美区Apple ID教程,iPhone防锁机",
+      "category": "使用教程",
+      "summary": "详细说明自建美区/日区 Apple ID 的可行流程，以及使用第三方账号时防范“丢失模式勒索锁机”的核心安全边界。"
+    },
+    {
+      "path": "guides/ios-connect-on-demand/index.html",
+      "title": "iOS 按需连接（Connect On Demand）与切换网络自动重连",
+      "keywords": "iOS按需连接,小火箭自动重连,Connect On Demand",
+      "category": "使用教程",
+      "summary": "开启 iOS 客户端按需连接规则，解决锁屏休眠断开、出门从 Wi-Fi 切换 5G 蜂窝网络后需手动重连的痛点。"
+    },
+    {
+      "path": "guides/ipados-apple-tv-lan-proxy/index.html",
+      "title": "iPadOS 与 Apple TV 通过局域网共享代理配置思路",
+      "keywords": "Apple TV代理设置,tvOS小火箭,iPad代理教程",
+      "category": "使用教程",
+      "summary": "对比 Apple TV（tvOS 17+ 原生客户端 vs 局域网网关代理）和 iPadOS 两种连接方式的优缺点与操作要点。"
+    },
+    {
+      "path": "guides/android/index.html",
+      "title": "Android VPN 与手机客户端配置教程：后台保活与规则分流",
+      "keywords": "Android梯子教程,安卓代理软件,安卓分应用代理",
+      "category": "使用教程",
+      "summary": "安卓手机安装与配置代理客户端指南：官方 APK 安全校验、电池优化白名单、分应用代理（Per-App VPN）与常见问题排查。"
+    },
+    {
+      "path": "guides/clash-meta-android-guide/index.html",
+      "title": "Clash Meta for Android 订阅配置与延迟测速教程",
+      "keywords": "Clash Meta Android教程,CMFA怎么用,安卓Clash配置",
+      "category": "使用教程",
+      "summary": "安卓端安装 Clash Meta for Android，导入 VLESS/Trojan/Hysteria2 机场订阅、设置自动更新与手动测速选节点流程。"
+    },
+    {
+      "path": "guides/v2rayng-android-setup/index.html",
+      "title": "v2rayNG 安卓端安装、分应用代理与自定义路由教程",
+      "keywords": "v2rayNG教程,v2rayNG安卓配置,v2rayNG分流",
+      "category": "使用教程",
+      "summary": "轻量级安卓代理工具 v2rayNG 的架构包选择（arm64-v8a）、订阅更新、绕过局域网与大陆地址路由配置步骤。"
+    },
+    {
+      "path": "guides/android-per-app-proxy/index.html",
+      "title": "安卓分应用代理（Per-App VPN）白名单与绕过设置",
+      "keywords": "安卓分应用代理,Per-App VPN,绕过国内应用",
+      "category": "使用教程",
+      "summary": "讲解 Clash Meta 与 v2rayNG 的分应用代理黑白名单模式，避免国内银行、外卖、打车软件走境外节点引发风控。"
+    },
+    {
+      "path": "guides/android-battery-keepalive/index.html",
+      "title": "华为/小米/OPPO/vivo 安卓后台保活与防断连教程",
+      "keywords": "安卓代理后台断连,小米华为VPN保活,电池优化白名单",
+      "category": "使用教程",
+      "summary": "解决安卓手机锁屏几分钟后代理客户端被系统杀进程、通知栏钥匙图标消失导致断网的系统级电源设置方法。"
+    },
+    {
+      "path": "guides/android-apk-sha256-verify/index.html",
+      "title": "安卓客户端 APK 下载安全与 GitHub Releases 校验方法",
+      "keywords": "APK安全校验,假Clash钓鱼网站,SHA256校验",
+      "category": "使用教程",
+      "summary": "如何辨别假冒 Clash/v2rayNG 钓鱼下载站，并通过校验 GitHub 官方发布的 SHA-256 哈希值确认安装包未被篡改。"
+    },
+    {
+      "path": "guides/openwrt-passwall-basics/index.html",
+      "title": "OpenWrt 软路由加载订阅与局域网分流基础思路",
+      "keywords": "OpenWrt代理教程,软路由机场,旁路由分流",
+      "category": "使用教程",
+      "summary": "讲解家用 OpenWrt 软路由配置旁路由分流的基本原则、CPU 加密性能选型（SS vs VLESS）以及对机场设备限制的影响。"
+    },
+    {
+      "path": "guides/sing-box-client-overview/index.html",
+      "title": "sing-box 通用内核优势与多平台配置导入说明",
+      "keywords": "sing-box教程,sing-box客户端,通用代理内核",
+      "category": "使用教程",
+      "summary": "了解新一代全能开源网络内核 sing-box 为何逐渐成为多协议标配，以及 iOS/Android/macOS 官方客户端导入要点。"
+    },
+    {
+      "path": "guides/subconverter-subscription-guide/index.html",
+      "title": "机场订阅链接转换（V2Ray/SS 转 Clash）安全使用指南",
+      "keywords": "机场订阅转换,subconverter安全,V2Ray转Clash",
+      "category": "使用教程",
+      "summary": "当机场未直接提供目标客户端格式时，如何理解订阅转换原理，以及为什么不建议把私人订阅随意粘贴到不明公共转换网站。"
+    },
+    {
+      "path": "guides/rule-group-auto-select/index.html",
+      "title": "Clash 策略组（url-test / fallback / select）合理搭配教程",
+      "keywords": "Clash策略组,url-test和fallback区别,自动选节点",
+      "category": "使用教程",
+      "summary": "看懂 Clash 面板里的 url-test（自动测速）、fallback（故障转移）与 select（手动切换）策略组区别，避免 AI 账号跳区风控。"
+    },
+    {
+      "path": "guides/fix-clock-skew-tls-error/index.html",
+      "title": "TLS/Trojan/VLESS 因设备系统时间偏差导致无法联网的修复法",
+      "keywords": "系统时间不同步无法翻墙,VLESS时间误差,Trojan连不上",
+      "category": "使用教程",
+      "summary": "为什么双系统电脑（Windows+Linux）或久未联网设备时间慢了几分钟后所有节点全部超时？三步校准 UTC 时钟。"
+    },
+    {
+      "path": "guides/dns-leak-self-check/index.html",
+      "title": "如何自查是否存在 DNS 泄露与 WebRTC 真实 IP 暴露",
+      "keywords": "DNS泄露检测,WebRTC关闭,真实IP暴露排查",
+      "category": "使用教程",
+      "summary": "手把手教你排查“已经连上代理但目标网站仍提示地区不符或暴露本地运营商 DNS”的检查步骤与浏览器修复设置。"
     },
     {
       "path": "blog/index.html",
-      "title": "深度选型文章与机场知识专栏",
-      "keywords": "机场文章,VPN指南,选型攻略",
+      "title": "深度选型文章与机场知识专栏（共 100 篇）",
+      "keywords": "机场文章,VPN指南,选型攻略,机场对比,节点科普",
       "category": "博客文章",
-      "summary": "阅读 jichangt.blog 原创深度指南：机场和 VPN 区别、每 GB 成本核算、常用节点协议对比与防踩坑核查清单。"
+      "summary": "阅读 jichangt.blog 100 篇原创机场与 VPN 深度文章：选型避坑、品牌横向对比、VLESS/Trojan 协议科普、AI 访问与流媒体流量实战。"
     },
     {
       "path": "blog/how-to-choose-airport-vpn/index.html",
@@ -2533,6 +2715,671 @@ window.SITE_DATA = {
       "keywords": "机场跑路,梯子避坑,安全VPN选择",
       "category": "博客文章",
       "summary": "买机场或梯子前必读：从域名年龄、支付方式、超低价年付诱饵到客户端安全性，汇总 8 个可落地的风险识别信号。"
+    },
+    {
+      "path": "blog/monthly-vs-annual-airport-plan/index.html",
+      "title": "机场买月付还是年付好？从现金流与风险收益比算清账",
+      "keywords": "机场月付还是年付,机场年付风险,梯子怎么买划算",
+      "category": "博客文章",
+      "summary": "客观对比机场月付与年付的真实风险收益比：为什么首次选购绝不建议年付，以及什么时候才值得考虑长周期折扣。"
+    },
+    {
+      "path": "blog/airport-device-limit-explained/index.html",
+      "title": "机场“限制几台设备”是怎么算的？同时在线 IP 与并发机制解析",
+      "keywords": "机场设备限制,同时在线设备数,机场IP限制",
+      "category": "博客文章",
+      "summary": "买前必看：搞懂机场标称的 3 台、4 台、5 台或 8 台设备限制是如何统计的，防止多人合租或软路由引发账号封禁。"
+    },
+    {
+      "path": "blog/student-low-budget-vpn-strategy/index.html",
+      "title": "学生党低预算机场怎么选？控制月支出在 10 元以内的实操思路",
+      "keywords": "学生党便宜机场,10元以内机场,低预算VPN",
+      "category": "博客文章",
+      "summary": "针对在校大学生查阅论文、GitHub、AI 对话需求，对比 ¥4.9–¥8 月付入门档与分流省流量技巧。"
+    },
+    {
+      "path": "blog/remote-work-stable-airport-guide/index.html",
+      "title": "远程办公与外贸团队机场选型要点：为什么“备用主线”必不可少",
+      "keywords": "外贸办公机场,跨境电商VPN,稳定办公梯子",
+      "category": "博客文章",
+      "summary": "面向涉外会议、Shopify/Amazon 后台与企业邮箱用户，分析为什么办公场景必须坚持“1 条主力专线 + 1 条备用不限时节点”。"
+    },
+    {
+      "path": "blog/unlimited-time-airport-package-guide/index.html",
+      "title": "不限时流量包机场划算吗？永久不清零背后的适用边界",
+      "keywords": "不限时机场,流量不清零机场,备用机场推荐",
+      "category": "博客文章",
+      "summary": "客观分析机场“不限时流量包”的计费逻辑、隐性账号回收条款与真实使用成本，帮你判断它是否比包月套餐划算。"
+    },
+    {
+      "path": "blog/how-to-read-airport-speed-charts/index.html",
+      "title": "怎么看懂机场测速图？单线程、多线程与晚高峰采样骗局",
+      "keywords": "机场测速图怎么看,多线程和单线程测速,机场跑分",
+      "category": "博客文章",
+      "summary": "揭秘常见机场测速图的测试条件差异：凌晨跑分 vs 晚高峰、多线程 vs 单线程、测速专网 vs 真实用户宽带。"
+    },
+    {
+      "path": "blog/closed-source-vs-open-source-vpn-clients/index.html",
+      "title": "自研机场客户端 vs 开源通用客户端（Clash/sing-box）安全性对比",
+      "keywords": "自研机场客户端安全吗,开源代理客户端,Clash Verge",
+      "category": "博客文章",
+      "summary": "对比一键登录式闭源客户端与开源客户端（Clash Verge Rev/v2rayN/sing-box）在上手门槛、权限透明度与安全性上的权衡。"
+    },
+    {
+      "path": "blog/airport-coupon-and-renewal-rules/index.html",
+      "title": "机场优惠码使用必看：一次性首购折扣 vs 循环续费折扣",
+      "keywords": "机场优惠码,折扣码规则,机场续费",
+      "category": "博客文章",
+      "summary": "汇总微风网络、飞猫云、无忧、闪跃、萤火虫、隐形人、全球云等优惠码使用注意事项，区分首单立减与循环折扣。"
+    },
+    {
+      "path": "blog/standby-airport-selection-guide/index.html",
+      "title": "为什么老玩家都会买一个“备用机场”？双通道防失联配置指南",
+      "keywords": "备用机场推荐,防失联梯子,双机场配置",
+      "category": "博客文章",
+      "summary": "解析单一机场突发维护、域名被墙或特殊时期波动时，如何利用第二条低成本备用通道保证工作不断线。"
+    },
+    {
+      "path": "blog/airport-traffic-reset-date-tips/index.html",
+      "title": "机场流量每月几号重置？按购买日滚动 vs 自然月 1 号清零",
+      "keywords": "机场流量重置,按月重置规则,流量清零时间",
+      "category": "博客文章",
+      "summary": "购买机场后发现月底流量不够用或刚买几天就重置了？了解面板常见的两种流量刷新计算规则。"
+    },
+    {
+      "path": "blog/airport-bandwidth-port-speed-truth/index.html",
+      "title": "套餐里的 300Mbps / 500Mbps / 1000Mbps 带宽限制是什么意思？",
+      "keywords": "机场带宽限制,500Mbps机场,1000Mbps端口",
+      "category": "博客文章",
+      "summary": "科学解释机场套餐表格中“端口带宽上限”的真实含义：它是峰值限速上限，而非最低带宽保障。"
+    },
+    {
+      "path": "blog/how-to-test-new-airport-in-first-week/index.html",
+      "title": "新买机场前 7 天怎么测最准？晚高峰与常用应用实测清单",
+      "keywords": "怎么测试机场好不好,机场晚高峰测试,新机场验收",
+      "category": "博客文章",
+      "summary": "买回月付机场后别只看一键测速绿字毫秒数，用这 5 项实战动作在第一周测出它适不适合长期留用。"
+    },
+    {
+      "path": "blog/airport-subscription-link-safety/index.html",
+      "title": "为什么说“机场订阅链接”等同于你的账号密码？防泄露指南",
+      "keywords": "机场订阅链接泄露,订阅Token安全,重置订阅方法",
+      "category": "博客文章",
+      "summary": "科普订阅 URL 内含的身份 Token 风险：为什么不要把订阅发给他人、截图发群或粘贴到陌生在线转换网站。"
+    },
+    {
+      "path": "blog/why-avoid-lifetime-free-airports/index.html",
+      "title": "“永久免费机场”和“一元机场”能长期当主力吗？成本账与隐私分析",
+      "keywords": "免费机场安全吗,一元机场能用吗,永久免费梯子风险",
+      "category": "博客文章",
+      "summary": "客观剖析完全免费或远低于服务器/带宽市场成本的超低价节点服务存在的拥堵、审计日志与安全隐患。"
+    },
+    {
+      "path": "blog/airport-multi-user-sharing-risks/index.html",
+      "title": "几个人合租一个机场账号好吗？账号风控与连坐隐患分析",
+      "keywords": "机场合租可以吗,机场账号共享风险,多人共用机场",
+      "category": "博客文章",
+      "summary": "针对宿舍同学或朋友合租机场账号常见疑问，分析 IP 超限封号、AI 风控冲突以及隐私隔离问题。"
+    },
+    {
+      "path": "blog/airport-panel-v2board-vs-sspanel/index.html",
+      "title": "机场后台面板科普：V2Board / Xboard / SSPanel 有什么不同？",
+      "keywords": "机场面板,V2Board,Xboard,SSPanel",
+      "category": "博客文章",
+      "summary": "帮新手看懂常见机场官网界面的差异，了解不同面板在订阅下发、节点状态查看与流量统计上的特点。"
+    },
+    {
+      "path": "blog/airport-ticket-support-etiquette/index.html",
+      "title": "机场节点连不上时怎么高效提工单？必附的 4 项排查信息",
+      "keywords": "机场工单怎么写,机场连不上客服排查,订阅失败",
+      "category": "博客文章",
+      "summary": "遇到节点大面积超时或订阅更新失败时，学会附带客户端名称、系统平台、运营商与错误日志，大幅加快工单处理。"
+    },
+    {
+      "path": "blog/how-to-switch-airports-smoothly/index.html",
+      "title": "更换新机场时如何无缝迁移客户端配置？保留分流规则技巧",
+      "keywords": "更换机场教程,Clash换订阅,小火箭换机场",
+      "category": "博客文章",
+      "summary": "无需重装 Clash 或 Shadowrocket，只需删除过期订阅、导入新订阅链接并核对策略组即可 1 分钟完成迁移。"
+    },
+    {
+      "path": "blog/china-telecom-unicom-mobile-routing/index.html",
+      "title": "电信、联通、移动三大运营商选机场节点的差异化规律",
+      "keywords": "移动用什么机场,电信联通节点区别,三网优化机场",
+      "category": "博客文章",
+      "summary": "解释为什么同一款机场在朋友家电信飞快、在你家移动却卡顿：三大运营商国际出口特性与多线中转的价值。"
+    },
+    {
+      "path": "blog/ipv6-on-airport-nodes-guide/index.html",
+      "title": "校园网/家庭宽带开启 IPv6 后影响代理分流吗？开关取舍建议",
+      "keywords": "IPv6影响代理吗,Clash关闭IPv6,校园网IPv6梯子",
+      "category": "博客文章",
+      "summary": "讲解国内环境开启 IPv6 后访问海外网站时常见的连接慢、分流规则失效与部分节点不支持 IPv6 的排查方法。"
+    },
+    {
+      "path": "blog/breezenet-vs-feimaoyun-comparison/index.html",
+      "title": "微风网络 vs 飞猫云怎么选？¥8/200GB 与 ¥16/350GB 纯月付对比",
+      "keywords": "微风网络vs飞猫云,平价机场对比,性价比机场推荐",
+      "category": "博客文章",
+      "summary": "对比微风网络（¥8/月 200GB）与飞猫云（年付折算 ¥7/月 · 纯月付 ¥16/350GB）在纯月付门槛、协议与设备上的真实差异。"
+    },
+    {
+      "path": "blog/breezenet-vs-feiv-entry-tier/index.html",
+      "title": "微风网络 vs 飞V 对比：¥8 入门与 ¥4.9 超低门槛选谁？",
+      "keywords": "微风网络和飞V对比,便宜月付机场,飞V机场怎么样",
+      "category": "博客文章",
+      "summary": "详细对比 ¥4.9/月起的飞V 与 ¥8/月起的微风网络 Breezenet 在流量、端口带宽、线路定位与不限时备用包上的区别。"
+    },
+    {
+      "path": "blog/feimaoyun-annual-vs-monthly/index.html",
+      "title": "飞猫云买 ¥7 年付折算还是 ¥16 纯月付？详细算账对比",
+      "keywords": "飞猫云套餐怎么选,飞猫云年付划算吗,飞猫云评测",
+      "category": "博客文章",
+      "summary": "剖析飞猫云两大主力档位的流量、设备限制（4台 vs 6台）、端口带宽（400M vs 800M）与资金安全边界。"
+    },
+    {
+      "path": "blog/firefly-monthly-vs-annual-math/index.html",
+      "title": "萤火虫 Firefly 套餐反常识对比：为什么月付 ¥16 比年付 ¥8 更划算？",
+      "keywords": "萤火虫机场套餐,Firefly机场怎么样,萤火虫优惠码",
+      "category": "博客文章",
+      "summary": "通过数学核算揭示萤火虫 Firefly 套餐秘密：标准月付版 ¥16/160GB 每 GB 成本仅 ¥0.100，比年付折算档 ¥0.133/GB 更低。"
+    },
+    {
+      "path": "blog/yinxingren-vs-flashleap-vs-lingmao/index.html",
+      "title": "隐形人 vs 闪跃 FlashLeap vs 灵猫：¥24-¥25 纯专线三强怎么选？",
+      "keywords": "隐形人vs闪跃,灵猫机场对比,25元专线机场",
+      "category": "博客文章",
+      "summary": "横向比对三大中端专线定位品牌（隐形人 ¥24/144GB、闪跃 ¥24/150GB、灵猫 ¥25/150GB）的设备并发、优惠码与高配方案。"
+    },
+    {
+      "path": "blog/twenty-yuan-tier-four-brands-compare/index.html",
+      "title": "¥20 月付经典档四强对比：暮光、跨界、灵动云、全球云怎么选？",
+      "keywords": "20元机场推荐,暮光网络对比全球云,跨界灵动云",
+      "category": "博客文章",
+      "summary": "对比同为 ¥20/月起步的四家品牌在月流量（100GB vs 120GB）、传输协议（VLESS / Trojan / SS）与优惠码上的差异。"
+    },
+    {
+      "path": "blog/wavenet-vs-laddercloud-high-tier/index.html",
+      "title": "浪网 WaveNet vs 梯子云 LadderCloud：¥25-¥30 高阶档位对比",
+      "keywords": "浪网WaveNet对比梯子云,高价机场区别,LadderCloud评测",
+      "category": "博客文章",
+      "summary": "对比起步 ¥30/150GB 的浪网 WaveNet 与起步 ¥25/125GB（最高 500GB）的梯子云 LadderCloud 各自适用场景。"
+    },
+    {
+      "path": "blog/wuyou-vs-quanqiuyun-budget-line/index.html",
+      "title": "无忧 ¥19 vs 全球云 ¥20 对比：IPLC 传统协议 vs 中转双协议",
+      "keywords": "无忧机场vs全球云,19元IPLC机场,优惠码对比",
+      "category": "博客文章",
+      "summary": "深入比较无忧（¥19/100GB · SS/V2Ray · 优惠码 wuyou666）与全球云（¥20/120GB · VLESS/Trojan · 优惠码 tt88）。"
+    },
+    {
+      "path": "blog/multi-device-5-to-8-airports/index.html",
+      "title": "同时在线 5 台以上设备选哪家？支持 5–8 台并发的机场盘点",
+      "keywords": "多设备机场,支持8台设备机场,5设备以上梯子",
+      "category": "博客文章",
+      "summary": "盘点 14 家机场中允许 5 台、6 台及 8 台同时在线的套餐档位（隐形人、浪网、萤火虫月付、微风/飞猫云进阶等）。"
+    },
+    {
+      "path": "blog/under-10-yuan-monthly-airports/index.html",
+      "title": "每月 10 元以内有哪些机场可选？纯月付 vs 年付折算实话实说",
+      "keywords": "10元以下机场,8元机场推荐,5元梯子",
+      "category": "博客文章",
+      "summary": "梳理标价在 ¥4.9–¥8/月的四款产品（飞V、微风网络、飞猫云年付、萤火虫年付），提醒预算敏感用户的真实支出差异。"
+    },
+    {
+      "path": "blog/twenty-yuan-monthly-airports-guide/index.html",
+      "title": "20 元左右主流月付机场选型汇总：100GB-500GB 跨度巨大",
+      "keywords": "20元左右机场,16元机场推荐,性价比月付梯子",
+      "category": "博客文章",
+      "summary": "在 ¥16–¥20 区间汇集了微风进阶、飞猫云月付、萤火虫月付、无忧、暮光、跨界、灵动云与全球云，教你一眼挑对。"
+    },
+    {
+      "path": "blog/iepl-iplc-dedicated-line-brands-summary/index.html",
+      "title": "14 家中哪些标明了 IEPL / IPLC 专线？入门门槛从 ¥8 到 ¥25",
+      "keywords": "IEPL专线机场,IPLC机场有哪些,专线梯子区别",
+      "category": "博客文章",
+      "summary": "整理微风网络、飞猫云、无忧、灵猫、闪跃、跨界、隐形人与暮光网络的专线定位差异，提醒甄别“混合专线”与“纯专线”。"
+    },
+    {
+      "path": "blog/vless-protocol-airports-roundup/index.html",
+      "title": "支持 VLESS 现代协议的机场汇总：微风、暮光、萤火虫、浪网、全球云",
+      "keywords": "VLESS协议机场,支持VLESS梯子,全球云微风网络",
+      "category": "博客文章",
+      "summary": "聚焦微风网络、暮光网络、萤火虫、浪网 WaveNet 与全球云的 VLESS 协议生态，对比价格门槛与双协议冗余。"
+    },
+    {
+      "path": "blog/trojan-protocol-airports-analysis/index.html",
+      "title": "采用 Trojan 协议的机场怎么选？灵动云 vs 全球云深度对比",
+      "keywords": "Trojan机场推荐,灵动云和全球云对比,Trojan协议",
+      "category": "博客文章",
+      "summary": "对比两家明确支持 Trojan TLS 伪装协议的 ¥20 档机场（灵动云 ¥20/100GB vs 全球云 ¥20/120GB）并给出选用建议。"
+    },
+    {
+      "path": "blog/shadowsocks-protocol-airports-analysis/index.html",
+      "title": "支持 Shadowsocks 协议的机场还有哪些？无忧与跨界对比分析",
+      "keywords": "Shadowsocks机场,SS协议机场推荐,软路由机场",
+      "category": "博客文章",
+      "summary": "对比依然提供 Shadowsocks 协议支持的无忧（¥19/100GB）与跨界（¥20/120GB）在软路由与低功耗设备上的表现定位。"
+    },
+    {
+      "path": "blog/300gb-plus-heavy-traffic-airports/index.html",
+      "title": "每月需要 300GB 以上大流量选哪几家最省钱？前 6 强单价排座次",
+      "keywords": "大流量机场推荐,500GB机场,300GB梯子月付",
+      "category": "博客文章",
+      "summary": "专为 4K 影音、大文件同步与重度开发用户整理：对比微风进阶 ¥18/500GB、飞猫云 ¥16/350GB 等高流量档位真实成本。"
+    },
+    {
+      "path": "blog/all-coupons-summary-and-check/index.html",
+      "title": "7 个可用机场优惠码整理：微风/飞猫云/无忧/闪跃/萤火虫/隐形人/全球云",
+      "keywords": "机场优惠码汇总,微风网络优惠码,隐形人优惠码",
+      "category": "博客文章",
+      "summary": "一站汇总 weifeng90、flycat888、wuyou666、shanyue、firefly、yxr888、tt88 七个参考优惠码及对应品牌。"
+    },
+    {
+      "path": "blog/yinxingren-vs-wavenet-8-devices/index.html",
+      "title": "8 台设备上限对决：隐形人主力版 ¥48 vs 浪网 WaveNet 旗舰 ¥58",
+      "keywords": "隐形人vs浪网,8台设备机场,多设备VPN推荐",
+      "category": "博客文章",
+      "summary": "对比两款均提供高达 8 台设备同时在线的旗舰月付档位在价格、流量（350GB vs 360GB）与客户端自由度上的区别。"
+    },
+    {
+      "path": "blog/breezenet-review-summary-guide/index.html",
+      "title": "微风网络为什么排在推荐首位？客观解读它的优势与局限性",
+      "keywords": "微风网络怎么样,微风网络机场评测,Breezenet好不好",
+      "category": "博客文章",
+      "summary": "不吹不黑分析微风网络 Breezenet 的真实定位：为何 ¥8/200GB 受到新手欢迎，以及需要注意的 3 个局限性。"
+    },
+    {
+      "path": "blog/muguang-vs-flashleap-comparison/index.html",
+      "title": "暮光网络 ¥20 vs 闪跃 FlashLeap ¥24 对比：120GB 与 150GB 专线怎么挑？",
+      "keywords": "暮光网络vs闪跃,FlashLeap对比,专线机场推荐",
+      "category": "博客文章",
+      "summary": "对比两家月付只差 4 元的专线定位机场：每 GB 单价（¥0.167 vs ¥0.160）、协议差异及高配版对比。"
+    },
+    {
+      "path": "blog/how-to-use-compare-tool-effectively/index.html",
+      "title": "如何用好 jichangt.blog 横向比较工具：4 步锁定最适合自己的机场",
+      "keywords": "机场对比工具,VPN比较方法,如何选机场",
+      "category": "博客文章",
+      "summary": "介绍使用 jichangt.blog/compare/ 同屏比对价格、流量、每 GB 单价、协议与设备限制的筛选策略。"
+    },
+    {
+      "path": "blog/airport-for-minimalist-light-users/index.html",
+      "title": "每月流量不到 50GB 的轻度用户买哪款机场最省钱？",
+      "keywords": "轻度用户机场,50GB机场推荐,查资料梯子",
+      "category": "博客文章",
+      "summary": "面向仅用于查 Google 学术、收发 Gmail、偶尔查资料的低流量用户，核算月付微风/飞V 与不限时流量包的 1 年总成本。"
+    },
+    {
+      "path": "blog/upgrade-from-entry-to-pro-plan/index.html",
+      "title": "什么时候该从入门套餐升级到进阶/旗舰版？4 个判断信号",
+      "keywords": "机场套餐升级,入门版够用吗,机场进阶版",
+      "category": "博客文章",
+      "summary": "分析从 100GB/4 设备升级到 300GB+/6 设备套餐的合理时机，避免盲目为用不完的流量和端口买单。"
+    },
+    {
+      "path": "blog/airport-for-family-shared-devices/index.html",
+      "title": "一家多设备（手机+电脑+iPad+电视）用机场怎么控制设备并发？",
+      "keywords": "家庭多设备机场,电视手机共用梯子,并发限制",
+      "category": "博客文章",
+      "summary": "当家里有 6–8 台电子设备需要访问海外资源时，如何选择高设备上限套餐或通过旁路由合并出口计数。"
+    },
+    {
+      "path": "blog/evaluating-new-airport-brand-checklist/index.html",
+      "title": "面对没听过的新机场品牌，编辑部是如何做基础参数核验的？",
+      "keywords": "机场评估标准,新机场可靠吗,编辑核验方法",
+      "category": "博客文章",
+      "summary": "公开 jichangt.blog 对收录品牌进行资料审核的思路：为什么我们坚持不编造跑分、要求清晰区分纯月付与折算价。"
+    },
+    {
+      "path": "blog/vless-vs-trojan-protocol-detail/index.html",
+      "title": "VLESS 与 Trojan 协议深度对比：握手开销、伪装机制与客户端支持",
+      "keywords": "VLESS和Trojan区别,Trojan协议原理,VLESS优势",
+      "category": "博客文章",
+      "summary": "从加密冗余、TLS 依赖与客户端兼容度对比 VLESS 和 Trojan 协议，帮你理解全球云等双协议机场的技术意义。"
+    },
+    {
+      "path": "blog/vless-reality-technology-explained/index.html",
+      "title": "VLESS + Reality 是什么技术？为什么不用自己申请域名证书？",
+      "keywords": "VLESS Reality原理,XTLS Reality,抗探测协议",
+      "category": "博客文章",
+      "summary": "用通俗语言解释 Reality 如何在不暴露自有域名 TLS 证书指纹的前提下，伪装成正常大厂 HTTPS 站点握手。"
+    },
+    {
+      "path": "blog/hysteria2-quic-protocol-explained/index.html",
+      "title": "Hysteria2 协议有什么优缺点？适合高丢包弱网吗？",
+      "keywords": "Hysteria2协议,QUIC代理,UDP限速",
+      "category": "博客文章",
+      "summary": "分析基于 UDP/QUIC 的 Hysteria2 协议拥塞控制原理，解释其在跨国直连丢包环境提速显著却怕运营商 UDP QoS 的原因。"
+    },
+    {
+      "path": "blog/shadowsocks-aead-vs-legacy/index.html",
+      "title": "Shadowsocks 在 2026 年过时了吗？AEAD 与专线结合的定位",
+      "keywords": "Shadowsocks还能用吗,SS AEAD加密,软路由协议",
+      "category": "博客文章",
+      "summary": "客观评价 Shadowsocks 协议在当前网络环境下的适用边界：为何公网直连不推荐，而全专线架构与软路由依然使用它。"
+    },
+    {
+      "path": "blog/wireguard-strengths-and-limits/index.html",
+      "title": "WireGuard 协议为什么速度快但直连受限？架构与适用场景解析",
+      "keywords": "WireGuard协议,WireGuard能翻墙吗,VPN协议区别",
+      "category": "博客文章",
+      "summary": "解析 WireGuard 代码精简、移动切换快的设计亮点，以及在严格深度包检测环境中需要外层混淆封装的原因。"
+    },
+    {
+      "path": "blog/hongkong-mega-i-datacenter-guide/index.html",
+      "title": "机场常见“香港 Mega-i”机房是什么来头？为什么延迟能低至十几毫秒？",
+      "keywords": "香港Mega-i机房,香港机场节点延迟,亚太BGP枢纽",
+      "category": "博客文章",
+      "summary": "介绍机场节点列表中高频出现的香港 Mega-i 数据中心：地理位置优势、BGP 网络互联密度与常见使用场景。"
+    },
+    {
+      "path": "blog/japan-tokyo-equinix-ty8-guide/index.html",
+      "title": "日本东京节点（Equinix TY8）适合什么用途？AI、日服与流媒体解析",
+      "keywords": "日本机场节点,Equinix TY8,ChatGPT日本节点",
+      "category": "博客文章",
+      "summary": "分析东京机房节点为什么是 ChatGPT/Claude、动画疯、日服游戏与华北/华东用户的高频主力选择。"
+    },
+    {
+      "path": "blog/singapore-global-switch-node-guide/index.html",
+      "title": "新加坡节点（Global Switch）特点：东南亚电商与 AI 备选枢纽",
+      "keywords": "新加坡机场节点,Global Switch节点,东南亚节点",
+      "category": "博客文章",
+      "summary": "解析新加坡机房节点在东南亚 TikTok 运营、AI 访问以及华南用户备用低丢包路由中的核心作用。"
+    },
+    {
+      "path": "blog/taiwan-chief-telecom-node-guide/index.html",
+      "title": "台湾台北节点（是方电讯 Chief Telecom）适合看什么？繁体内容与港澳台番剧",
+      "keywords": "台湾机场节点,是方电讯,港澳台限定节点",
+      "category": "博客文章",
+      "summary": "说明台湾节点在 Bilibili 港澳台限定、巴哈姆特动画疯、繁中资讯及近距离低延迟浏览中的独特价值。"
+    },
+    {
+      "path": "blog/us-los-angeles-one-wilshire-guide/index.html",
+      "title": "美国洛杉矶节点（One Wilshire）延迟 120ms+ 为什么依然必不可少？",
+      "keywords": "美国机场节点,One Wilshire,美区AI节点",
+      "category": "博客文章",
+      "summary": "解释为什么美国西海岸节点延迟在 115–150ms 左右，却依然是美区 Apple ID、PayPal、OpenAI 与学术科研不可或缺的节点。"
+    },
+    {
+      "path": "blog/europe-frankfurt-london-node-guide/index.html",
+      "title": "欧洲节点（德国法兰克福 / 英国伦敦）适合哪些特定场景？",
+      "keywords": "欧洲机场节点,德国英国节点,Telehouse机房",
+      "category": "博客文章",
+      "summary": "分析欧洲节点（参考延迟 129–171ms）在外贸独立站欧洲客户视角预览、欧盟合规服务与学术期刊检索中的实用价值。"
+    },
+    {
+      "path": "blog/iepl-vs-iplc-cost-difference/index.html",
+      "title": "为什么真正的 IEPL / IPLC 专线机场很难做到 5 元无限流量？",
+      "keywords": "IEPL专线成本,IPLC为什么贵,专线机场定价",
+      "category": "博客文章",
+      "summary": "从企业级跨境专线月租成本科普为什么“超低价无限流量真专线”违背商业常识，教你识别合理的专线定价区间。"
+    },
+    {
+      "path": "blog/ping-jitter-loss-metrics-explained/index.html",
+      "title": "机场测速表里的延迟 Ping、抖动 Jitter 与丢包率 Loss 哪个更关键？",
+      "keywords": "网络抖动Jitter,丢包率Loss,延迟Ping怎么看",
+      "category": "博客文章",
+      "summary": "为什么有时 50ms 低延迟节点反而卡顿，而 120ms 节点视频丝滑？一文讲透延迟、抖动与丢包率对体验的真实权重。"
+    },
+    {
+      "path": "blog/tcp-vs-udp-cross-border-behavior/index.html",
+      "title": "跨境网络下 TCP 与 UDP 传输的区别：为什么游戏加速器与机场不同？",
+      "keywords": "机场打游戏可以吗,TCP和UDP代理,UDP转发",
+      "category": "博客文章",
+      "summary": "讲解网页/视频默认依赖 TCP/QUIC 与外服联机游戏依赖 UDP 转发的区别，说明普通机场能否替代专业游戏加速器。"
+    },
+    {
+      "path": "blog/cn2-gia-vs-bgp-transit-explained/index.html",
+      "title": "CN2 GIA、9929、CMIN2 与普通 BGP 中转线路有什么区别？",
+      "keywords": "CN2 GIA是什么,联通9929,BGP中转线路",
+      "category": "博客文章",
+      "summary": "梳理自建 VPS 与商业机场常提及的三大运营商高端精品网名称，以及它们与国内机房转发（中转）的架构差异。"
+    },
+    {
+      "path": "blog/single-thread-vs-multi-thread-speed/index.html",
+      "title": "测速跑分几百兆，为什么下载单个文件只有几 MB/s？单线程瓶颈解析",
+      "keywords": "单线程速度慢,机场多线程测速,TCP BBR优化",
+      "category": "博客文章",
+      "summary": "解释 Speedtest 多线程并发拉满与 YouTube/GitHub 单线程传输之间的带宽调度差异，以及 BBR 拥塞控制的作用。"
+    },
+    {
+      "path": "blog/tls-sni-and-ech-privacy-basics/index.html",
+      "title": "什么是 SNI 域名嗅探与 TLS 1.3？现代加密代理如何隐蔽访问域名？",
+      "keywords": "SNI嗅探,TLS1.3原理,HTTPS代理隐私",
+      "category": "博客文章",
+      "summary": "科普为什么普通 HTTPS 依然会在握手阶段明文暴露你访问的域名（SNI），以及通过代理隧道封装如何解决该问题。"
+    },
+    {
+      "path": "blog/ws-vs-grpc-transport-layer/index.html",
+      "title": "订阅节点里的 WS（WebSocket）和 gRPC 传输层是什么意思？",
+      "keywords": "WebSocket代理,gRPC传输,节点传输层",
+      "category": "博客文章",
+      "summary": "解释节点名称中偶尔出现的 WS、gRPC 标识的含义：它们决定流量如何穿过 CDN 或反向代理层到达落地机。"
+    },
+    {
+      "path": "blog/mux-multiplexing-pros-and-cons/index.html",
+      "title": "客户端里的 MUX（多路复用）开关要不要开？优缺点与副作用解析",
+      "keywords": "Clash MUX开启吗,v2rayN Mux设置,多路复用缺点",
+      "category": "博客文章",
+      "summary": "解释 MUX 将多个小请求合并入一条 TCP 隧道的原理，以及为什么对高吞吐 4K 视频或弱网环境下不建议强开 MUX。"
+    },
+    {
+      "path": "blog/native-ip-vs-datacenter-ip/index.html",
+      "title": "什么是“原生 IP / 双 ISP 住宅 IP”与普通“机房 IP（IDC）”？",
+      "keywords": "原生IP是什么意思,双ISP IP,机房IP区别",
+      "category": "博客文章",
+      "summary": "剖析机场宣传中高频出现的“原生住宅落地”、“双 ISP”概念，说明它们在流媒体/AI 风控中的作用以及虚标辨别。"
+    },
+    {
+      "path": "blog/evening-peak-congestion-why-it-happens/index.html",
+      "title": "为什么机场总在晚上 8 点到 11 点变慢？晚高峰国际出口拥塞原理",
+      "keywords": "机场晚高峰卡顿,晚上8点梯子慢,国际出口拥塞",
+      "category": "博客文章",
+      "summary": "从物理国际海缆容量与机场共享带宽池两方面，科学解释每晚黄金时段代理速度下降、延迟飙升的原因。"
+    },
+    {
+      "path": "blog/airport-relay-vs-direct-vps-selfhost/index.html",
+      "title": "自己租 VPS 买服务器搭节点，还是直接买现成机场划算？全账对比",
+      "keywords": "自建VPS和买机场哪个好,自建梯子成本,VPS搭节点",
+      "category": "博客文章",
+      "summary": "对比个人租用海外 VPS（如 $5/月）自建节点与购买 ¥8–¥25/月机场在带宽质量、换 IP 成本与运维精力上的巨大差距。"
+    },
+    {
+      "path": "blog/anycast-and-cdn-in-proxy-networks/index.html",
+      "title": "部分机场说的“Anycast 任播入口”和 CDN 优选 IP 是什么意思？",
+      "keywords": "Anycast节点,CDN优选IP,机场应急节点",
+      "category": "博客文章",
+      "summary": "解释为什么有的节点接入点能自动就近连入最近边缘机房，以及 CDN 中转作为“应急保底节点”的速度局限。"
+    },
+    {
+      "path": "blog/dns-fake-ip-vs-redir-host/index.html",
+      "title": "Clash 配置中的 Fake-IP 与 Redir-Host 模式有什么区别？",
+      "keywords": "Clash Fake-IP和Redir-Host区别,Fake-IP缺点,DNS分流模式",
+      "category": "博客文章",
+      "summary": "对比两种 DNS 拦截处理机制在首包响应速度、局部内网域名冲突与系统代理兼容性上的差异。"
+    },
+    {
+      "path": "blog/how-to-check-node-multiplier-in-client/index.html",
+      "title": "怎么看节点名称后面的 0.5x、1x、2x、5x？流量扣费实战案例",
+      "keywords": "机场节点倍率怎么算,0.5x节点,2x倍率扣除",
+      "category": "博客文章",
+      "summary": "结合日常 4K 视频与下载场景，演示 0.5x 下载节点、1x 常规节点与 2x 高级专线节点的流量扣减实算。"
+    },
+    {
+      "path": "blog/chatgpt-cloudflare-captcha-reasons/index.html",
+      "title": "使用 ChatGPT 总是弹出人机验证或提示拒绝服务？4 个核心原因解析",
+      "keywords": "ChatGPT节点推荐,ChatGPT人机验证,OpenAI IP封控",
+      "category": "博客文章",
+      "summary": "分析触发 ChatGPT / OpenAI 风控报错的四大常见原因：共享 IP 并发过高、地区不匹配、节点频繁跳变与浏览器指纹缓存。"
+    },
+    {
+      "path": "blog/claude-ip-purity-requirements/index.html",
+      "title": "Claude 账号为什么对节点 IP 纯净度更敏感？注册与日常防封建议",
+      "keywords": "Claude节点要求,Claude封号原因,AI专用机场",
+      "category": "博客文章",
+      "summary": "梳理 Claude 对出口 IP 风险评分、多地区跳变与账号注册验证的特殊敏感性，帮助开发者减少误封风险。"
+    },
+    {
+      "path": "blog/ai-api-terminal-proxy-setup/index.html",
+      "title": "本地命令行调用 OpenAI / Claude / Gemini API 总是超时怎么办？",
+      "keywords": "Python OpenAI API代理,终端调用Claude超时,TUN模式API",
+      "category": "博客文章",
+      "summary": "解决网页能打开 ChatGPT 但本地跑 Python `openai` SDK 或 `curl` 却报连接超时（Timeout）的 TUN 与环境变量设置。"
+    },
+    {
+      "path": "blog/github-clone-and-releases-speedup/index.html",
+      "title": "GitHub 克隆缓慢、Release 下载断流？开发者的代理分流最佳实践",
+      "keywords": "GitHub加速代理,Git克隆慢解决,HuggingFace代理",
+      "category": "博客文章",
+      "summary": "介绍如何通过局部 Git 代理配置与智能分流规则，让 GitHub 大仓库克隆、Docker 镜像与 HuggingFace 模型下载既快又不浪费国内速度。"
+    },
+    {
+      "path": "blog/remote-ssh-and-cloud-console-stability/index.html",
+      "title": "管理海外云服务器（AWS/GCP/Cloudflare）用什么节点最稳定？",
+      "keywords": "海外服务器SSH卡顿,Cloudflare控制台慢,开发梯子推荐",
+      "category": "博客文章",
+      "summary": "针对登录 AWS、Google Cloud、Cloudflare 与 SSH 维护海外服务器时怕掉线卡死的痛点，给出选型与 SSH ProxyCommand 建议。"
+    },
+    {
+      "path": "blog/cross-border-ecommerce-account-isolation/index.html",
+      "title": "跨境电商（Amazon/Shopify/TikTok）能直接用共享机场登店铺主账号吗？",
+      "keywords": "跨境电商能用机场吗,Amazon防关联IP,TikTok电商节点",
+      "category": "博客文章",
+      "summary": "明确区分选品调研、竞品浏览（可用机场）与核心店铺后台登录（需独立固定 IP 环境），避免因共用出口引发店铺风控。"
+    },
+    {
+      "path": "blog/youtube-4k-hourly-traffic-consumption/index.html",
+      "title": "看 YouTube 1080P 和 4K 视频每小时到底消耗多少 GB 流量？实算参考",
+      "keywords": "4K视频每小时多少流量,100GB够看多久YouTube,流媒体流量计算",
+      "category": "博客文章",
+      "summary": "按不同视频清晰度（720P / 1080P / 4K 60fps）的真实码率估算每小时耗流量，帮你精准对应到 14 家机场的套餐容量。"
+    },
+    {
+      "path": "blog/netflix-regional-library-and-ip-check/index.html",
+      "title": "为什么连了节点看 Netflix 却只显示自制剧？版权片库识别原理解析",
+      "keywords": "Netflix只能看自制剧,流媒体解锁原理,Netflix片库",
+      "category": "博客文章",
+      "summary": "科普流媒体如何区分仅放行自制剧的机房 IP 与完整解锁当地版权片库的原生节点，以及如何排查 DNS 缓存干扰。"
+    },
+    {
+      "path": "blog/bilibili-hk-tw-macau-nodes-guide/index.html",
+      "title": "看 Bilibili 港澳台限定番剧应该选香港还是台湾节点？分流设置建议",
+      "keywords": "Bilibili港澳台节点,台湾香港节点看番,B站分流",
+      "category": "博客文章",
+      "summary": "讲解国内主流规则库如何默认直连 B 站、以及如何将港澳台限定接口分流至香港或台湾节点的配置思路。"
+    },
+    {
+      "path": "blog/why-streaming-region-did-not-change/index.html",
+      "title": "明明在客户端切换了国家节点，为什么网站显示的还是国内或上一个地区？",
+      "keywords": "切换节点IP没变,代理不生效原因,Chrome QUIC问题",
+      "category": "博客文章",
+      "summary": "排查切换日本/美国节点后目标平台依然提示原地区的原因：未开系统代理、浏览器 QUIC 缓存、全局路由误选 Direct 与多插件冲突。"
+    },
+    {
+      "path": "blog/how-to-save-airport-traffic-daily/index.html",
+      "title": "流量总是不够用？这 6 个设置能帮你把每月机场消耗压低一半",
+      "keywords": "机场流量消耗太快,怎么省机场流量,防止流量偷跑",
+      "category": "博客文章",
+      "summary": "针对系统自动更新、网盘同步、4K 自动最高画质与误开全局模式四大“流量黑洞”，提供可落地的客户端防偷跑设置。"
+    },
+    {
+      "path": "blog/apple-music-spotify-and-disney-nodes/index.html",
+      "title": "听海外流媒体音乐（Spotify/Apple Music）很费机场流量吗？",
+      "keywords": "Spotify耗流量吗,Apple Music代理流量,听歌梯子",
+      "category": "博客文章",
+      "summary": "对比音乐流媒体与视频流媒体的流量量级差异，告诉你在 100GB 月付下如何轻松支撑全天海外音乐播放。"
+    },
+    {
+      "path": "blog/avoid-p2p-torrent-on-airport-nodes/index.html",
+      "title": "为什么绝大多数机场禁止在节点上跑 BT/PT 种子下载（P2P）？",
+      "keywords": "机场可以下BT吗,DMCA版权投诉,节点禁止P2P",
+      "category": "博客文章",
+      "summary": "说明海外机房对版权投诉（DMCA）零容忍的原因，以及 BT 客户端走全局代理导致账号被封和流量瞬间耗尽的风险。"
+    },
+    {
+      "path": "blog/tiktok-node-selection-basics/index.html",
+      "title": "TikTok 刷视频与常规访问对节点地区、手机 SIM 卡与系统语言的要求",
+      "keywords": "TikTok机场节点,TikTok黑屏原因,东南亚节点",
+      "category": "博客文章",
+      "summary": "简要说明常规浏览海外短视频平台时涉及的地区一致性原则，区分娱乐观看与商业店铺号的不同网络要求。"
+    },
+    {
+      "path": "blog/how-to-check-remaining-traffic-and-logs/index.html",
+      "title": "怎么实时查看今天用了多少机场流量？Clash 连接日志与面板对比",
+      "keywords": "查看机场流量统计,Clash连接日志,找出偷跑流量软件",
+      "category": "博客文章",
+      "summary": "教你利用 Clash Verge Rev「连接（Connections）」页面查看实时吞吐大户进程与域名，快速揪出偷跑流量的软件。"
+    },
+    {
+      "path": "blog/separate-email-for-airport-registration/index.html",
+      "title": "为什么注册机场账号强烈建议使用独立备用邮箱？隐私隔离 3 原则",
+      "keywords": "注册机场用什么邮箱,邮箱隐私隔离,密码撞库防范",
+      "category": "博客文章",
+      "summary": "讲解在注册各类网络服务时做好邮箱隔离与密码独立的重要性，防范第三方数据库泄露引发的撞库风险。"
+    },
+    {
+      "path": "blog/public-wifi-and-proxy-encryption/index.html",
+      "title": "在咖啡店、机场或酒店公共 Wi-Fi 上网，开代理能防数据窃听吗？",
+      "keywords": "公共Wi-Fi安全,开梯子防窃听,机场加密安全",
+      "category": "博客文章",
+      "summary": "解析在开放热点环境下使用加密代理或商业 VPN 隧道如何防止同一局域网下的流量嗅探与中间人监听。"
+    },
+    {
+      "path": "blog/domestic-apps-slow-when-proxy-on/index.html",
+      "title": "开启代理后打开淘宝、微信、抖音变慢或打不开怎么办？",
+      "keywords": "开VPN后国内网站变慢,开代理微信卡顿,Clash国内直连",
+      "category": "博客文章",
+      "summary": "解决开启代理软件后国内微信图片加载慢、淘宝网页转圈的问题：修正 Global 模式误触、DNS 污染与安卓分应用绕过。"
+    },
+    {
+      "path": "blog/computer-sleep-wake-no-internet-fix/index.html",
+      "title": "电脑休眠唤醒后有 Wi-Fi 却上不了网？TUN 网卡假死恢复技巧",
+      "keywords": "电脑休眠后VPN断网,Mac合盖唤醒连不上,TUN网卡假死",
+      "category": "博客文章",
+      "summary": "解释笔记本合盖休眠导致虚拟网卡句柄失效或本地端口挂起的原因，以及无需重启电脑的 10 秒恢复法。"
+    },
+    {
+      "path": "blog/how-to-tell-local-isp-vs-node-down/index.html",
+      "title": "全部节点突然超时：如何快速区分是自己本地网络问题还是机场宕机？",
+      "keywords": "机场节点全红超时,订阅更新失败,节点全部挂了排查",
+      "category": "博客文章",
+      "summary": "提供一套简单高效的交叉测试流程（切换手机热点、检查系统时间、更新订阅、查官网公告），不盲目干等。"
+    },
+    {
+      "path": "blog/browser-doh-conflict-with-proxy/index.html",
+      "title": "Chrome / Edge 自带的“使用安全 DNS”要不要关？与代理客户端冲突解析",
+      "keywords": "Chrome安全DNS冲突,浏览器DoH关闭,Clash域名分流失效",
+      "category": "博客文章",
+      "summary": "解释浏览器开启内置 DoH 后绕过系统代理直接向阿里/腾讯 DoH 查询域名，导致 Clash 无法拿到真实域名进行分流的隐蔽坑点。"
+    },
+    {
+      "path": "blog/airport-domain-blocked-how-to-update/index.html",
+      "title": "机场旧官网打不开了，客户端里的订阅也更新失败怎么办？",
+      "keywords": "机场官网打不开,订阅更新失败怎么办,机场防失联页",
+      "category": "博客文章",
+      "summary": "教你区分本地未开代理更新订阅导致失败 vs 官网域名变更，以及平时如何提前保存机场防失联发布页。"
+    },
+    {
+      "path": "blog/multiple-proxy-extensions-conflict/index.html",
+      "title": "浏览器装了 SwitchyOmega 又开了 Clash 系统代理，为什么反而打不开网页？",
+      "keywords": "ERR_PROXY_CONNECTION_FAILED,SwitchyOmega冲突,代理插件报错",
+      "category": "博客文章",
+      "summary": "解决浏览器代理扩展指向错误端口或残存旧规则，导致桌面客户端已连接却依然报 `ERR_PROXY_CONNECTION_FAILED` 的故障。"
+    },
+    {
+      "path": "blog/inactive-account-reclaim-policy-notice/index.html",
+      "title": "买完不限时套餐或长期不用机场，需要注意哪些“休眠账户回收”条款？",
+      "keywords": "不限时机场回收,机场休眠账号清理,备用机场维护",
+      "category": "博客文章",
+      "summary": "提醒购买不限时流量包或长期备用机场的用户注意服务商的“长期无消费/无登录清理机制”，保护已购资产。"
+    },
+    {
+      "path": "blog/lawful-and-compliant-use-of-network-tools/index.html",
+      "title": "合理合规使用网络工具与隐私保护：jichangt.blog 倡议与安全底线",
+      "keywords": "合规使用VPN,网络安全工具边界,隐私加密工具",
+      "category": "博客文章",
+      "summary": "重申网络安全工具的正面应用价值（学术科研、跨境商务、隐私通信、开发协作），提醒用户严格遵守所在地法律法规。"
     },
     {
       "path": "glossary/index.html",

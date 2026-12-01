@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>新手使用教程中心：Windows/Android/iOS/macOS 客户端配置指南 | jichangt.blog</title>
-  <meta name="description" content="完整的新手 VPN 与代理客户端使用教程：包含 Windows、Android、iOS 与 macOS 安装、安全红线、分流规则及终端代理配置。">
-  <meta name="keywords" content="梯子教程,VPN使用教程,客户端配置">
+  <title>新手使用教程中心：30 篇全平台客户端配置与排错指南 | jichangt.blog</title>
+  <meta name="description" content="收录 30 篇全平台代理与 VPN 使用教程：覆盖 Windows、macOS、iOS、Android、软路由配置、安全校验及常见断网排错。">
+  <meta name="keywords" content="梯子教程,VPN使用教程,Clash配置教程,Shadowrocket教程,客户端配置">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://jichangt.blog/guides/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="新手使用教程中心：Windows/Android/iOS/macOS 客户端配置指南 | jichangt.blog">
-  <meta property="og:description" content="完整的新手 VPN 与代理客户端使用教程：包含 Windows、Android、iOS 与 macOS 安装、安全红线、分流规则及终端代理配置。">
+  <meta property="og:title" content="新手使用教程中心：30 篇全平台客户端配置与排错指南 | jichangt.blog">
+  <meta property="og:description" content="收录 30 篇全平台代理与 VPN 使用教程：覆盖 Windows、macOS、iOS、Android、软路由配置、安全校验及常见断网排错。">
   <meta property="og:url" content="https://jichangt.blog/guides/">
   <meta property="og:site_name" content="机场图鉴 · jichangt.blog">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="新手使用教程中心：Windows/Android/iOS/macOS 客户端配置指南 | jichangt.blog">
-  <meta name="twitter:description" content="完整的新手 VPN 与代理客户端使用教程：包含 Windows、Android、iOS 与 macOS 安装、安全红线、分流规则及终端代理配置。">
+  <meta name="twitter:title" content="新手使用教程中心：30 篇全平台客户端配置与排错指南 | jichangt.blog">
+  <meta name="twitter:description" content="收录 30 篇全平台代理与 VPN 使用教程：覆盖 Windows、macOS、iOS、Android、软路由配置、安全校验及常见断网排错。">
   <link rel="stylesheet" href="../css/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangt.blog/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://jichangt.blog/guides/"}]}</script>
 </head>
@@ -24,7 +24,7 @@
   <a class="skip-link" href="#main-content">跳到主要内容</a>
   <div class="topbar">
     <div class="container topbar-inner">
-      <span><span class="topbar-tag">INDEX // 2026-12-01</span> 收录 14 家机场节点档案 · 纯静态 HTML/CSS 秒开架构</span>
+      <span><span class="topbar-tag">INDEX // 2026-12-01</span> 14 家机场档案 · 100 篇选型文章 · 30 篇实操教程 · 纯静态秒开</span>
       <span>支持在线每 GB 单价核算 &amp; 2–4 品牌横向对比 · 实测状态透明标注</span>
     </div>
   </div>
@@ -57,49 +57,387 @@
     
     <section class="page-head">
       <div class="container">
-        <h1>新手使用教程中心（全平台安装与排错指南）</h1>
-        <p class="section-subtitle">覆盖 Windows、Android、iOS 与 macOS 四大系统，聚焦账号安全、客户端区分、分流规则与终端设置。</p>
+        <h1>新手使用教程中心（全平台 30 篇实战与排错指南）</h1>
+        <p class="section-subtitle">覆盖 Windows、macOS、iOS、Android、软路由与排错技巧，共计 30 篇独立分步教程，点击分类即可快速筛选。</p>
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <div class="grid grid-2">
-          <article class="card">
-            <h2><a href="windows/index.html">Windows 端配置与分流使用教程</a></h2>
-            <p>Windows 桌面端的核心差异在于「官方专属 VPN 客户端」与「第三方多协议内核客户端（如 Clash Verge Rev / v2rayN）」。理解系统代理与虚拟网卡 TUN 模式的边界，能解决 90% 的终端、游戏或桌面应用不走代理问题。</p>
+        <div class="toolbar" data-filter-bar="#guides-grid">
+          <strong>按平台筛选：</strong>
+          <button type="button" class="btn btn-primary btn-sm" data-filter-cat="all">全部 (30)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-filter-cat="Windows 教程">Windows 教程 (6)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-filter-cat="macOS 教程">macOS 教程 (6)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-filter-cat="iOS 教程">iOS 教程 (6)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-filter-cat="Android 教程">Android 教程 (6)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-filter-cat="进阶与排错">进阶与排错 (6)</button>
+          <span data-filter-count style="margin-left:auto;font-size:0.86rem;color:var(--muted)">当前显示 30 篇</span>
+        </div>
+        <div id="guides-grid" class="grid grid-3">
+          <article class="card" data-category="Windows 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">Windows 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#01</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="windows/index.html">Windows 端配置与分流使用教程</a></h2>
+            <p style="font-size:0.88rem">Windows 桌面端的核心在于区分「系统代理（System Proxy）」与「TUN 虚拟网卡模式」。正确配置分流规则，能同时兼顾浏览器访问海外资料与命令行/桌面软件的网络需求。</p>
             <div class="card-footer">
-              <span style="font-size:0.84rem;color:var(--muted)">更新日期：2026-12-01</span>
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
               <a class="btn btn-primary btn-sm" href="windows/index.html">阅读教程</a>
             </div>
           </article>
-          <article class="card">
-            <h2><a href="android/index.html">Android 端安装配置与保活教程</a></h2>
-            <p>Android 系统基于系统 VpnService 接口统一管理加密通道，天然支持「分应用代理（Per-App VPN）」，同时也是最容易因国产 ROM 后台杀进程而出现断连的平台。</p>
+          <article class="card" data-category="Windows 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">Windows 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#02</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="clash-verge-rev-windows/index.html">Clash Verge Rev Windows 安装与订阅导入教程</a></h2>
+            <p style="font-size:0.88rem">Clash Verge Rev 是目前替代已停更原版 Clash for Windows 的主流开源桌面客户端。掌握「订阅导入 → 规则模式 → 延迟测速 → 系统代理」四步，5 分钟即可完成基础配置。</p>
             <div class="card-footer">
-              <span style="font-size:0.84rem;color:var(--muted)">更新日期：2026-12-01</span>
-              <a class="btn btn-primary btn-sm" href="android/index.html">阅读教程</a>
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="clash-verge-rev-windows/index.html">阅读教程</a>
             </div>
           </article>
-          <article class="card">
-            <h2><a href="ios/index.html">iOS 端获取应用与配置指南</a></h2>
-            <p>由于中国大陆区 App Store 已下架绝大多数 VPN 与网络代理工具，iOS 用户通常需要使用海外区域（如美区、港区或日区）Apple ID 登录 App Store 下载官方客户端或 Shadowrocket 等工具。</p>
+          <article class="card" data-category="Windows 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">Windows 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#03</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="v2rayn-windows-guide/index.html">v2rayN Windows 客户端配置与路由教程</a></h2>
+            <p style="font-size:0.88rem">v2rayN 体积小巧、支持 Xray 与 sing-box 双核心，尤其擅长处理 VLESS + Reality、Trojan 与 Shadowsocks 订阅，是偏好极简界面 Windows 用户的常见选择。</p>
             <div class="card-footer">
-              <span style="font-size:0.84rem;color:var(--muted)">更新日期：2026-12-01</span>
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="v2rayn-windows-guide/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="Windows 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">Windows 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#04</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="windows-tun-driver-fix/index.html">Windows TUN 虚拟网卡无法开启的排查方法</a></h2>
+            <p style="font-size:0.88rem">TUN 模式依赖 Wintun 驱动和后台系统服务接管全机流量，常见报错多源自权限不足、杀毒软件拦截虚拟网卡创建或旧版残余网卡冲突。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="windows-tun-driver-fix/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="Windows 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">Windows 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#05</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="windows-uwp-loopback/index.html">Windows UWP 应用与微软商店网络回环解除教程</a></h2>
+            <p style="font-size:0.88rem">出于安全沙箱隔离机制，Windows UWP 应用默认禁止访问本地回环地址（127.0.0.1），导致常规系统代理对其无效。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="windows-uwp-loopback/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="Windows 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">Windows 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#06</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="windows-git-npm-proxy/index.html">Windows 命令行 Git / npm / pip 代理设置教程</a></h2>
+            <p style="font-size:0.88rem">开发过程中拉取 GitHub 仓库或安装 Python/Node 依赖时，命令行工具默认不会读取 Windows 系统代理，需要显式配置局部或环境变量。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="windows-git-npm-proxy/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="macOS 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">macOS 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#07</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="macos/index.html">macOS 端客户端配置与终端代理教程</a></h2>
+            <p style="font-size:0.88rem">macOS 是开发与设计群体常用系统。除浏览器外，Homebrew、Git、Python pip 与 Node.js 经常需要配合 TUN 增强模式或 zsh 环境变量才能顺畅拉取海外包。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="macos/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="macOS 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">macOS 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#08</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="clash-verge-macos-arm/index.html">Apple Silicon Mac 安装 Clash Verge Rev 指南</a></h2>
+            <p style="font-size:0.88rem">由于开源工具常未购买苹果年度公证签名，macOS Gatekeeper 可能拦截首次运行。按正规终端放行步骤即可安全启动并完成订阅配置。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="clash-verge-macos-arm/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="macOS 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">macOS 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#09</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="macos-homebrew-curl-proxy/index.html">macOS Homebrew、curl 与 Docker 代理配置教程</a></h2>
+            <p style="font-size:0.88rem">如果不想全局启用 TUN 网卡，仅在 ~/.zshrc 中配置可开关的代理别名函数（proxy / unproxy），就能精准控制 Homebrew 与终端拉取行为。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="macos-homebrew-curl-proxy/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="macOS 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">macOS 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#10</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="macos-enhanced-mode-dns/index.html">macOS 增强模式 DNS 接管与局域网共享教程</a></h2>
+            <p style="font-size:0.88rem">通过开启客户端的 Allow LAN（允许局域网连接），可以在不安装路由器插件的情况下，将 Mac 临时变成局域网代理网关供周边设备使用。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="macos-enhanced-mode-dns/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="macOS 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">macOS 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#11</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="macos-safari-system-proxy/index.html">macOS 异常退出代理后浏览器断网修复指南</a></h2>
+            <p style="font-size:0.88rem">强制杀掉桌面代理进程时，macOS 系统网络偏好设置中的 HTTP/HTTPS 代理开关可能未自动恢复，导致浏览器继续把流量发往已关闭的本地端口。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="macos-safari-system-proxy/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="macOS 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">macOS 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#12</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="macos-ssh-over-proxy/index.html">macOS 终端 SSH 走本地 SOCKS5/HTTP 代理教程</a></h2>
+            <p style="font-size:0.88rem">在跨国连接海外 VPS 或代码仓库 SSH 端口（如 github.com 443/22）经常丢包卡顿时，可以通过 ~/.ssh/config 让特定域名或 IP 走本地代理通道。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="macos-ssh-over-proxy/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="iOS 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">iOS 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#13</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="ios/index.html">iOS 端获取应用与配置指南</a></h2>
+            <p style="font-size:0.88rem">iOS 使用机场节点的核心难点不在技术配置，而在「外区 Apple ID 账号安全」。牢记只在 App Store 内登录外区账号，绝对不要在手机设置顶部 iCloud 登录他人共享号。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
               <a class="btn btn-primary btn-sm" href="ios/index.html">阅读教程</a>
             </div>
           </article>
-          <article class="card">
-            <h2><a href="macos/index.html">macOS 端客户端配置与终端代理教程</a></h2>
-            <p>macOS 是开发与设计群体使用频率最高的桌面系统之一。除了图形界面浏览器之外，Homebrew、Git、Python pip 与 Node.js 等命令行工具经常需要正确配置终端代理或开启增强（TUN）模式才能正常拉取依赖。</p>
+          <article class="card" data-category="iOS 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">iOS 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#14</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="shadowrocket-ios-setup/index.html">Shadowrocket（小火箭）新手配置与测速教程</a></h2>
+            <p style="font-size:0.88rem">Shadowrocket 是 iOS 上兼容 Shadowsocks、Trojan、VLESS 与 Hysteria2 最广泛的轻量工具，掌握正确导入与连通性测速能省去 80% 的连接故障。</p>
             <div class="card-footer">
-              <span style="font-size:0.84rem;color:var(--muted)">更新日期：2026-12-01</span>
-              <a class="btn btn-primary btn-sm" href="macos/index.html">阅读教程</a>
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="shadowrocket-ios-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="iOS 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">iOS 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#15</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="shadowrocket-rule-routing/index.html">Shadowrocket 规则分流与默认配置优化教程</a></h2>
+            <p style="font-size:0.88rem">默认配置已经能区分国内外常见域名，但如果你需要让 OpenAI/Claude 固定走美国或日本节点、同时香港节点看日常网页，理解规则优先级非常关键。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="shadowrocket-rule-routing/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="iOS 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">iOS 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#16</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="ios-apple-id-safety/index.html">外区 Apple ID 注册与防锁机安全指南</a></h2>
+            <p style="font-size:0.88rem">相比每年都有大量受害者因为把共享外区账号登进系统 iCloud 而被远程锁定设备，自己注册个人独立外区 Apple ID 并绑定自有手机号双重认证是最稳妥的长久方案。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="ios-apple-id-safety/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="iOS 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">iOS 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#17</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="ios-connect-on-demand/index.html">iOS 按需连接与 Wi-Fi/5G 无缝重连设置</a></h2>
+            <p style="font-size:0.88rem">iOS 系统为省电会在锁屏后暂停部分后台进程，合理启用 VPN 按需连接（On Demand）与切换忽略设置能大幅改善移动体验。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="ios-connect-on-demand/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="iOS 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">iOS 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#18</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="ipados-apple-tv-lan-proxy/index.html">iPadOS 与 Apple TV 局域网代理配置方案</a></h2>
+            <p style="font-size:0.88rem">升级至 tvOS 17 后的 Apple TV 已原生支持 VPNKit 框架，既可直接安装客户端，也可通过电脑或软路由局域网共享实现大屏 4K 观影。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="ipados-apple-tv-lan-proxy/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="Android 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">Android 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#19</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="android/index.html">Android 端安装配置与保活教程</a></h2>
+            <p style="font-size:0.88rem">Android 系统通过 VpnService 接口实现安全隧道，最大优势是原生支持「分应用代理」与免费开源生态，但需要手动处理国产定制系统的后台杀进程机制。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="android/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="Android 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">Android 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#20</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="clash-meta-android-guide/index.html">Clash Meta for Android（CMFA）完整配置教程</a></h2>
+            <p style="font-size:0.88rem">随着 Clash for Android 原项目归档，兼容 Mihomo 内核的 Clash Meta for Android 成为安卓端全面支持 VLESS Reality 与 Hysteria2 节点的主力开源客户端。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="clash-meta-android-guide/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="Android 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">Android 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#21</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="v2rayng-android-setup/index.html">v2rayNG 安卓客户端安装与分流设置教程</a></h2>
+            <p style="font-size:0.88rem">v2rayNG 界面简洁、内存占用极低，适合老旧安卓机型或仅需快速导入 V2Ray/VLESS/Trojan/SS 订阅的轻度用户。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="v2rayng-android-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="Android 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">Android 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#22</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="android-per-app-proxy/index.html">Android 分应用代理（Per-App VPN）设置指南</a></h2>
+            <p style="font-size:0.88rem">即使配置了域名分流规则，部分国内 App 的原生推送或 IP 直连检测仍可能被代理影响。使用安卓独有的分应用代理，能从系统应用层彻底隔离国内外流量。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="android-per-app-proxy/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="Android 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">Android 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#23</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="android-battery-keepalive/index.html">国产安卓 ROM（小米/华为/OPPO/vivo）后台保活指南</a></h2>
+            <p style="font-size:0.88rem">国内定制系统为了延长续航，会激进冻结后台驻留服务。把代理客户端加入三个核心系统白名单即可大幅降低断连率。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="android-battery-keepalive/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="Android 教程">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">Android 教程</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#24</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="android-apk-sha256-verify/index.html">安卓代理客户端 APK 下载安全与 SHA-256 校验教程</a></h2>
+            <p style="font-size:0.88rem">搜索引擎排名前列的所谓“官网中文下载站”中混杂着大量植入木马的二次打包客户端。学会从 GitHub Releases 获取并核对哈希值是保护数字资产的基本功。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="android-apk-sha256-verify/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="进阶与排错">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">进阶与排错</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#25</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="openwrt-passwall-basics/index.html">OpenWrt 软路由代理订阅与设备并发注意事项</a></h2>
+            <p style="font-size:0.88rem">在软路由上统一配置代理可以让客厅电视、游戏机与多台手机免装客户端直接分流，但对路由器 CPU 算力、内存与机场设备并发计数规则有特定要求。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="openwrt-passwall-basics/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="进阶与排错">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">进阶与排错</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#26</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="sing-box-client-overview/index.html">sing-box 通用代理平台特点与入门配置思路</a></h2>
+            <p style="font-size:0.88rem">sing-box 原生支持 VLESS、Trojan、Shadowsocks、Hysteria2 与 WireGuard 等主流协议，并提供官方跨平台 App（SFI / SFA / SFM），非常适合在全设备统一一套现代内核。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="sing-box-client-overview/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="进阶与排错">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">进阶与排错</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#27</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="subconverter-subscription-guide/index.html">机场订阅转换与隐私安全注意事项</a></h2>
+            <p style="font-size:0.88rem">部分老牌服务只输出 Base64 通用链接而用户希望导入 Clash 规则分组时，往往会用到订阅转换；但将带有账号 Token 的完整订阅交给陌生第三方公共后端存在订阅泄露风险。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="subconverter-subscription-guide/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="进阶与排错">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">进阶与排错</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#28</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="rule-group-auto-select/index.html">Clash 策略组：自动测速、故障转移与手动选择对比</a></h2>
+            <p style="font-size:0.88rem">很多人开启「自动选择（url-test）」后发现每隔 5 分钟 IP 就从香港跳到新加坡再跳到日本，导致正在登录的 ChatGPT 或电商后台频繁验证，合理搭配策略组就能解决。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="rule-group-auto-select/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="进阶与排错">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">进阶与排错</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#29</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="fix-clock-skew-tls-error/index.html">系统时间误差导致 VLESS / Trojan 无法连接的修复教程</a></h2>
+            <p style="font-size:0.88rem">现代加密协议（VLESS、Trojan、VMess）在握手认证阶段高度依赖客户端与服务器之间的标准时间戳一致性，偏差超过 60–90 秒即会直接握手失败。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="fix-clock-skew-tls-error/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-category="进阶与排错">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span class="badge badge-verified">进阶与排错</span>
+              <span class="num" style="font-size:0.78rem;color:var(--muted)">#30</span>
+            </div>
+            <h2 style="font-size:1.05rem"><a href="dns-leak-self-check/index.html">DNS 泄露与 WebRTC 真实 IP 自查修复教程</a></h2>
+            <p style="font-size:0.88rem">连接代理节点后，若浏览器绕过隧道直接发起 UDP 53 端口查询或启用了默认 WebRTC P2P 探测，仍可能暴露真实位置与运营商信息。</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--muted)">更新：2026-12-01</span>
+              <a class="btn btn-primary btn-sm" href="dns-leak-self-check/index.html">阅读教程</a>
             </div>
           </article>
         </div>
         <div class="callout" style="margin-top:2rem">
           <div class="callout-title">教程前置知识与选型链接</div>
-          <p style="margin:0">如果还没有选定服务商，建议先看 <a href="../recommend/beginner/index.html">新手梯子推荐专题</a>，并结合 <a href="../glossary/index.html">术语知识百科</a> 理解基本概念。</p>
+          <p style="margin:0">如果还没有选定服务商，建议先看 <a href="../recommend/beginner/index.html">新手梯子推荐专题</a>，并结合 <a href="../glossary/index.html">术语知识百科</a> 与 <a href="../blog/index.html">100 篇深度选型文章</a> 系统掌握配置思路。</p>
         </div>
       </div>
     </section>
