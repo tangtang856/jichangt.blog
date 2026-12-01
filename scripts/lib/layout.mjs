@@ -41,7 +41,7 @@ export function canonicalUrl(filePath) {
 
 export function renderPager(fromFile, prev, next) {
   const prevHtml = prev
-    ? `<a class="pager-card pager-prev" href="${esc(rel(fromFile, prev.file))}">
+    ? `<a class="pager-card pager-prev" href="${esc(rel(fromFile, prev.file))}" title="${esc(prev.title)}">
         <span class="pager-label">← ${esc(prev.kicker || "上一篇")}</span>
         <span class="pager-title">${esc(prev.title)}</span>
       </a>`
@@ -51,7 +51,7 @@ export function renderPager(fromFile, prev, next) {
       </span>`;
 
   const nextHtml = next
-    ? `<a class="pager-card pager-next" href="${esc(rel(fromFile, next.file))}">
+    ? `<a class="pager-card pager-next" href="${esc(rel(fromFile, next.file))}" title="${esc(next.title)}">
         <span class="pager-label">${esc(next.kicker || "下一篇")} →</span>
         <span class="pager-title">${esc(next.title)}</span>
       </a>`
