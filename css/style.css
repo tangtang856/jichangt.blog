@@ -543,6 +543,13 @@ tbody th {
 tbody tr:nth-child(even) { background: #fafaf9; }
 tbody tr:hover { background: var(--accent-soft); }
 tr:last-child td, tr:last-child th { border-bottom: none; }
+.cell-nowrap { white-space: nowrap; }
+.table-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
 
 /* Breadcrumb & Article Layout */
 .breadcrumb {

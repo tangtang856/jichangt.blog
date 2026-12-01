@@ -339,13 +339,13 @@
           label: "详情与官网直达",
           get: function (a) {
             return (
-              '<a href="' +
+              '<span class="table-actions"><a href="' +
               escapeHtml(prefix + "airport/" + a.slug + "/index.html") +
-              '">档案</a> · <a href="' +
+              '">档案</a><span>·</span><a href="' +
               escapeHtml(prefix + "review/" + a.slug + "/index.html") +
-              '">评测</a> · <a href="' +
+              '">评测</a><span>·</span><a href="' +
               escapeHtml(a.affiliateUrl || a.officialUrl) +
-              '" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>'
+              '" target="_blank" rel="noopener noreferrer nofollow">直达官网</a></span>'
             );
           },
           raw: true

@@ -86,7 +86,7 @@ function rankingLayout({
               <td>${esc(a.billingCycleLabel)}</td>
               <td>${esc(a.trafficLabel)}<br><span style="font-size:0.8rem;color:var(--muted)">${esc(a.lineType)}</span></td>
               <td>${esc(a.suitableFor[0])}</td>
-              <td><a href="${esc(rel(filePath, `review/${a.slug}/index.html`))}">评测</a> · <a href="${esc(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">官网</a></td>
+              <td class="cell-nowrap"><span class="table-actions"><a href="${esc(rel(filePath, `review/${a.slug}/index.html`))}">评测</a><span aria-hidden="true">·</span><a href="${esc(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">官网</a></span></td>
             </tr>`
               )
               .join("\n            ")}
