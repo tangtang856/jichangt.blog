@@ -353,6 +353,42 @@ export function buildRankingsAndBrandPages(db) {
     const filePath = `airport/${a.slug}/index.html`;
     const others = airports.filter((x) => x.id !== a.id);
     const affLink = a.affiliateUrl || a.officialUrl;
+    const speedTableHtml =
+      Array.isArray(a.referenceBenchmarks) && a.referenceBenchmarks.length > 0
+        ? `<h2>节点分布与测速参考表（引用自参考来源）</h2>
+        <p style="font-size:0.9rem;color:var(--muted)">以下区域机房与延迟/吞吐数值提取自参考站点 <a href="https://jiediantuijian.shop/airport/${esc(a.slug)}/" target="_blank" rel="nofollow noopener">jiediantuijian.shop</a> 公开页面，仅供参考；本站独立连续实测状态目前仍为<strong>「尚未核实」</strong>。</p>
+        <div class="table-wrap" style="margin-bottom:1.25rem">
+          <table>
+            <thead>
+              <tr>
+                <th>区域节点</th>
+                <th>机房参考</th>
+                <th>参考延迟</th>
+                <th>抖动 / 丢包</th>
+                <th>参考峰值吞吐</th>
+                <th>4K 速率参考</th>
+                <th>适用场景</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${a.referenceBenchmarks
+                .map(
+                  (r) => `<tr>
+                <td><strong>${esc(r.region)}</strong></td>
+                <td>${esc(r.datacenter)}</td>
+                <td>${esc(r.ping)}</td>
+                <td>${esc(r.jitter)} / ${esc(r.loss)}</td>
+                <td>${esc(r.peakThroughput)}</td>
+                <td>${esc(r.youtube4k)}</td>
+                <td>${esc(r.scenario)}</td>
+              </tr>`
+                )
+                .join("\n              ")}
+            </tbody>
+          </table>
+        </div>`
+        : "";
+
     const bodyHtml = `
     <section class="page-head">
       <div class="container">
@@ -422,6 +458,8 @@ export function buildRankingsAndBrandPages(db) {
           </table>
         </div>
 
+        ${speedTableHtml}
+
         <h2>优点与注意事项</h2>
         <div class="pros-cons" style="margin-bottom:1.25rem">
           <div class="pros-box">
@@ -471,9 +509,9 @@ export function buildRankingsAndBrandPages(db) {
 
     pages.push({
       filePath,
-      title: `${a.name} 品牌档案：价格 ${a.billingCycleLabel}、流量与直达入口 | jichangt.blog`,
-      description: `查看 ${a.name} 的套餐价格（${a.billingCycleLabel}）、月度流量（${a.trafficLabel}）、每 GB 成本（${a.perGbLabel}）、设备限制与官网直达链接。`,
-      keywords: `${a.name},机场档案,${a.name}价格,${a.name}怎么样`,
+      title: a.tdk?.profileTitle || `${a.name} 品牌档案：价格 ${a.billingCycleLabel}、流量与直达入口 | jichangt.blog`,
+      description: a.tdk?.profileDescription || `查看 ${a.name} 的套餐价格（${a.billingCycleLabel}）、月度流量（${a.trafficLabel}）、每 GB 成本（${a.perGbLabel}）、设备限制与官网直达链接。`,
+      keywords: a.tdk?.profileKeywords || `${a.name},机场档案,${a.name}价格,${a.name}怎么样`,
       navActive: "review",
       breadcrumbs: [
         { label: "首页", file: "index.html" },
@@ -552,12 +590,45 @@ export function buildRankingsAndBrandPages(db) {
         </div>
         <p style="font-size:0.9rem;color:var(--muted);margin-top:0.65rem">每 GB 基准折算：${esc(a.perGbLabel)}。</p>
 
-        <h2>7. 节点与线路资料</h2>
+        <h2>7. 节点分布与测速参考信息</h2>
         <ul>
           <li><strong>线路定位（参考资料）</strong>：${esc(a.lineType)}；覆盖区域参考：${esc(a.regions.join("；"))}</li>
           <li><strong>传输协议（参考资料）</strong>：${esc(a.protocols.join("、"))}</li>
-          <li><strong>大陆三网晚高峰延迟与丢包（实际测试结果）</strong>：<span class="badge badge-unverified">尚未核实（未由本站实机抽测）</span></li>
+          <li><strong>本站独立实机测速（实际测试结果）</strong>：<span class="badge badge-unverified">尚未核实（未由本站连续抽测）</span></li>
         </ul>
+        ${
+          Array.isArray(a.referenceBenchmarks) && a.referenceBenchmarks.length > 0
+            ? `<p style="font-size:0.9rem;color:var(--muted)">以下节点区域与延迟/吞吐基准引用自参考站点 <a href="https://jiediantuijian.shop/airport/${esc(a.slug)}/" target="_blank" rel="nofollow noopener">jiediantuijian.shop</a> 公开页面，仅作横向参考；实际速率因本地运营商与时段而异：</p>
+        <div class="table-wrap" style="margin:0.75rem 0 1.25rem">
+          <table>
+            <thead>
+              <tr>
+                <th>区域节点</th>
+                <th>机房参考</th>
+                <th>参考延迟</th>
+                <th>抖动 / 丢包</th>
+                <th>参考峰值吞吐</th>
+                <th>4K 速率参考</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${a.referenceBenchmarks
+                .map(
+                  (r) => `<tr>
+                <td><strong>${esc(r.region)}</strong></td>
+                <td>${esc(r.datacenter)}</td>
+                <td>${esc(r.ping)}</td>
+                <td>${esc(r.jitter)} / ${esc(r.loss)}</td>
+                <td>${esc(r.peakThroughput)}</td>
+                <td>${esc(r.youtube4k)}</td>
+              </tr>`
+                )
+                .join("\n              ")}
+            </tbody>
+          </table>
+        </div>`
+            : ""
+        }
 
         <h2>8. 客户端支持</h2>
         <p><strong>设备限制：</strong>${esc(a.deviceLimit)}。支持导入主流通用订阅客户端（如 Windows 端 Clash Verge Rev / v2rayN、iOS 端 Shadowrocket、Android 端 Clash Meta / sing-box、macOS 端 Clash Verge Rev），详细步骤见 <a href="${esc(rel(filePath, "guides/index.html"))}">新手使用教程中心</a>。</p>
@@ -637,9 +708,9 @@ export function buildRankingsAndBrandPages(db) {
 
     pages.push({
       filePath,
-      title: `${a.name} 深度评测：${a.billingCycleLabel}、${a.trafficLabel}与注意事项 | jichangt.blog`,
-      description: `${a.name} 客观评测：参考套餐（${a.billingCycleLabel}）、流量（${a.trafficLabel}）、每 GB 成本（${a.perGbLabel}）、优缺点分析与未核实测速提示。`,
-      keywords: `${a.name}评测,${a.name}怎么样,${a.name}官网`,
+      title: a.tdk?.reviewTitle || `${a.name} 深度评测：${a.billingCycleLabel}、${a.trafficLabel}与注意事项 | jichangt.blog`,
+      description: a.tdk?.reviewDescription || `${a.name} 客观评测：参考套餐（${a.billingCycleLabel}）、流量（${a.trafficLabel}）、每 GB 成本（${a.perGbLabel}）、优缺点分析与未核实测速提示。`,
+      keywords: a.tdk?.reviewKeywords || `${a.name}评测,${a.name}怎么样,${a.name}官网`,
       ogType: "article",
       navActive: "review",
       breadcrumbs: [

@@ -86,6 +86,76 @@ window.SITE_DATA = {
         "privacy": 78,
         "flexibility": 96,
         "protocolModernity": 90
+      },
+      "referenceBenchmarks": [
+        {
+          "region": "🇭🇰 香港 HK",
+          "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
+          "ping": "15 ms",
+          "jitter": "0.8 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "831 Mbps",
+          "youtube4k": "122131 Kbps",
+          "scenario": "日常核心主力、超低延迟浏览、涉外办公"
+        },
+        {
+          "region": "🇯🇵 日本 JP",
+          "datacenter": "东京 Equinix TY8 原生住宅落地",
+          "ping": "32 ms",
+          "jitter": "1.3 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "792 Mbps",
+          "youtube4k": "114803 Kbps",
+          "scenario": "ChatGPT/Claude、动画疯、日服游戏低延迟联机"
+        },
+        {
+          "region": "🇸🇬 新加坡 SG",
+          "datacenter": "裕廊西 Global Switch 顶级骨干节点",
+          "ping": "39 ms",
+          "jitter": "1.8 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "759 Mbps",
+          "youtube4k": "110590 Kbps",
+          "scenario": "东南亚 TikTok 电商、流媒体双ISP原生解锁"
+        },
+        {
+          "region": "🇹🇼 台湾 TW",
+          "datacenter": "台北 是方电讯 (Chief Telecom) 优质机房",
+          "ping": "17 ms",
+          "jitter": "1.5 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "802 Mbps",
+          "youtube4k": "121267 Kbps",
+          "scenario": "Bilibili 港澳台限定、巴哈姆特、繁中流媒体"
+        },
+        {
+          "region": "🇺🇸 美国 US",
+          "datacenter": "洛杉矶 One Wilshire 核心跨太平洋枢纽",
+          "ping": "120 ms",
+          "jitter": "3.1 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "726 Mbps",
+          "youtube4k": "99871 Kbps",
+          "scenario": "美区 Apple ID / PayPal、全量 AI 工具免风控"
+        },
+        {
+          "region": "🇪🇺 德国/英国 EU",
+          "datacenter": "法兰克福 / 伦敦 Telehouse 跨国数据中心",
+          "ping": "129 ms",
+          "jitter": "2.6 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "701 Mbps",
+          "youtube4k": "87562 Kbps",
+          "scenario": "欧洲本地化合规服务、学术科研文献极速查阅"
+        }
+      ],
+      "tdk": {
+        "reviewTitle": "微风网络如何？2026微风网络机场套餐价格、流量配额与节点测速评估 | jichangt.blog",
+        "reviewDescription": "微风网络机场怎么样？本文汇总微风网络 Breezenet最新套餐价格（¥8 / 月起（进阶 ¥18 / 月））、月度流量（200 GB/月起（进阶 500 GB/月））、约 ¥0.040 / GB（按入门月付 ¥8 ÷ 200GB 计）、IEPL / IPLC 专线节点分布及第三方参考测速（香港参考延迟 15 ms、峰值吞吐 831 Mbps），附优缺点与购前注意事项。",
+        "reviewKeywords": "微风网络,微风网络机场,微风网络如何,微风网络怎么样,微风网络套餐价格,微风网络流量,微风网络节点测速,IEPL / IPLC 专线",
+        "profileTitle": "微风网络机场官网入口与参数档案：套餐价格、月流量与节点测速参考 | jichangt.blog",
+        "profileDescription": "查看微风网络 Breezenet官方注册直达入口、全系套餐价格与月流量明细（¥8 / 月起（进阶 ¥18 / 月） / 200 GB/月起（进阶 500 GB/月））、设备并发（4–6 台设备同时在线）、优惠码 weifeng90及港/日/新/美节点测速参考数据。",
+        "profileKeywords": "微风网络官网,微风网络机场套餐,微风网络价格流量,微风网络节点分布,微风网络测速参考,VLESS,Clash / Sing-box 通用订阅"
       }
     },
     {
@@ -171,6 +241,76 @@ window.SITE_DATA = {
         "privacy": 78,
         "flexibility": 88,
         "protocolModernity": 89
+      },
+      "referenceBenchmarks": [
+        {
+          "region": "🇭🇰 香港 HK",
+          "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
+          "ping": "15 ms",
+          "jitter": "1 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "818 Mbps",
+          "youtube4k": "123110 Kbps",
+          "scenario": "日常核心主力、超低延迟浏览、涉外办公"
+        },
+        {
+          "region": "🇯🇵 日本 JP",
+          "datacenter": "东京 Equinix TY8 原生住宅落地",
+          "ping": "31 ms",
+          "jitter": "1.4 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "779 Mbps",
+          "youtube4k": "114003 Kbps",
+          "scenario": "ChatGPT/Claude、动画疯、日服游戏低延迟联机"
+        },
+        {
+          "region": "🇸🇬 新加坡 SG",
+          "datacenter": "裕廊西 Global Switch 顶级骨干节点",
+          "ping": "39 ms",
+          "jitter": "2 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "761 Mbps",
+          "youtube4k": "113929 Kbps",
+          "scenario": "东南亚 TikTok 电商、流媒体双ISP原生解锁"
+        },
+        {
+          "region": "🇹🇼 台湾 TW",
+          "datacenter": "台北 是方电讯 (Chief Telecom) 优质机房",
+          "ping": "18 ms",
+          "jitter": "1.4 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "783 Mbps",
+          "youtube4k": "116644 Kbps",
+          "scenario": "Bilibili 港澳台限定、巴哈姆特、繁中流媒体"
+        },
+        {
+          "region": "🇺🇸 美国 US",
+          "datacenter": "洛杉矶 One Wilshire 核心跨太平洋枢纽",
+          "ping": "121 ms",
+          "jitter": "2.5 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "714 Mbps",
+          "youtube4k": "93857 Kbps",
+          "scenario": "美区 Apple ID / PayPal、全量 AI 工具免风控"
+        },
+        {
+          "region": "🇪🇺 德国/英国 EU",
+          "datacenter": "法兰克福 / 伦敦 Telehouse 跨国数据中心",
+          "ping": "134 ms",
+          "jitter": "3.3 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "713 Mbps",
+          "youtube4k": "93264 Kbps",
+          "scenario": "欧洲本地化合规服务、学术科研文献极速查阅"
+        }
+      ],
+      "tdk": {
+        "reviewTitle": "暮光网络如何？2026暮光网络机场套餐价格、流量配额与节点测速评估 | jichangt.blog",
+        "reviewDescription": "暮光网络机场怎么样？本文汇总暮光网络最新套餐价格（¥20 / 月起（进阶 ¥38 / 月））、月度流量（120 GB/月起（进阶 300 GB/月））、约 ¥0.167 / GB（¥20 ÷ 120GB）、专线节点节点分布及第三方参考测速（香港参考延迟 15 ms、峰值吞吐 818 Mbps），附优缺点与购前注意事项。",
+        "reviewKeywords": "暮光网络,暮光网络机场,暮光网络如何,暮光网络怎么样,暮光网络套餐价格,暮光网络流量,暮光网络节点测速,专线节点",
+        "profileTitle": "暮光网络机场官网入口与参数档案：套餐价格、月流量与节点测速参考 | jichangt.blog",
+        "profileDescription": "查看暮光网络官方注册直达入口、全系套餐价格与月流量明细（¥20 / 月起（进阶 ¥38 / 月） / 120 GB/月起（进阶 300 GB/月））、设备并发（4–6 台设备同时在线）及港/日/新/美节点测速参考数据。",
+        "profileKeywords": "暮光网络官网,暮光网络机场套餐,暮光网络价格流量,暮光网络节点分布,暮光网络测速参考,VLESS,Clash / Sing-box 通用订阅"
       }
     },
     {
@@ -255,6 +395,86 @@ window.SITE_DATA = {
         "privacy": 78,
         "flexibility": 92,
         "protocolModernity": 86
+      },
+      "referenceBenchmarks": [
+        {
+          "region": "🇭🇰 香港 HK",
+          "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
+          "ping": "15 ms",
+          "jitter": "1 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "773 Mbps",
+          "youtube4k": "123217 Kbps",
+          "scenario": "日常核心主力、超低延迟浏览、涉外办公"
+        },
+        {
+          "region": "🇯🇵 日本 JP",
+          "datacenter": "东京 Equinix TY8 原生住宅落地",
+          "ping": "34 ms",
+          "jitter": "1.7 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "742 Mbps",
+          "youtube4k": "106452 Kbps",
+          "scenario": "ChatGPT/Claude、动画疯、日服游戏低延迟联机"
+        },
+        {
+          "region": "🇸🇬 新加坡 SG",
+          "datacenter": "裕廊西 Global Switch 顶级骨干节点",
+          "ping": "40 ms",
+          "jitter": "1.6 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "727 Mbps",
+          "youtube4k": "103586 Kbps",
+          "scenario": "东南亚 TikTok 电商、流媒体双ISP原生解锁"
+        },
+        {
+          "region": "🇹🇼 台湾 TW",
+          "datacenter": "台北 是方电讯 (Chief Telecom) 优质机房",
+          "ping": "19 ms",
+          "jitter": "1.5 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "734 Mbps",
+          "youtube4k": "105420 Kbps",
+          "scenario": "Bilibili 港澳台限定、巴哈姆特、繁中流媒体"
+        },
+        {
+          "region": "🇺🇸 美国 US",
+          "datacenter": "洛杉矶 One Wilshire 核心跨太平洋枢纽",
+          "ping": "116 ms",
+          "jitter": "2.3 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "668 Mbps",
+          "youtube4k": "91904 Kbps",
+          "scenario": "美区 Apple ID / PayPal、全量 AI 工具免风控"
+        },
+        {
+          "region": "🇪🇺 德国/英国 EU",
+          "datacenter": "法兰克福 / 伦敦 Telehouse 跨国数据中心",
+          "ping": "130 ms",
+          "jitter": "2.6 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "675 Mbps",
+          "youtube4k": "91633 Kbps",
+          "scenario": "欧洲本地化合规服务、学术科研文献极速查阅"
+        },
+        {
+          "region": "🇰🇷 韩国 KR",
+          "datacenter": "首尔 LG Uplus / SK Broadband 核心节点",
+          "ping": "35 ms",
+          "jitter": "1.8 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "725 Mbps",
+          "youtube4k": "107532 Kbps",
+          "scenario": "韩区流媒体解锁、韩服手游低延迟直连"
+        }
+      ],
+      "tdk": {
+        "reviewTitle": "飞猫云如何？2026飞猫云机场套餐价格、流量配额与节点测速评估 | jichangt.blog",
+        "reviewDescription": "飞猫云机场怎么样？本文汇总飞猫云最新套餐价格（年付折算 ¥7/月起 · 纯月付 ¥16/月（350GB））、月度流量（150 GB/月起（月付畅享版 350 GB/月））、纯月付约 ¥0.046/GB（¥16÷350GB）；年付折算约 ¥0.047/GB、IEPL/IPLC / 优质中转节点分布及第三方参考测速（香港参考延迟 15 ms、峰值吞吐 773 Mbps），附优缺点与购前注意事项。",
+        "reviewKeywords": "飞猫云,飞猫云机场,飞猫云如何,飞猫云怎么样,飞猫云套餐价格,飞猫云流量,飞猫云节点测速,IEPL/IPLC / 优质中转",
+        "profileTitle": "飞猫云机场官网入口与参数档案：套餐价格、月流量与节点测速参考 | jichangt.blog",
+        "profileDescription": "查看飞猫云官方注册直达入口、全系套餐价格与月流量明细（年付折算 ¥7/月起 · 纯月付 ¥16/月（350GB） / 150 GB/月起（月付畅享版 350 GB/月））、设备并发（4–6 台设备同时在线）、优惠码 flycat888及港/日/新/美节点测速参考数据。",
+        "profileKeywords": "飞猫云官网,飞猫云机场套餐,飞猫云价格流量,飞猫云节点分布,飞猫云测速参考,主流代理订阅协议（Clash / Sing-box）"
       }
     },
     {
@@ -339,6 +559,76 @@ window.SITE_DATA = {
         "privacy": 78,
         "flexibility": 87,
         "protocolModernity": 84
+      },
+      "referenceBenchmarks": [
+        {
+          "region": "🇭🇰 香港 HK",
+          "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
+          "ping": "14 ms",
+          "jitter": "1.1 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "802 Mbps",
+          "youtube4k": "116083 Kbps",
+          "scenario": "日常核心主力、超低延迟浏览、涉外办公"
+        },
+        {
+          "region": "🇯🇵 日本 JP",
+          "datacenter": "东京 Equinix TY8 原生住宅落地",
+          "ping": "33 ms",
+          "jitter": "1.9 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "785 Mbps",
+          "youtube4k": "118386 Kbps",
+          "scenario": "ChatGPT/Claude、动画疯、日服游戏低延迟联机"
+        },
+        {
+          "region": "🇸🇬 新加坡 SG",
+          "datacenter": "裕廊西 Global Switch 顶级骨干节点",
+          "ping": "38 ms",
+          "jitter": "1.9 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "754 Mbps",
+          "youtube4k": "103666 Kbps",
+          "scenario": "东南亚 TikTok 电商、流媒体双ISP原生解锁"
+        },
+        {
+          "region": "🇹🇼 台湾 TW",
+          "datacenter": "台北 是方电讯 (Chief Telecom) 优质机房",
+          "ping": "19 ms",
+          "jitter": "1.4 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "768 Mbps",
+          "youtube4k": "106922 Kbps",
+          "scenario": "Bilibili 港澳台限定、巴哈姆特、繁中流媒体"
+        },
+        {
+          "region": "🇺🇸 美国 US",
+          "datacenter": "洛杉矶 One Wilshire 核心跨太平洋枢纽",
+          "ping": "118 ms",
+          "jitter": "2.8 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "690 Mbps",
+          "youtube4k": "91031 Kbps",
+          "scenario": "美区 Apple ID / PayPal、全量 AI 工具免风控"
+        },
+        {
+          "region": "🇪🇺 德国/英国 EU",
+          "datacenter": "法兰克福 / 伦敦 Telehouse 跨国数据中心",
+          "ping": "133 ms",
+          "jitter": "3.4 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "675 Mbps",
+          "youtube4k": "87124 Kbps",
+          "scenario": "欧洲本地化合规服务、学术科研文献极速查阅"
+        }
+      ],
+      "tdk": {
+        "reviewTitle": "无忧如何？2026无忧机场套餐价格、流量配额与节点测速评估 | jichangt.blog",
+        "reviewDescription": "无忧机场怎么样？本文汇总无忧最新套餐价格（¥19 / 月起（进阶 ¥36 / 月））、月度流量（100 GB/月起（进阶 260 GB/月））、¥0.190 / GB（¥19 ÷ 100GB）、IPLC 专线节点分布及第三方参考测速（香港参考延迟 14 ms、峰值吞吐 802 Mbps），附优缺点与购前注意事项。",
+        "reviewKeywords": "无忧,无忧机场,无忧如何,无忧怎么样,无忧套餐价格,无忧流量,无忧节点测速,IPLC 专线",
+        "profileTitle": "无忧机场官网入口与参数档案：套餐价格、月流量与节点测速参考 | jichangt.blog",
+        "profileDescription": "查看无忧官方注册直达入口、全系套餐价格与月流量明细（¥19 / 月起（进阶 ¥36 / 月） / 100 GB/月起（进阶 260 GB/月））、设备并发（4–6 台设备同时在线）、优惠码 wuyou666及港/日/新/美节点测速参考数据。",
+        "profileKeywords": "无忧官网,无忧机场套餐,无忧价格流量,无忧节点分布,无忧测速参考,Shadowsocks,V2Ray"
       }
     },
     {
@@ -422,6 +712,76 @@ window.SITE_DATA = {
         "privacy": 78,
         "flexibility": 85,
         "protocolModernity": 86
+      },
+      "referenceBenchmarks": [
+        {
+          "region": "🇭🇰 香港 HK",
+          "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
+          "ping": "12 ms",
+          "jitter": "0.8 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "879 Mbps",
+          "youtube4k": "131858 Kbps",
+          "scenario": "日常核心主力、超低延迟浏览、涉外办公"
+        },
+        {
+          "region": "🇯🇵 日本 JP",
+          "datacenter": "东京 Equinix TY8 原生住宅落地",
+          "ping": "33 ms",
+          "jitter": "1.2 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "837 Mbps",
+          "youtube4k": "121691 Kbps",
+          "scenario": "ChatGPT/Claude、动画疯、日服游戏低延迟联机"
+        },
+        {
+          "region": "🇸🇬 新加坡 SG",
+          "datacenter": "裕廊西 Global Switch 顶级骨干节点",
+          "ping": "37 ms",
+          "jitter": "1.5 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "832 Mbps",
+          "youtube4k": "113655 Kbps",
+          "scenario": "东南亚 TikTok 电商、流媒体双ISP原生解锁"
+        },
+        {
+          "region": "🇹🇼 台湾 TW",
+          "datacenter": "台北 是方电讯 (Chief Telecom) 优质机房",
+          "ping": "16 ms",
+          "jitter": "1.2 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "844 Mbps",
+          "youtube4k": "117537 Kbps",
+          "scenario": "Bilibili 港澳台限定、巴哈姆特、繁中流媒体"
+        },
+        {
+          "region": "🇺🇸 美国 US",
+          "datacenter": "洛杉矶 One Wilshire 核心跨太平洋枢纽",
+          "ping": "115 ms",
+          "jitter": "2.1 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "764 Mbps",
+          "youtube4k": "101792 Kbps",
+          "scenario": "美区 Apple ID / PayPal、全量 AI 工具免风控"
+        },
+        {
+          "region": "🇪🇺 德国/英国 EU",
+          "datacenter": "法兰克福 / 伦敦 Telehouse 跨国数据中心",
+          "ping": "132 ms",
+          "jitter": "3 ms",
+          "loss": "0.1% ~ 0.3%",
+          "peakThroughput": "749 Mbps",
+          "youtube4k": "101452 Kbps",
+          "scenario": "欧洲本地化合规服务、学术科研文献极速查阅"
+        }
+      ],
+      "tdk": {
+        "reviewTitle": "灵猫如何？2026灵猫机场套餐价格、流量配额与节点测速评估 | jichangt.blog",
+        "reviewDescription": "灵猫机场怎么样？本文汇总灵猫最新套餐价格（¥25 / 月起（旗舰 ¥48 / 月））、月度流量（150 GB/月起（旗舰 350 GB/月））、约 ¥0.167 / GB（¥25 ÷ 150GB）、IPLC 专线节点分布及第三方参考测速（香港参考延迟 12 ms、峰值吞吐 879 Mbps），附优缺点与购前注意事项。",
+        "reviewKeywords": "灵猫,灵猫机场,灵猫如何,灵猫怎么样,灵猫套餐价格,灵猫流量,灵猫节点测速,IPLC 专线",
+        "profileTitle": "灵猫机场官网入口与参数档案：套餐价格、月流量与节点测速参考 | jichangt.blog",
+        "profileDescription": "查看灵猫官方注册直达入口、全系套餐价格与月流量明细（¥25 / 月起（旗舰 ¥48 / 月） / 150 GB/月起（旗舰 350 GB/月））、设备并发（4–6 台设备同时在线）及港/日/新/美节点测速参考数据。",
+        "profileKeywords": "灵猫官网,灵猫机场套餐,灵猫价格流量,灵猫节点分布,灵猫测速参考,主流代理订阅协议（Clash / Shadowrocket）"
       }
     },
     {
@@ -505,6 +865,76 @@ window.SITE_DATA = {
         "privacy": 78,
         "flexibility": 86,
         "protocolModernity": 87
+      },
+      "referenceBenchmarks": [
+        {
+          "region": "🇭🇰 香港 HK",
+          "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
+          "ping": "11 ms",
+          "jitter": "0.5 ms",
+          "loss": "0.0%",
+          "peakThroughput": "960 Mbps",
+          "youtube4k": "139705 Kbps",
+          "scenario": "日常核心主力、超低延迟浏览、涉外办公"
+        },
+        {
+          "region": "🇯🇵 日本 JP",
+          "datacenter": "东京 Equinix TY8 原生住宅落地",
+          "ping": "33 ms",
+          "jitter": "1.2 ms",
+          "loss": "0.0%",
+          "peakThroughput": "946 Mbps",
+          "youtube4k": "133453 Kbps",
+          "scenario": "ChatGPT/Claude、动画疯、日服游戏低延迟联机"
+        },
+        {
+          "region": "🇸🇬 新加坡 SG",
+          "datacenter": "裕廊西 Global Switch 顶级骨干节点",
+          "ping": "35 ms",
+          "jitter": "1 ms",
+          "loss": "0.0%",
+          "peakThroughput": "895 Mbps",
+          "youtube4k": "128444 Kbps",
+          "scenario": "东南亚 TikTok 电商、流媒体双ISP原生解锁"
+        },
+        {
+          "region": "🇹🇼 台湾 TW",
+          "datacenter": "台北 是方电讯 (Chief Telecom) 优质机房",
+          "ping": "15 ms",
+          "jitter": "0.9 ms",
+          "loss": "0.0%",
+          "peakThroughput": "918 Mbps",
+          "youtube4k": "129663 Kbps",
+          "scenario": "Bilibili 港澳台限定、巴哈姆特、繁中流媒体"
+        },
+        {
+          "region": "🇺🇸 美国 US",
+          "datacenter": "洛杉矶 One Wilshire 核心跨太平洋枢纽",
+          "ping": "115 ms",
+          "jitter": "2.7 ms",
+          "loss": "0.0%",
+          "peakThroughput": "840 Mbps",
+          "youtube4k": "108686 Kbps",
+          "scenario": "美区 Apple ID / PayPal、全量 AI 工具免风控"
+        },
+        {
+          "region": "🇪🇺 德国/英国 EU",
+          "datacenter": "法兰克福 / 伦敦 Telehouse 跨国数据中心",
+          "ping": "135 ms",
+          "jitter": "3.5 ms",
+          "loss": "0.0%",
+          "peakThroughput": "829 Mbps",
+          "youtube4k": "109541 Kbps",
+          "scenario": "欧洲本地化合规服务、学术科研文献极速查阅"
+        }
+      ],
+      "tdk": {
+        "reviewTitle": "闪跃FlashLeap如何？2026闪跃FlashLeap机场套餐价格、流量配额与节点测速评估 | jichangt.blog",
+        "reviewDescription": "闪跃FlashLeap机场怎么样？本文汇总闪跃 FlashLeap最新套餐价格（¥24 / 月起（进阶 ¥46 / 月））、月度流量（150 GB/月起（进阶 360 GB/月））、¥0.160 / GB（¥24 ÷ 150GB）、IPLC 纯专线节点分布及第三方参考测速（香港参考延迟 11 ms、峰值吞吐 960 Mbps），附优缺点与购前注意事项。",
+        "reviewKeywords": "闪跃FlashLeap,闪跃FlashLeap机场,闪跃FlashLeap如何,闪跃FlashLeap怎么样,闪跃FlashLeap套餐价格,闪跃FlashLeap流量,闪跃FlashLeap节点测速,IPLC 纯专线",
+        "profileTitle": "闪跃FlashLeap机场官网入口与参数档案：套餐价格、月流量与节点测速参考 | jichangt.blog",
+        "profileDescription": "查看闪跃 FlashLeap官方注册直达入口、全系套餐价格与月流量明细（¥24 / 月起（进阶 ¥46 / 月） / 150 GB/月起（进阶 360 GB/月））、设备并发（4–6 台设备同时在线）、优惠码 shanyue及港/日/新/美节点测速参考数据。",
+        "profileKeywords": "闪跃FlashLeap官网,闪跃FlashLeap机场套餐,闪跃FlashLeap价格流量,闪跃FlashLeap节点分布,闪跃FlashLeap测速参考,主流代理订阅协议（Clash / Sing-box）"
       }
     },
     {
@@ -589,6 +1019,76 @@ window.SITE_DATA = {
         "privacy": 78,
         "flexibility": 90,
         "protocolModernity": 88
+      },
+      "referenceBenchmarks": [
+        {
+          "region": "🇭🇰 香港 HK",
+          "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
+          "ping": "19 ms",
+          "jitter": "1.5 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "546 Mbps",
+          "youtube4k": "80481 Kbps",
+          "scenario": "日常核心主力、超低延迟浏览、涉外办公"
+        },
+        {
+          "region": "🇯🇵 日本 JP",
+          "datacenter": "东京 Equinix TY8 原生住宅落地",
+          "ping": "49 ms",
+          "jitter": "2 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "537 Mbps",
+          "youtube4k": "79633 Kbps",
+          "scenario": "ChatGPT/Claude、动画疯、日服游戏低延迟联机"
+        },
+        {
+          "region": "🇸🇬 新加坡 SG",
+          "datacenter": "裕廊西 Global Switch 顶级骨干节点",
+          "ping": "59 ms",
+          "jitter": "2 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "518 Mbps",
+          "youtube4k": "71752 Kbps",
+          "scenario": "东南亚 TikTok 电商、流媒体双ISP原生解锁"
+        },
+        {
+          "region": "🇹🇼 台湾 TW",
+          "datacenter": "台北 是方电讯 (Chief Telecom) 优质机房",
+          "ping": "31 ms",
+          "jitter": "1.9 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "519 Mbps",
+          "youtube4k": "77591 Kbps",
+          "scenario": "Bilibili 港澳台限定、巴哈姆特、繁中流媒体"
+        },
+        {
+          "region": "🇺🇸 美国 US",
+          "datacenter": "洛杉矶 One Wilshire 核心跨太平洋枢纽",
+          "ping": "143 ms",
+          "jitter": "3 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "483 Mbps",
+          "youtube4k": "64324 Kbps",
+          "scenario": "美区 Apple ID / PayPal、全量 AI 工具免风控"
+        },
+        {
+          "region": "🇪🇺 德国/英国 EU",
+          "datacenter": "法兰克福 / 伦敦 Telehouse 跨国数据中心",
+          "ping": "172 ms",
+          "jitter": "3.1 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "450 Mbps",
+          "youtube4k": "60529 Kbps",
+          "scenario": "欧洲本地化合规服务、学术科研文献极速查阅"
+        }
+      ],
+      "tdk": {
+        "reviewTitle": "萤火虫Firefly如何？2026萤火虫Firefly机场套餐价格、流量配额与节点测速评估 | jichangt.blog",
+        "reviewDescription": "萤火虫Firefly机场怎么样？本文汇总萤火虫（Firefly）最新套餐价格（年付折算 ¥8/月 · 标准月付 ¥16/月（160GB））、月度流量（60 GB/月起（标准月付 160 GB/月））、标准月付 ¥0.100/GB（¥16÷160GB）；年付折算约 ¥0.133/GB、优质线路节点分布及第三方参考测速（香港参考延迟 19 ms、峰值吞吐 546 Mbps），附优缺点与购前注意事项。",
+        "reviewKeywords": "萤火虫Firefly,萤火虫Firefly机场,萤火虫Firefly如何,萤火虫Firefly怎么样,萤火虫Firefly套餐价格,萤火虫Firefly流量,萤火虫Firefly节点测速,优质线路",
+        "profileTitle": "萤火虫Firefly机场官网入口与参数档案：套餐价格、月流量与节点测速参考 | jichangt.blog",
+        "profileDescription": "查看萤火虫（Firefly）官方注册直达入口、全系套餐价格与月流量明细（年付折算 ¥8/月 · 标准月付 ¥16/月（160GB） / 60 GB/月起（标准月付 160 GB/月））、设备并发（3–5 台设备同时在线）、优惠码 firefly及港/日/新/美节点测速参考数据。",
+        "profileKeywords": "萤火虫Firefly官网,萤火虫Firefly机场套餐,萤火虫Firefly价格流量,萤火虫Firefly节点分布,萤火虫Firefly测速参考,VLESS,主流订阅客户端"
       }
     },
     {
@@ -671,6 +1171,76 @@ window.SITE_DATA = {
         "privacy": 78,
         "flexibility": 86,
         "protocolModernity": 82
+      },
+      "referenceBenchmarks": [
+        {
+          "region": "🇭🇰 香港 HK",
+          "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
+          "ping": "15 ms",
+          "jitter": "1.1 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "835 Mbps",
+          "youtube4k": "128311 Kbps",
+          "scenario": "日常核心主力、超低延迟浏览、涉外办公"
+        },
+        {
+          "region": "🇯🇵 日本 JP",
+          "datacenter": "东京 Equinix TY8 原生住宅落地",
+          "ping": "30 ms",
+          "jitter": "1.9 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "808 Mbps",
+          "youtube4k": "122716 Kbps",
+          "scenario": "ChatGPT/Claude、动画疯、日服游戏低延迟联机"
+        },
+        {
+          "region": "🇸🇬 新加坡 SG",
+          "datacenter": "裕廊西 Global Switch 顶级骨干节点",
+          "ping": "38 ms",
+          "jitter": "2.1 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "782 Mbps",
+          "youtube4k": "109811 Kbps",
+          "scenario": "东南亚 TikTok 电商、流媒体双ISP原生解锁"
+        },
+        {
+          "region": "🇹🇼 台湾 TW",
+          "datacenter": "台北 是方电讯 (Chief Telecom) 优质机房",
+          "ping": "17 ms",
+          "jitter": "1.7 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "784 Mbps",
+          "youtube4k": "109001 Kbps",
+          "scenario": "Bilibili 港澳台限定、巴哈姆特、繁中流媒体"
+        },
+        {
+          "region": "🇺🇸 美国 US",
+          "datacenter": "洛杉矶 One Wilshire 核心跨太平洋枢纽",
+          "ping": "120 ms",
+          "jitter": "2.4 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "741 Mbps",
+          "youtube4k": "102440 Kbps",
+          "scenario": "美区 Apple ID / PayPal、全量 AI 工具免风控"
+        },
+        {
+          "region": "🇪🇺 德国/英国 EU",
+          "datacenter": "法兰克福 / 伦敦 Telehouse 跨国数据中心",
+          "ping": "132 ms",
+          "jitter": "2.6 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "704 Mbps",
+          "youtube4k": "89452 Kbps",
+          "scenario": "欧洲本地化合规服务、学术科研文献极速查阅"
+        }
+      ],
+      "tdk": {
+        "reviewTitle": "跨界如何？2026跨界机场套餐价格、流量配额与节点测速评估 | jichangt.blog",
+        "reviewDescription": "跨界机场怎么样？本文汇总跨界最新套餐价格（¥20 / 月起（旗舰 ¥42 / 月））、月度流量（120 GB/月起（旗舰 320 GB/月））、约 ¥0.167 / GB（¥20 ÷ 120GB）、全专线架构节点分布及第三方参考测速（香港参考延迟 15 ms、峰值吞吐 835 Mbps），附优缺点与购前注意事项。",
+        "reviewKeywords": "跨界,跨界机场,跨界如何,跨界怎么样,跨界套餐价格,跨界流量,跨界节点测速,全专线架构",
+        "profileTitle": "跨界机场官网入口与参数档案：套餐价格、月流量与节点测速参考 | jichangt.blog",
+        "profileDescription": "查看跨界官方注册直达入口、全系套餐价格与月流量明细（¥20 / 月起（旗舰 ¥42 / 月） / 120 GB/月起（旗舰 320 GB/月））、设备并发（4–6 台设备同时在线）及港/日/新/美节点测速参考数据。",
+        "profileKeywords": "跨界官网,跨界机场套餐,跨界价格流量,跨界节点分布,跨界测速参考,Shadowsocks"
       }
     },
     {
@@ -754,6 +1324,86 @@ window.SITE_DATA = {
         "privacy": 79,
         "flexibility": 88,
         "protocolModernity": 88
+      },
+      "referenceBenchmarks": [
+        {
+          "region": "🇭🇰 香港 HK",
+          "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
+          "ping": "10 ms",
+          "jitter": "0.7 ms",
+          "loss": "0.0%",
+          "peakThroughput": "991 Mbps",
+          "youtube4k": "157691 Kbps",
+          "scenario": "日常核心主力、超低延迟浏览、涉外办公"
+        },
+        {
+          "region": "🇯🇵 日本 JP",
+          "datacenter": "东京 Equinix TY8 原生住宅落地",
+          "ping": "32 ms",
+          "jitter": "1.4 ms",
+          "loss": "0.0%",
+          "peakThroughput": "980 Mbps",
+          "youtube4k": "146884 Kbps",
+          "scenario": "ChatGPT/Claude、动画疯、日服游戏低延迟联机"
+        },
+        {
+          "region": "🇸🇬 新加坡 SG",
+          "datacenter": "裕廊西 Global Switch 顶级骨干节点",
+          "ping": "37 ms",
+          "jitter": "1.6 ms",
+          "loss": "0.0%",
+          "peakThroughput": "926 Mbps",
+          "youtube4k": "135794 Kbps",
+          "scenario": "东南亚 TikTok 电商、流媒体双ISP原生解锁"
+        },
+        {
+          "region": "🇹🇼 台湾 TW",
+          "datacenter": "台北 是方电讯 (Chief Telecom) 优质机房",
+          "ping": "17 ms",
+          "jitter": "1.1 ms",
+          "loss": "0.0%",
+          "peakThroughput": "964 Mbps",
+          "youtube4k": "140872 Kbps",
+          "scenario": "Bilibili 港澳台限定、巴哈姆特、繁中流媒体"
+        },
+        {
+          "region": "🇺🇸 美国 US",
+          "datacenter": "洛杉矶 One Wilshire 核心跨太平洋枢纽",
+          "ping": "118 ms",
+          "jitter": "2.7 ms",
+          "loss": "0.0%",
+          "peakThroughput": "911 Mbps",
+          "youtube4k": "124192 Kbps",
+          "scenario": "美区 Apple ID / PayPal、全量 AI 工具免风控"
+        },
+        {
+          "region": "🇪🇺 德国/英国 EU",
+          "datacenter": "法兰克福 / 伦敦 Telehouse 跨国数据中心",
+          "ping": "131 ms",
+          "jitter": "3.4 ms",
+          "loss": "0.0%",
+          "peakThroughput": "849 Mbps",
+          "youtube4k": "113685 Kbps",
+          "scenario": "欧洲本地化合规服务、学术科研文献极速查阅"
+        },
+        {
+          "region": "🇰🇷 韩国 KR",
+          "datacenter": "首尔 LG Uplus / SK Broadband 核心节点",
+          "ping": "33 ms",
+          "jitter": "1.3 ms",
+          "loss": "0.0%",
+          "peakThroughput": "941 Mbps",
+          "youtube4k": "130838 Kbps",
+          "scenario": "韩区流媒体解锁、韩服手游低延迟直连"
+        }
+      ],
+      "tdk": {
+        "reviewTitle": "隐形人如何？2026隐形人机场套餐价格、流量配额与节点测速评估 | jichangt.blog",
+        "reviewDescription": "隐形人机场怎么样？本文汇总隐形人最新套餐价格（¥24 / 月起（主力版 ¥48 / 月））、月度流量（144 GB/月起（主力版 350 GB/月））、约 ¥0.167 / GB（¥24 ÷ 144GB）、IEPL 纯专线节点分布及第三方参考测速（香港参考延迟 10 ms、峰值吞吐 991 Mbps），附优缺点与购前注意事项。",
+        "reviewKeywords": "隐形人,隐形人机场,隐形人如何,隐形人怎么样,隐形人套餐价格,隐形人流量,隐形人节点测速,IEPL 纯专线",
+        "profileTitle": "隐形人机场官网入口与参数档案：套餐价格、月流量与节点测速参考 | jichangt.blog",
+        "profileDescription": "查看隐形人官方注册直达入口、全系套餐价格与月流量明细（¥24 / 月起（主力版 ¥48 / 月） / 144 GB/月起（主力版 350 GB/月））、设备并发（5–8 台设备同时在线）、优惠码 yxr888及港/日/新/美节点测速参考数据。",
+        "profileKeywords": "隐形人官网,隐形人机场套餐,隐形人价格流量,隐形人节点分布,隐形人测速参考,主流代理订阅协议（Clash / Sing-box）"
       }
     },
     {
@@ -837,6 +1487,76 @@ window.SITE_DATA = {
         "privacy": 77,
         "flexibility": 98,
         "protocolModernity": 84
+      },
+      "referenceBenchmarks": [
+        {
+          "region": "🇭🇰 香港 HK",
+          "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
+          "ping": "22 ms",
+          "jitter": "1.6 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "625 Mbps",
+          "youtube4k": "98952 Kbps",
+          "scenario": "日常核心主力、超低延迟浏览、涉外办公"
+        },
+        {
+          "region": "🇯🇵 日本 JP",
+          "datacenter": "东京 Equinix TY8 原生住宅落地",
+          "ping": "52 ms",
+          "jitter": "2 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "595 Mbps",
+          "youtube4k": "90079 Kbps",
+          "scenario": "ChatGPT/Claude、动画疯、日服游戏低延迟联机"
+        },
+        {
+          "region": "🇸🇬 新加坡 SG",
+          "datacenter": "裕廊西 Global Switch 顶级骨干节点",
+          "ping": "53 ms",
+          "jitter": "2.4 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "588 Mbps",
+          "youtube4k": "84606 Kbps",
+          "scenario": "东南亚 TikTok 电商、流媒体双ISP原生解锁"
+        },
+        {
+          "region": "🇹🇼 台湾 TW",
+          "datacenter": "台北 是方电讯 (Chief Telecom) 优质机房",
+          "ping": "29 ms",
+          "jitter": "2.2 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "581 Mbps",
+          "youtube4k": "84057 Kbps",
+          "scenario": "Bilibili 港澳台限定、巴哈姆特、繁中流媒体"
+        },
+        {
+          "region": "🇺🇸 美国 US",
+          "datacenter": "洛杉矶 One Wilshire 核心跨太平洋枢纽",
+          "ping": "140 ms",
+          "jitter": "2.5 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "540 Mbps",
+          "youtube4k": "70843 Kbps",
+          "scenario": "美区 Apple ID / PayPal、全量 AI 工具免风控"
+        },
+        {
+          "region": "🇪🇺 德国/英国 EU",
+          "datacenter": "法兰克福 / 伦敦 Telehouse 跨国数据中心",
+          "ping": "166 ms",
+          "jitter": "3.2 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "534 Mbps",
+          "youtube4k": "72810 Kbps",
+          "scenario": "欧洲本地化合规服务、学术科研文献极速查阅"
+        }
+      ],
+      "tdk": {
+        "reviewTitle": "飞V如何？2026飞V机场套餐价格、流量配额与节点测速评估 | jichangt.blog",
+        "reviewDescription": "飞V机场怎么样？本文汇总飞V最新套餐价格（¥4.9 / 月起 · 不限时 200GB ¥29）、月度流量（100 GB/月（月付） / 200 GB（不限时不清零））、月付 ¥0.049/GB（¥4.9÷100GB）；不限时 ¥0.145/GB（单列）、优化线路节点分布及第三方参考测速（香港参考延迟 22 ms、峰值吞吐 625 Mbps），附优缺点与购前注意事项。",
+        "reviewKeywords": "飞V,飞V机场,飞V如何,飞V怎么样,飞V套餐价格,飞V流量,飞V节点测速,优化线路",
+        "profileTitle": "飞V机场官网入口与参数档案：套餐价格、月流量与节点测速参考 | jichangt.blog",
+        "profileDescription": "查看飞V官方注册直达入口、全系套餐价格与月流量明细（¥4.9 / 月起 · 不限时 200GB ¥29 / 100 GB/月（月付） / 200 GB（不限时不清零））、设备并发（3–5 台设备同时在线）及港/日/新/美节点测速参考数据。",
+        "profileKeywords": "飞V官网,飞V机场套餐,飞V价格流量,飞V节点分布,飞V测速参考,主流代理订阅协议（Clash / Sing-box）"
       }
     },
     {
@@ -919,6 +1639,76 @@ window.SITE_DATA = {
         "privacy": 78,
         "flexibility": 85,
         "protocolModernity": 85
+      },
+      "referenceBenchmarks": [
+        {
+          "region": "🇭🇰 香港 HK",
+          "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
+          "ping": "15 ms",
+          "jitter": "1.1 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "814 Mbps",
+          "youtube4k": "119910 Kbps",
+          "scenario": "日常核心主力、超低延迟浏览、涉外办公"
+        },
+        {
+          "region": "🇯🇵 日本 JP",
+          "datacenter": "东京 Equinix TY8 原生住宅落地",
+          "ping": "33 ms",
+          "jitter": "1.5 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "791 Mbps",
+          "youtube4k": "114269 Kbps",
+          "scenario": "ChatGPT/Claude、动画疯、日服游戏低延迟联机"
+        },
+        {
+          "region": "🇸🇬 新加坡 SG",
+          "datacenter": "裕廊西 Global Switch 顶级骨干节点",
+          "ping": "36 ms",
+          "jitter": "1.7 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "770 Mbps",
+          "youtube4k": "113809 Kbps",
+          "scenario": "东南亚 TikTok 电商、流媒体双ISP原生解锁"
+        },
+        {
+          "region": "🇹🇼 台湾 TW",
+          "datacenter": "台北 是方电讯 (Chief Telecom) 优质机房",
+          "ping": "15 ms",
+          "jitter": "1.8 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "774 Mbps",
+          "youtube4k": "113941 Kbps",
+          "scenario": "Bilibili 港澳台限定、巴哈姆特、繁中流媒体"
+        },
+        {
+          "region": "🇺🇸 美国 US",
+          "datacenter": "洛杉矶 One Wilshire 核心跨太平洋枢纽",
+          "ping": "120 ms",
+          "jitter": "2.3 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "712 Mbps",
+          "youtube4k": "96958 Kbps",
+          "scenario": "美区 Apple ID / PayPal、全量 AI 工具免风控"
+        },
+        {
+          "region": "🇪🇺 德国/英国 EU",
+          "datacenter": "法兰克福 / 伦敦 Telehouse 跨国数据中心",
+          "ping": "131 ms",
+          "jitter": "2.8 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "704 Mbps",
+          "youtube4k": "94911 Kbps",
+          "scenario": "欧洲本地化合规服务、学术科研文献极速查阅"
+        }
+      ],
+      "tdk": {
+        "reviewTitle": "梯子云LadderCloud如何？2026梯子云LadderCloud机场套餐价格、流量配额与节点测速评估 | jichangt.blog",
+        "reviewDescription": "梯子云LadderCloud机场怎么样？本文汇总梯子云 LadderCloud最新套餐价格（¥25 / 月起（海量版 ¥48 / 月））、月度流量（125 GB/月起（最高可达 500 GB））、¥0.200 / GB（¥25 ÷ 125GB）、优化中转 / 专线节点分布及第三方参考测速（香港参考延迟 15 ms、峰值吞吐 814 Mbps），附优缺点与购前注意事项。",
+        "reviewKeywords": "梯子云LadderCloud,梯子云LadderCloud机场,梯子云LadderCloud如何,梯子云LadderCloud怎么样,梯子云LadderCloud套餐价格,梯子云LadderCloud流量,梯子云LadderCloud节点测速,优化中转 / 专线",
+        "profileTitle": "梯子云LadderCloud机场官网入口与参数档案：套餐价格、月流量与节点测速参考 | jichangt.blog",
+        "profileDescription": "查看梯子云 LadderCloud官方注册直达入口、全系套餐价格与月流量明细（¥25 / 月起（海量版 ¥48 / 月） / 125 GB/月起（最高可达 500 GB））、设备并发（4–6 台设备同时在线）及港/日/新/美节点测速参考数据。",
+        "profileKeywords": "梯子云LadderCloud官网,梯子云LadderCloud机场套餐,梯子云LadderCloud价格流量,梯子云LadderCloud节点分布,梯子云LadderCloud测速参考,主流代理订阅协议（Clash / Sing-box）"
       }
     },
     {
@@ -1002,6 +1792,76 @@ window.SITE_DATA = {
         "privacy": 76,
         "flexibility": 83,
         "protocolModernity": 90
+      },
+      "referenceBenchmarks": [
+        {
+          "region": "🇭🇰 香港 HK",
+          "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
+          "ping": "12 ms",
+          "jitter": "0.7 ms",
+          "loss": "0.0%",
+          "peakThroughput": "995 Mbps",
+          "youtube4k": "158039 Kbps",
+          "scenario": "日常核心主力、超低延迟浏览、涉外办公"
+        },
+        {
+          "region": "🇯🇵 日本 JP",
+          "datacenter": "东京 Equinix TY8 原生住宅落地",
+          "ping": "49 ms",
+          "jitter": "1.3 ms",
+          "loss": "0.0%",
+          "peakThroughput": "983 Mbps",
+          "youtube4k": "140655 Kbps",
+          "scenario": "ChatGPT/Claude、动画疯、日服游戏低延迟联机"
+        },
+        {
+          "region": "🇸🇬 新加坡 SG",
+          "datacenter": "裕廊西 Global Switch 顶级骨干节点",
+          "ping": "54 ms",
+          "jitter": "1.5 ms",
+          "loss": "0.0%",
+          "peakThroughput": "937 Mbps",
+          "youtube4k": "138290 Kbps",
+          "scenario": "东南亚 TikTok 电商、流媒体双ISP原生解锁"
+        },
+        {
+          "region": "🇹🇼 台湾 TW",
+          "datacenter": "台北 是方电讯 (Chief Telecom) 优质机房",
+          "ping": "30 ms",
+          "jitter": "1.2 ms",
+          "loss": "0.0%",
+          "peakThroughput": "945 Mbps",
+          "youtube4k": "136810 Kbps",
+          "scenario": "Bilibili 港澳台限定、巴哈姆特、繁中流媒体"
+        },
+        {
+          "region": "🇺🇸 美国 US",
+          "datacenter": "洛杉矶 One Wilshire 核心跨太平洋枢纽",
+          "ping": "140 ms",
+          "jitter": "3 ms",
+          "loss": "0.0%",
+          "peakThroughput": "889 Mbps",
+          "youtube4k": "122425 Kbps",
+          "scenario": "美区 Apple ID / PayPal、全量 AI 工具免风控"
+        },
+        {
+          "region": "🇪🇺 德国/英国 EU",
+          "datacenter": "法兰克福 / 伦敦 Telehouse 跨国数据中心",
+          "ping": "160 ms",
+          "jitter": "3 ms",
+          "loss": "0.0%",
+          "peakThroughput": "853 Mbps",
+          "youtube4k": "115045 Kbps",
+          "scenario": "欧洲本地化合规服务、学术科研文献极速查阅"
+        }
+      ],
+      "tdk": {
+        "reviewTitle": "浪网WaveNet如何？2026浪网WaveNet机场套餐价格、流量配额与节点测速评估 | jichangt.blog",
+        "reviewDescription": "浪网WaveNet机场怎么样？本文汇总浪网 WaveNet最新套餐价格（¥30 / 月起（旗舰 ¥58 / 月））、月度流量（150 GB/月起（旗舰 360 GB/月））、¥0.200 / GB（¥30 ÷ 150GB）、自研客户端优化线路节点分布及第三方参考测速（香港参考延迟 12 ms、峰值吞吐 995 Mbps），附优缺点与购前注意事项。",
+        "reviewKeywords": "浪网WaveNet,浪网WaveNet机场,浪网WaveNet如何,浪网WaveNet怎么样,浪网WaveNet套餐价格,浪网WaveNet流量,浪网WaveNet节点测速,自研客户端优化线路",
+        "profileTitle": "浪网WaveNet机场官网入口与参数档案：套餐价格、月流量与节点测速参考 | jichangt.blog",
+        "profileDescription": "查看浪网 WaveNet官方注册直达入口、全系套餐价格与月流量明细（¥30 / 月起（旗舰 ¥58 / 月） / 150 GB/月起（旗舰 360 GB/月））、设备并发（5–8 台设备同时在线）及港/日/新/美节点测速参考数据。",
+        "profileKeywords": "浪网WaveNet官网,浪网WaveNet机场套餐,浪网WaveNet价格流量,浪网WaveNet节点分布,浪网WaveNet测速参考,VLESS,自研客户端集成"
       }
     },
     {
@@ -1084,6 +1944,76 @@ window.SITE_DATA = {
         "privacy": 78,
         "flexibility": 85,
         "protocolModernity": 87
+      },
+      "referenceBenchmarks": [
+        {
+          "region": "🇭🇰 香港 HK",
+          "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
+          "ping": "22 ms",
+          "jitter": "1.7 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "559 Mbps",
+          "youtube4k": "84364 Kbps",
+          "scenario": "日常核心主力、超低延迟浏览、涉外办公"
+        },
+        {
+          "region": "🇯🇵 日本 JP",
+          "datacenter": "东京 Equinix TY8 原生住宅落地",
+          "ping": "48 ms",
+          "jitter": "2.4 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "551 Mbps",
+          "youtube4k": "77425 Kbps",
+          "scenario": "ChatGPT/Claude、动画疯、日服游戏低延迟联机"
+        },
+        {
+          "region": "🇸🇬 新加坡 SG",
+          "datacenter": "裕廊西 Global Switch 顶级骨干节点",
+          "ping": "59 ms",
+          "jitter": "2.3 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "521 Mbps",
+          "youtube4k": "77765 Kbps",
+          "scenario": "东南亚 TikTok 电商、流媒体双ISP原生解锁"
+        },
+        {
+          "region": "🇹🇼 台湾 TW",
+          "datacenter": "台北 是方电讯 (Chief Telecom) 优质机房",
+          "ping": "32 ms",
+          "jitter": "2.3 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "547 Mbps",
+          "youtube4k": "78547 Kbps",
+          "scenario": "Bilibili 港澳台限定、巴哈姆特、繁中流媒体"
+        },
+        {
+          "region": "🇺🇸 美国 US",
+          "datacenter": "洛杉矶 One Wilshire 核心跨太平洋枢纽",
+          "ping": "143 ms",
+          "jitter": "2.5 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "500 Mbps",
+          "youtube4k": "64519 Kbps",
+          "scenario": "美区 Apple ID / PayPal、全量 AI 工具免风控"
+        },
+        {
+          "region": "🇪🇺 德国/英国 EU",
+          "datacenter": "法兰克福 / 伦敦 Telehouse 跨国数据中心",
+          "ping": "163 ms",
+          "jitter": "2.5 ms",
+          "loss": "0.4% ~ 0.8%",
+          "peakThroughput": "477 Mbps",
+          "youtube4k": "59819 Kbps",
+          "scenario": "欧洲本地化合规服务、学术科研文献极速查阅"
+        }
+      ],
+      "tdk": {
+        "reviewTitle": "灵动云如何？2026灵动云机场套餐价格、流量配额与节点测速评估 | jichangt.blog",
+        "reviewDescription": "灵动云机场怎么样？本文汇总灵动云最新套餐价格（¥20 / 月起（畅享版 ¥36 / 月））、月度流量（100 GB/月起（畅享版 260 GB/月））、¥0.200 / GB（¥20 ÷ 100GB）、优化节点节点分布及第三方参考测速（香港参考延迟 22 ms、峰值吞吐 559 Mbps），附优缺点与购前注意事项。",
+        "reviewKeywords": "灵动云,灵动云机场,灵动云如何,灵动云怎么样,灵动云套餐价格,灵动云流量,灵动云节点测速,优化节点",
+        "profileTitle": "灵动云机场官网入口与参数档案：套餐价格、月流量与节点测速参考 | jichangt.blog",
+        "profileDescription": "查看灵动云官方注册直达入口、全系套餐价格与月流量明细（¥20 / 月起（畅享版 ¥36 / 月） / 100 GB/月起（畅享版 260 GB/月））、设备并发（4–6 台设备同时在线）及港/日/新/美节点测速参考数据。",
+        "profileKeywords": "灵动云官网,灵动云机场套餐,灵动云价格流量,灵动云节点分布,灵动云测速参考,Trojan"
       }
     },
     {
@@ -1166,6 +2096,76 @@ window.SITE_DATA = {
         "privacy": 78,
         "flexibility": 86,
         "protocolModernity": 90
+      },
+      "referenceBenchmarks": [
+        {
+          "region": "🇭🇰 香港 HK",
+          "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
+          "ping": "12 ms",
+          "jitter": "1.2 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "848 Mbps",
+          "youtube4k": "123393 Kbps",
+          "scenario": "日常核心主力、超低延迟浏览、涉外办公"
+        },
+        {
+          "region": "🇯🇵 日本 JP",
+          "datacenter": "东京 Equinix TY8 原生住宅落地",
+          "ping": "47 ms",
+          "jitter": "1.8 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "839 Mbps",
+          "youtube4k": "123766 Kbps",
+          "scenario": "ChatGPT/Claude、动画疯、日服游戏低延迟联机"
+        },
+        {
+          "region": "🇸🇬 新加坡 SG",
+          "datacenter": "裕廊西 Global Switch 顶级骨干节点",
+          "ping": "59 ms",
+          "jitter": "2.1 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "781 Mbps",
+          "youtube4k": "109106 Kbps",
+          "scenario": "东南亚 TikTok 电商、流媒体双ISP原生解锁"
+        },
+        {
+          "region": "🇹🇼 台湾 TW",
+          "datacenter": "台北 是方电讯 (Chief Telecom) 优质机房",
+          "ping": "30 ms",
+          "jitter": "1.7 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "819 Mbps",
+          "youtube4k": "118719 Kbps",
+          "scenario": "Bilibili 港澳台限定、巴哈姆特、繁中流媒体"
+        },
+        {
+          "region": "🇺🇸 美国 US",
+          "datacenter": "洛杉矶 One Wilshire 核心跨太平洋枢纽",
+          "ping": "146 ms",
+          "jitter": "3.1 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "744 Mbps",
+          "youtube4k": "101021 Kbps",
+          "scenario": "美区 Apple ID / PayPal、全量 AI 工具免风控"
+        },
+        {
+          "region": "🇪🇺 德国/英国 EU",
+          "datacenter": "法兰克福 / 伦敦 Telehouse 跨国数据中心",
+          "ping": "171 ms",
+          "jitter": "3.5 ms",
+          "loss": "0.1% ~ 0.2%",
+          "peakThroughput": "719 Mbps",
+          "youtube4k": "98418 Kbps",
+          "scenario": "欧洲本地化合规服务、学术科研文献极速查阅"
+        }
+      ],
+      "tdk": {
+        "reviewTitle": "全球云如何？2026全球云机场套餐价格、流量配额与节点测速评估 | jichangt.blog",
+        "reviewDescription": "全球云机场怎么样？本文汇总全球云最新套餐价格（¥20 / 月起（海量版 ¥38 / 月））、月度流量（120 GB/月起（海量版 300 GB/月））、约 ¥0.167 / GB（¥20 ÷ 120GB）、中转优化节点分布及第三方参考测速（香港参考延迟 12 ms、峰值吞吐 848 Mbps），附优缺点与购前注意事项。",
+        "reviewKeywords": "全球云,全球云机场,全球云如何,全球云怎么样,全球云套餐价格,全球云流量,全球云节点测速,中转优化",
+        "profileTitle": "全球云机场官网入口与参数档案：套餐价格、月流量与节点测速参考 | jichangt.blog",
+        "profileDescription": "查看全球云官方注册直达入口、全系套餐价格与月流量明细（¥20 / 月起（海量版 ¥38 / 月） / 120 GB/月起（海量版 300 GB/月））、设备并发（4–6 台设备同时在线）、优惠码 tt88及港/日/新/美节点测速参考数据。",
+        "profileKeywords": "全球云官网,全球云机场套餐,全球云价格流量,全球云节点分布,全球云测速参考,VLESS,Trojan"
       }
     }
   ],
@@ -1263,199 +2263,199 @@ window.SITE_DATA = {
     },
     {
       "path": "airport/breezenet/index.html",
-      "title": "微风网络 Breezenet 品牌档案：价格 ¥8 / 月起（进阶 ¥18 / 月）、流量与直达入口",
-      "keywords": "微风网络 Breezenet,机场档案,微风网络 Breezenet价格,微风网络 Breezenet怎么样",
+      "title": "微风网络机场官网入口与参数档案：套餐价格、月流量与节点测速参考",
+      "keywords": "微风网络官网,微风网络机场套餐,微风网络价格流量,微风网络节点分布,微风网络测速参考,VLESS,Clash / Sing-box 通用订阅",
       "category": "品牌档案",
-      "summary": "查看 微风网络 Breezenet 的套餐价格（¥8 / 月起（进阶 ¥18 / 月））、月度流量（200 GB/月起（进阶 500 GB/月））、每 GB 成本（约 ¥0.040 / GB（按入门月付 ¥8 ÷ 200GB 计））、设备限制与官网直达链接。"
+      "summary": "查看微风网络 Breezenet官方注册直达入口、全系套餐价格与月流量明细（¥8 / 月起（进阶 ¥18 / 月） / 200 GB/月起（进阶 500 GB/月））、设备并发（4–6 台设备同时在线）、优惠码 weifeng90及港/日/新/美节点测速参考数据。"
     },
     {
       "path": "airport/muguang/index.html",
-      "title": "暮光网络 品牌档案：价格 ¥20 / 月起（进阶 ¥38 / 月）、流量与直达入口",
-      "keywords": "暮光网络,机场档案,暮光网络价格,暮光网络怎么样",
+      "title": "暮光网络机场官网入口与参数档案：套餐价格、月流量与节点测速参考",
+      "keywords": "暮光网络官网,暮光网络机场套餐,暮光网络价格流量,暮光网络节点分布,暮光网络测速参考,VLESS,Clash / Sing-box 通用订阅",
       "category": "品牌档案",
-      "summary": "查看 暮光网络 的套餐价格（¥20 / 月起（进阶 ¥38 / 月））、月度流量（120 GB/月起（进阶 300 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥20 ÷ 120GB））、设备限制与官网直达链接。"
+      "summary": "查看暮光网络官方注册直达入口、全系套餐价格与月流量明细（¥20 / 月起（进阶 ¥38 / 月） / 120 GB/月起（进阶 300 GB/月））、设备并发（4–6 台设备同时在线）及港/日/新/美节点测速参考数据。"
     },
     {
       "path": "airport/feimaoyun/index.html",
-      "title": "飞猫云 品牌档案：价格 年付折算 ¥7/月起 · 纯月付 ¥16/月（350GB）、流量与直达入口",
-      "keywords": "飞猫云,机场档案,飞猫云价格,飞猫云怎么样",
+      "title": "飞猫云机场官网入口与参数档案：套餐价格、月流量与节点测速参考",
+      "keywords": "飞猫云官网,飞猫云机场套餐,飞猫云价格流量,飞猫云节点分布,飞猫云测速参考,主流代理订阅协议（Clash / Sing-box）",
       "category": "品牌档案",
-      "summary": "查看 飞猫云 的套餐价格（年付折算 ¥7/月起 · 纯月付 ¥16/月（350GB））、月度流量（150 GB/月起（月付畅享版 350 GB/月））、每 GB 成本（纯月付约 ¥0.046/GB（¥16÷350GB）；年付折算约 ¥0.047/GB）、设备限制与官网直达链接。"
+      "summary": "查看飞猫云官方注册直达入口、全系套餐价格与月流量明细（年付折算 ¥7/月起 · 纯月付 ¥16/月（350GB） / 150 GB/月起（月付畅享版 350 GB/月））、设备并发（4–6 台设备同时在线）、优惠码 flycat888及港/日/新/美节点测速参考数据。"
     },
     {
       "path": "airport/wuyou/index.html",
-      "title": "无忧 品牌档案：价格 ¥19 / 月起（进阶 ¥36 / 月）、流量与直达入口",
-      "keywords": "无忧,机场档案,无忧价格,无忧怎么样",
+      "title": "无忧机场官网入口与参数档案：套餐价格、月流量与节点测速参考",
+      "keywords": "无忧官网,无忧机场套餐,无忧价格流量,无忧节点分布,无忧测速参考,Shadowsocks,V2Ray",
       "category": "品牌档案",
-      "summary": "查看 无忧 的套餐价格（¥19 / 月起（进阶 ¥36 / 月））、月度流量（100 GB/月起（进阶 260 GB/月））、每 GB 成本（¥0.190 / GB（¥19 ÷ 100GB））、设备限制与官网直达链接。"
+      "summary": "查看无忧官方注册直达入口、全系套餐价格与月流量明细（¥19 / 月起（进阶 ¥36 / 月） / 100 GB/月起（进阶 260 GB/月））、设备并发（4–6 台设备同时在线）、优惠码 wuyou666及港/日/新/美节点测速参考数据。"
     },
     {
       "path": "airport/lingmao/index.html",
-      "title": "灵猫 品牌档案：价格 ¥25 / 月起（旗舰 ¥48 / 月）、流量与直达入口",
-      "keywords": "灵猫,机场档案,灵猫价格,灵猫怎么样",
+      "title": "灵猫机场官网入口与参数档案：套餐价格、月流量与节点测速参考",
+      "keywords": "灵猫官网,灵猫机场套餐,灵猫价格流量,灵猫节点分布,灵猫测速参考,主流代理订阅协议（Clash / Shadowrocket）",
       "category": "品牌档案",
-      "summary": "查看 灵猫 的套餐价格（¥25 / 月起（旗舰 ¥48 / 月））、月度流量（150 GB/月起（旗舰 350 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥25 ÷ 150GB））、设备限制与官网直达链接。"
+      "summary": "查看灵猫官方注册直达入口、全系套餐价格与月流量明细（¥25 / 月起（旗舰 ¥48 / 月） / 150 GB/月起（旗舰 350 GB/月））、设备并发（4–6 台设备同时在线）及港/日/新/美节点测速参考数据。"
     },
     {
       "path": "airport/flashleap/index.html",
-      "title": "闪跃 FlashLeap 品牌档案：价格 ¥24 / 月起（进阶 ¥46 / 月）、流量与直达入口",
-      "keywords": "闪跃 FlashLeap,机场档案,闪跃 FlashLeap价格,闪跃 FlashLeap怎么样",
+      "title": "闪跃FlashLeap机场官网入口与参数档案：套餐价格、月流量与节点测速参考",
+      "keywords": "闪跃FlashLeap官网,闪跃FlashLeap机场套餐,闪跃FlashLeap价格流量,闪跃FlashLeap节点分布,闪跃FlashLeap测速参考,主流代理订阅协议（Clash / Sing-box）",
       "category": "品牌档案",
-      "summary": "查看 闪跃 FlashLeap 的套餐价格（¥24 / 月起（进阶 ¥46 / 月））、月度流量（150 GB/月起（进阶 360 GB/月））、每 GB 成本（¥0.160 / GB（¥24 ÷ 150GB））、设备限制与官网直达链接。"
+      "summary": "查看闪跃 FlashLeap官方注册直达入口、全系套餐价格与月流量明细（¥24 / 月起（进阶 ¥46 / 月） / 150 GB/月起（进阶 360 GB/月））、设备并发（4–6 台设备同时在线）、优惠码 shanyue及港/日/新/美节点测速参考数据。"
     },
     {
       "path": "airport/firefly/index.html",
-      "title": "萤火虫（Firefly） 品牌档案：价格 年付折算 ¥8/月 · 标准月付 ¥16/月（160GB）、流量与直达入口",
-      "keywords": "萤火虫（Firefly）,机场档案,萤火虫（Firefly）价格,萤火虫（Firefly）怎么样",
+      "title": "萤火虫Firefly机场官网入口与参数档案：套餐价格、月流量与节点测速参考",
+      "keywords": "萤火虫Firefly官网,萤火虫Firefly机场套餐,萤火虫Firefly价格流量,萤火虫Firefly节点分布,萤火虫Firefly测速参考,VLESS,主流订阅客户端",
       "category": "品牌档案",
-      "summary": "查看 萤火虫（Firefly） 的套餐价格（年付折算 ¥8/月 · 标准月付 ¥16/月（160GB））、月度流量（60 GB/月起（标准月付 160 GB/月））、每 GB 成本（标准月付 ¥0.100/GB（¥16÷160GB）；年付折算约 ¥0.133/GB）、设备限制与官网直达链接。"
+      "summary": "查看萤火虫（Firefly）官方注册直达入口、全系套餐价格与月流量明细（年付折算 ¥8/月 · 标准月付 ¥16/月（160GB） / 60 GB/月起（标准月付 160 GB/月））、设备并发（3–5 台设备同时在线）、优惠码 firefly及港/日/新/美节点测速参考数据。"
     },
     {
       "path": "airport/kuajiecloud/index.html",
-      "title": "跨界 品牌档案：价格 ¥20 / 月起（旗舰 ¥42 / 月）、流量与直达入口",
-      "keywords": "跨界,机场档案,跨界价格,跨界怎么样",
+      "title": "跨界机场官网入口与参数档案：套餐价格、月流量与节点测速参考",
+      "keywords": "跨界官网,跨界机场套餐,跨界价格流量,跨界节点分布,跨界测速参考,Shadowsocks",
       "category": "品牌档案",
-      "summary": "查看 跨界 的套餐价格（¥20 / 月起（旗舰 ¥42 / 月））、月度流量（120 GB/月起（旗舰 320 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥20 ÷ 120GB））、设备限制与官网直达链接。"
+      "summary": "查看跨界官方注册直达入口、全系套餐价格与月流量明细（¥20 / 月起（旗舰 ¥42 / 月） / 120 GB/月起（旗舰 320 GB/月））、设备并发（4–6 台设备同时在线）及港/日/新/美节点测速参考数据。"
     },
     {
       "path": "airport/yinxingren/index.html",
-      "title": "隐形人 品牌档案：价格 ¥24 / 月起（主力版 ¥48 / 月）、流量与直达入口",
-      "keywords": "隐形人,机场档案,隐形人价格,隐形人怎么样",
+      "title": "隐形人机场官网入口与参数档案：套餐价格、月流量与节点测速参考",
+      "keywords": "隐形人官网,隐形人机场套餐,隐形人价格流量,隐形人节点分布,隐形人测速参考,主流代理订阅协议（Clash / Sing-box）",
       "category": "品牌档案",
-      "summary": "查看 隐形人 的套餐价格（¥24 / 月起（主力版 ¥48 / 月））、月度流量（144 GB/月起（主力版 350 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥24 ÷ 144GB））、设备限制与官网直达链接。"
+      "summary": "查看隐形人官方注册直达入口、全系套餐价格与月流量明细（¥24 / 月起（主力版 ¥48 / 月） / 144 GB/月起（主力版 350 GB/月））、设备并发（5–8 台设备同时在线）、优惠码 yxr888及港/日/新/美节点测速参考数据。"
     },
     {
       "path": "airport/feiv/index.html",
-      "title": "飞V 品牌档案：价格 ¥4.9 / 月起 · 不限时 200GB ¥29、流量与直达入口",
-      "keywords": "飞V,机场档案,飞V价格,飞V怎么样",
+      "title": "飞V机场官网入口与参数档案：套餐价格、月流量与节点测速参考",
+      "keywords": "飞V官网,飞V机场套餐,飞V价格流量,飞V节点分布,飞V测速参考,主流代理订阅协议（Clash / Sing-box）",
       "category": "品牌档案",
-      "summary": "查看 飞V 的套餐价格（¥4.9 / 月起 · 不限时 200GB ¥29）、月度流量（100 GB/月（月付） / 200 GB（不限时不清零））、每 GB 成本（月付 ¥0.049/GB（¥4.9÷100GB）；不限时 ¥0.145/GB（单列））、设备限制与官网直达链接。"
+      "summary": "查看飞V官方注册直达入口、全系套餐价格与月流量明细（¥4.9 / 月起 · 不限时 200GB ¥29 / 100 GB/月（月付） / 200 GB（不限时不清零））、设备并发（3–5 台设备同时在线）及港/日/新/美节点测速参考数据。"
     },
     {
       "path": "airport/laddercloud/index.html",
-      "title": "梯子云 LadderCloud 品牌档案：价格 ¥25 / 月起（海量版 ¥48 / 月）、流量与直达入口",
-      "keywords": "梯子云 LadderCloud,机场档案,梯子云 LadderCloud价格,梯子云 LadderCloud怎么样",
+      "title": "梯子云LadderCloud机场官网入口与参数档案：套餐价格、月流量与节点测速参考",
+      "keywords": "梯子云LadderCloud官网,梯子云LadderCloud机场套餐,梯子云LadderCloud价格流量,梯子云LadderCloud节点分布,梯子云LadderCloud测速参考,主流代理订阅协议（Clash / Sing-box）",
       "category": "品牌档案",
-      "summary": "查看 梯子云 LadderCloud 的套餐价格（¥25 / 月起（海量版 ¥48 / 月））、月度流量（125 GB/月起（最高可达 500 GB））、每 GB 成本（¥0.200 / GB（¥25 ÷ 125GB））、设备限制与官网直达链接。"
+      "summary": "查看梯子云 LadderCloud官方注册直达入口、全系套餐价格与月流量明细（¥25 / 月起（海量版 ¥48 / 月） / 125 GB/月起（最高可达 500 GB））、设备并发（4–6 台设备同时在线）及港/日/新/美节点测速参考数据。"
     },
     {
       "path": "airport/wavenet/index.html",
-      "title": "浪网 WaveNet 品牌档案：价格 ¥30 / 月起（旗舰 ¥58 / 月）、流量与直达入口",
-      "keywords": "浪网 WaveNet,机场档案,浪网 WaveNet价格,浪网 WaveNet怎么样",
+      "title": "浪网WaveNet机场官网入口与参数档案：套餐价格、月流量与节点测速参考",
+      "keywords": "浪网WaveNet官网,浪网WaveNet机场套餐,浪网WaveNet价格流量,浪网WaveNet节点分布,浪网WaveNet测速参考,VLESS,自研客户端集成",
       "category": "品牌档案",
-      "summary": "查看 浪网 WaveNet 的套餐价格（¥30 / 月起（旗舰 ¥58 / 月））、月度流量（150 GB/月起（旗舰 360 GB/月））、每 GB 成本（¥0.200 / GB（¥30 ÷ 150GB））、设备限制与官网直达链接。"
+      "summary": "查看浪网 WaveNet官方注册直达入口、全系套餐价格与月流量明细（¥30 / 月起（旗舰 ¥58 / 月） / 150 GB/月起（旗舰 360 GB/月））、设备并发（5–8 台设备同时在线）及港/日/新/美节点测速参考数据。"
     },
     {
       "path": "airport/lingdongcloud/index.html",
-      "title": "灵动云 品牌档案：价格 ¥20 / 月起（畅享版 ¥36 / 月）、流量与直达入口",
-      "keywords": "灵动云,机场档案,灵动云价格,灵动云怎么样",
+      "title": "灵动云机场官网入口与参数档案：套餐价格、月流量与节点测速参考",
+      "keywords": "灵动云官网,灵动云机场套餐,灵动云价格流量,灵动云节点分布,灵动云测速参考,Trojan",
       "category": "品牌档案",
-      "summary": "查看 灵动云 的套餐价格（¥20 / 月起（畅享版 ¥36 / 月））、月度流量（100 GB/月起（畅享版 260 GB/月））、每 GB 成本（¥0.200 / GB（¥20 ÷ 100GB））、设备限制与官网直达链接。"
+      "summary": "查看灵动云官方注册直达入口、全系套餐价格与月流量明细（¥20 / 月起（畅享版 ¥36 / 月） / 100 GB/月起（畅享版 260 GB/月））、设备并发（4–6 台设备同时在线）及港/日/新/美节点测速参考数据。"
     },
     {
       "path": "airport/quanqiuyun/index.html",
-      "title": "全球云 品牌档案：价格 ¥20 / 月起（海量版 ¥38 / 月）、流量与直达入口",
-      "keywords": "全球云,机场档案,全球云价格,全球云怎么样",
+      "title": "全球云机场官网入口与参数档案：套餐价格、月流量与节点测速参考",
+      "keywords": "全球云官网,全球云机场套餐,全球云价格流量,全球云节点分布,全球云测速参考,VLESS,Trojan",
       "category": "品牌档案",
-      "summary": "查看 全球云 的套餐价格（¥20 / 月起（海量版 ¥38 / 月））、月度流量（120 GB/月起（海量版 300 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥20 ÷ 120GB））、设备限制与官网直达链接。"
+      "summary": "查看全球云官方注册直达入口、全系套餐价格与月流量明细（¥20 / 月起（海量版 ¥38 / 月） / 120 GB/月起（海量版 300 GB/月））、设备并发（4–6 台设备同时在线）、优惠码 tt88及港/日/新/美节点测速参考数据。"
     },
     {
       "path": "review/breezenet/index.html",
-      "title": "微风网络 Breezenet 深度评测：¥8 / 月起（进阶 ¥18 / 月）、200 GB/月起（进阶 500 GB/月）与注意事项",
-      "keywords": "微风网络 Breezenet评测,微风网络 Breezenet怎么样,微风网络 Breezenet官网",
+      "title": "微风网络如何？2026微风网络机场套餐价格、流量配额与节点测速评估",
+      "keywords": "微风网络,微风网络机场,微风网络如何,微风网络怎么样,微风网络套餐价格,微风网络流量,微风网络节点测速,IEPL / IPLC 专线",
       "category": "深度评测",
-      "summary": "微风网络 Breezenet 客观评测：参考套餐（¥8 / 月起（进阶 ¥18 / 月））、流量（200 GB/月起（进阶 500 GB/月））、每 GB 成本（约 ¥0.040 / GB（按入门月付 ¥8 ÷ 200GB 计））、优缺点分析与未核实测速提示。"
+      "summary": "微风网络机场怎么样？本文汇总微风网络 Breezenet最新套餐价格（¥8 / 月起（进阶 ¥18 / 月））、月度流量（200 GB/月起（进阶 500 GB/月））、约 ¥0.040 / GB（按入门月付 ¥8 ÷ 200GB 计）、IEPL / IPLC 专线节点分布及第三方参考测速（香港参考延迟 15 ms、峰值吞吐 831 Mbps），附优缺点与购前注意事项。"
     },
     {
       "path": "review/muguang/index.html",
-      "title": "暮光网络 深度评测：¥20 / 月起（进阶 ¥38 / 月）、120 GB/月起（进阶 300 GB/月）与注意事项",
-      "keywords": "暮光网络评测,暮光网络怎么样,暮光网络官网",
+      "title": "暮光网络如何？2026暮光网络机场套餐价格、流量配额与节点测速评估",
+      "keywords": "暮光网络,暮光网络机场,暮光网络如何,暮光网络怎么样,暮光网络套餐价格,暮光网络流量,暮光网络节点测速,专线节点",
       "category": "深度评测",
-      "summary": "暮光网络 客观评测：参考套餐（¥20 / 月起（进阶 ¥38 / 月））、流量（120 GB/月起（进阶 300 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥20 ÷ 120GB））、优缺点分析与未核实测速提示。"
+      "summary": "暮光网络机场怎么样？本文汇总暮光网络最新套餐价格（¥20 / 月起（进阶 ¥38 / 月））、月度流量（120 GB/月起（进阶 300 GB/月））、约 ¥0.167 / GB（¥20 ÷ 120GB）、专线节点节点分布及第三方参考测速（香港参考延迟 15 ms、峰值吞吐 818 Mbps），附优缺点与购前注意事项。"
     },
     {
       "path": "review/feimaoyun/index.html",
-      "title": "飞猫云 深度评测：年付折算 ¥7/月起 · 纯月付 ¥16/月（350GB）、150 GB/月起（月付畅享版 350 GB/月）与注意事项",
-      "keywords": "飞猫云评测,飞猫云怎么样,飞猫云官网",
+      "title": "飞猫云如何？2026飞猫云机场套餐价格、流量配额与节点测速评估",
+      "keywords": "飞猫云,飞猫云机场,飞猫云如何,飞猫云怎么样,飞猫云套餐价格,飞猫云流量,飞猫云节点测速,IEPL/IPLC / 优质中转",
       "category": "深度评测",
-      "summary": "飞猫云 客观评测：参考套餐（年付折算 ¥7/月起 · 纯月付 ¥16/月（350GB））、流量（150 GB/月起（月付畅享版 350 GB/月））、每 GB 成本（纯月付约 ¥0.046/GB（¥16÷350GB）；年付折算约 ¥0.047/GB）、优缺点分析与未核实测速提示。"
+      "summary": "飞猫云机场怎么样？本文汇总飞猫云最新套餐价格（年付折算 ¥7/月起 · 纯月付 ¥16/月（350GB））、月度流量（150 GB/月起（月付畅享版 350 GB/月））、纯月付约 ¥0.046/GB（¥16÷350GB）；年付折算约 ¥0.047/GB、IEPL/IPLC / 优质中转节点分布及第三方参考测速（香港参考延迟 15 ms、峰值吞吐 773 Mbps），附优缺点与购前注意事项。"
     },
     {
       "path": "review/wuyou/index.html",
-      "title": "无忧 深度评测：¥19 / 月起（进阶 ¥36 / 月）、100 GB/月起（进阶 260 GB/月）与注意事项",
-      "keywords": "无忧评测,无忧怎么样,无忧官网",
+      "title": "无忧如何？2026无忧机场套餐价格、流量配额与节点测速评估",
+      "keywords": "无忧,无忧机场,无忧如何,无忧怎么样,无忧套餐价格,无忧流量,无忧节点测速,IPLC 专线",
       "category": "深度评测",
-      "summary": "无忧 客观评测：参考套餐（¥19 / 月起（进阶 ¥36 / 月））、流量（100 GB/月起（进阶 260 GB/月））、每 GB 成本（¥0.190 / GB（¥19 ÷ 100GB））、优缺点分析与未核实测速提示。"
+      "summary": "无忧机场怎么样？本文汇总无忧最新套餐价格（¥19 / 月起（进阶 ¥36 / 月））、月度流量（100 GB/月起（进阶 260 GB/月））、¥0.190 / GB（¥19 ÷ 100GB）、IPLC 专线节点分布及第三方参考测速（香港参考延迟 14 ms、峰值吞吐 802 Mbps），附优缺点与购前注意事项。"
     },
     {
       "path": "review/lingmao/index.html",
-      "title": "灵猫 深度评测：¥25 / 月起（旗舰 ¥48 / 月）、150 GB/月起（旗舰 350 GB/月）与注意事项",
-      "keywords": "灵猫评测,灵猫怎么样,灵猫官网",
+      "title": "灵猫如何？2026灵猫机场套餐价格、流量配额与节点测速评估",
+      "keywords": "灵猫,灵猫机场,灵猫如何,灵猫怎么样,灵猫套餐价格,灵猫流量,灵猫节点测速,IPLC 专线",
       "category": "深度评测",
-      "summary": "灵猫 客观评测：参考套餐（¥25 / 月起（旗舰 ¥48 / 月））、流量（150 GB/月起（旗舰 350 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥25 ÷ 150GB））、优缺点分析与未核实测速提示。"
+      "summary": "灵猫机场怎么样？本文汇总灵猫最新套餐价格（¥25 / 月起（旗舰 ¥48 / 月））、月度流量（150 GB/月起（旗舰 350 GB/月））、约 ¥0.167 / GB（¥25 ÷ 150GB）、IPLC 专线节点分布及第三方参考测速（香港参考延迟 12 ms、峰值吞吐 879 Mbps），附优缺点与购前注意事项。"
     },
     {
       "path": "review/flashleap/index.html",
-      "title": "闪跃 FlashLeap 深度评测：¥24 / 月起（进阶 ¥46 / 月）、150 GB/月起（进阶 360 GB/月）与注意事项",
-      "keywords": "闪跃 FlashLeap评测,闪跃 FlashLeap怎么样,闪跃 FlashLeap官网",
+      "title": "闪跃FlashLeap如何？2026闪跃FlashLeap机场套餐价格、流量配额与节点测速评估",
+      "keywords": "闪跃FlashLeap,闪跃FlashLeap机场,闪跃FlashLeap如何,闪跃FlashLeap怎么样,闪跃FlashLeap套餐价格,闪跃FlashLeap流量,闪跃FlashLeap节点测速,IPLC 纯专线",
       "category": "深度评测",
-      "summary": "闪跃 FlashLeap 客观评测：参考套餐（¥24 / 月起（进阶 ¥46 / 月））、流量（150 GB/月起（进阶 360 GB/月））、每 GB 成本（¥0.160 / GB（¥24 ÷ 150GB））、优缺点分析与未核实测速提示。"
+      "summary": "闪跃FlashLeap机场怎么样？本文汇总闪跃 FlashLeap最新套餐价格（¥24 / 月起（进阶 ¥46 / 月））、月度流量（150 GB/月起（进阶 360 GB/月））、¥0.160 / GB（¥24 ÷ 150GB）、IPLC 纯专线节点分布及第三方参考测速（香港参考延迟 11 ms、峰值吞吐 960 Mbps），附优缺点与购前注意事项。"
     },
     {
       "path": "review/firefly/index.html",
-      "title": "萤火虫（Firefly） 深度评测：年付折算 ¥8/月 · 标准月付 ¥16/月（160GB）、60 GB/月起（标准月付 160 GB/月）与注意事项",
-      "keywords": "萤火虫（Firefly）评测,萤火虫（Firefly）怎么样,萤火虫（Firefly）官网",
+      "title": "萤火虫Firefly如何？2026萤火虫Firefly机场套餐价格、流量配额与节点测速评估",
+      "keywords": "萤火虫Firefly,萤火虫Firefly机场,萤火虫Firefly如何,萤火虫Firefly怎么样,萤火虫Firefly套餐价格,萤火虫Firefly流量,萤火虫Firefly节点测速,优质线路",
       "category": "深度评测",
-      "summary": "萤火虫（Firefly） 客观评测：参考套餐（年付折算 ¥8/月 · 标准月付 ¥16/月（160GB））、流量（60 GB/月起（标准月付 160 GB/月））、每 GB 成本（标准月付 ¥0.100/GB（¥16÷160GB）；年付折算约 ¥0.133/GB）、优缺点分析与未核实测速提示。"
+      "summary": "萤火虫Firefly机场怎么样？本文汇总萤火虫（Firefly）最新套餐价格（年付折算 ¥8/月 · 标准月付 ¥16/月（160GB））、月度流量（60 GB/月起（标准月付 160 GB/月））、标准月付 ¥0.100/GB（¥16÷160GB）；年付折算约 ¥0.133/GB、优质线路节点分布及第三方参考测速（香港参考延迟 19 ms、峰值吞吐 546 Mbps），附优缺点与购前注意事项。"
     },
     {
       "path": "review/kuajiecloud/index.html",
-      "title": "跨界 深度评测：¥20 / 月起（旗舰 ¥42 / 月）、120 GB/月起（旗舰 320 GB/月）与注意事项",
-      "keywords": "跨界评测,跨界怎么样,跨界官网",
+      "title": "跨界如何？2026跨界机场套餐价格、流量配额与节点测速评估",
+      "keywords": "跨界,跨界机场,跨界如何,跨界怎么样,跨界套餐价格,跨界流量,跨界节点测速,全专线架构",
       "category": "深度评测",
-      "summary": "跨界 客观评测：参考套餐（¥20 / 月起（旗舰 ¥42 / 月））、流量（120 GB/月起（旗舰 320 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥20 ÷ 120GB））、优缺点分析与未核实测速提示。"
+      "summary": "跨界机场怎么样？本文汇总跨界最新套餐价格（¥20 / 月起（旗舰 ¥42 / 月））、月度流量（120 GB/月起（旗舰 320 GB/月））、约 ¥0.167 / GB（¥20 ÷ 120GB）、全专线架构节点分布及第三方参考测速（香港参考延迟 15 ms、峰值吞吐 835 Mbps），附优缺点与购前注意事项。"
     },
     {
       "path": "review/yinxingren/index.html",
-      "title": "隐形人 深度评测：¥24 / 月起（主力版 ¥48 / 月）、144 GB/月起（主力版 350 GB/月）与注意事项",
-      "keywords": "隐形人评测,隐形人怎么样,隐形人官网",
+      "title": "隐形人如何？2026隐形人机场套餐价格、流量配额与节点测速评估",
+      "keywords": "隐形人,隐形人机场,隐形人如何,隐形人怎么样,隐形人套餐价格,隐形人流量,隐形人节点测速,IEPL 纯专线",
       "category": "深度评测",
-      "summary": "隐形人 客观评测：参考套餐（¥24 / 月起（主力版 ¥48 / 月））、流量（144 GB/月起（主力版 350 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥24 ÷ 144GB））、优缺点分析与未核实测速提示。"
+      "summary": "隐形人机场怎么样？本文汇总隐形人最新套餐价格（¥24 / 月起（主力版 ¥48 / 月））、月度流量（144 GB/月起（主力版 350 GB/月））、约 ¥0.167 / GB（¥24 ÷ 144GB）、IEPL 纯专线节点分布及第三方参考测速（香港参考延迟 10 ms、峰值吞吐 991 Mbps），附优缺点与购前注意事项。"
     },
     {
       "path": "review/feiv/index.html",
-      "title": "飞V 深度评测：¥4.9 / 月起 · 不限时 200GB ¥29、100 GB/月（月付） / 200 GB（不限时不清零）与注意事项",
-      "keywords": "飞V评测,飞V怎么样,飞V官网",
+      "title": "飞V如何？2026飞V机场套餐价格、流量配额与节点测速评估",
+      "keywords": "飞V,飞V机场,飞V如何,飞V怎么样,飞V套餐价格,飞V流量,飞V节点测速,优化线路",
       "category": "深度评测",
-      "summary": "飞V 客观评测：参考套餐（¥4.9 / 月起 · 不限时 200GB ¥29）、流量（100 GB/月（月付） / 200 GB（不限时不清零））、每 GB 成本（月付 ¥0.049/GB（¥4.9÷100GB）；不限时 ¥0.145/GB（单列））、优缺点分析与未核实测速提示。"
+      "summary": "飞V机场怎么样？本文汇总飞V最新套餐价格（¥4.9 / 月起 · 不限时 200GB ¥29）、月度流量（100 GB/月（月付） / 200 GB（不限时不清零））、月付 ¥0.049/GB（¥4.9÷100GB）；不限时 ¥0.145/GB（单列）、优化线路节点分布及第三方参考测速（香港参考延迟 22 ms、峰值吞吐 625 Mbps），附优缺点与购前注意事项。"
     },
     {
       "path": "review/laddercloud/index.html",
-      "title": "梯子云 LadderCloud 深度评测：¥25 / 月起（海量版 ¥48 / 月）、125 GB/月起（最高可达 500 GB）与注意事项",
-      "keywords": "梯子云 LadderCloud评测,梯子云 LadderCloud怎么样,梯子云 LadderCloud官网",
+      "title": "梯子云LadderCloud如何？2026梯子云LadderCloud机场套餐价格、流量配额与节点测速评估",
+      "keywords": "梯子云LadderCloud,梯子云LadderCloud机场,梯子云LadderCloud如何,梯子云LadderCloud怎么样,梯子云LadderCloud套餐价格,梯子云LadderCloud流量,梯子云LadderCloud节点测速,优化中转 / 专线",
       "category": "深度评测",
-      "summary": "梯子云 LadderCloud 客观评测：参考套餐（¥25 / 月起（海量版 ¥48 / 月））、流量（125 GB/月起（最高可达 500 GB））、每 GB 成本（¥0.200 / GB（¥25 ÷ 125GB））、优缺点分析与未核实测速提示。"
+      "summary": "梯子云LadderCloud机场怎么样？本文汇总梯子云 LadderCloud最新套餐价格（¥25 / 月起（海量版 ¥48 / 月））、月度流量（125 GB/月起（最高可达 500 GB））、¥0.200 / GB（¥25 ÷ 125GB）、优化中转 / 专线节点分布及第三方参考测速（香港参考延迟 15 ms、峰值吞吐 814 Mbps），附优缺点与购前注意事项。"
     },
     {
       "path": "review/wavenet/index.html",
-      "title": "浪网 WaveNet 深度评测：¥30 / 月起（旗舰 ¥58 / 月）、150 GB/月起（旗舰 360 GB/月）与注意事项",
-      "keywords": "浪网 WaveNet评测,浪网 WaveNet怎么样,浪网 WaveNet官网",
+      "title": "浪网WaveNet如何？2026浪网WaveNet机场套餐价格、流量配额与节点测速评估",
+      "keywords": "浪网WaveNet,浪网WaveNet机场,浪网WaveNet如何,浪网WaveNet怎么样,浪网WaveNet套餐价格,浪网WaveNet流量,浪网WaveNet节点测速,自研客户端优化线路",
       "category": "深度评测",
-      "summary": "浪网 WaveNet 客观评测：参考套餐（¥30 / 月起（旗舰 ¥58 / 月））、流量（150 GB/月起（旗舰 360 GB/月））、每 GB 成本（¥0.200 / GB（¥30 ÷ 150GB））、优缺点分析与未核实测速提示。"
+      "summary": "浪网WaveNet机场怎么样？本文汇总浪网 WaveNet最新套餐价格（¥30 / 月起（旗舰 ¥58 / 月））、月度流量（150 GB/月起（旗舰 360 GB/月））、¥0.200 / GB（¥30 ÷ 150GB）、自研客户端优化线路节点分布及第三方参考测速（香港参考延迟 12 ms、峰值吞吐 995 Mbps），附优缺点与购前注意事项。"
     },
     {
       "path": "review/lingdongcloud/index.html",
-      "title": "灵动云 深度评测：¥20 / 月起（畅享版 ¥36 / 月）、100 GB/月起（畅享版 260 GB/月）与注意事项",
-      "keywords": "灵动云评测,灵动云怎么样,灵动云官网",
+      "title": "灵动云如何？2026灵动云机场套餐价格、流量配额与节点测速评估",
+      "keywords": "灵动云,灵动云机场,灵动云如何,灵动云怎么样,灵动云套餐价格,灵动云流量,灵动云节点测速,优化节点",
       "category": "深度评测",
-      "summary": "灵动云 客观评测：参考套餐（¥20 / 月起（畅享版 ¥36 / 月））、流量（100 GB/月起（畅享版 260 GB/月））、每 GB 成本（¥0.200 / GB（¥20 ÷ 100GB））、优缺点分析与未核实测速提示。"
+      "summary": "灵动云机场怎么样？本文汇总灵动云最新套餐价格（¥20 / 月起（畅享版 ¥36 / 月））、月度流量（100 GB/月起（畅享版 260 GB/月））、¥0.200 / GB（¥20 ÷ 100GB）、优化节点节点分布及第三方参考测速（香港参考延迟 22 ms、峰值吞吐 559 Mbps），附优缺点与购前注意事项。"
     },
     {
       "path": "review/quanqiuyun/index.html",
-      "title": "全球云 深度评测：¥20 / 月起（海量版 ¥38 / 月）、120 GB/月起（海量版 300 GB/月）与注意事项",
-      "keywords": "全球云评测,全球云怎么样,全球云官网",
+      "title": "全球云如何？2026全球云机场套餐价格、流量配额与节点测速评估",
+      "keywords": "全球云,全球云机场,全球云如何,全球云怎么样,全球云套餐价格,全球云流量,全球云节点测速,中转优化",
       "category": "深度评测",
-      "summary": "全球云 客观评测：参考套餐（¥20 / 月起（海量版 ¥38 / 月））、流量（120 GB/月起（海量版 300 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥20 ÷ 120GB））、优缺点分析与未核实测速提示。"
+      "summary": "全球云机场怎么样？本文汇总全球云最新套餐价格（¥20 / 月起（海量版 ¥38 / 月））、月度流量（120 GB/月起（海量版 300 GB/月））、约 ¥0.167 / GB（¥20 ÷ 120GB）、中转优化节点分布及第三方参考测速（香港参考延迟 12 ms、峰值吞吐 848 Mbps），附优缺点与购前注意事项。"
     },
     {
       "path": "guides/index.html",

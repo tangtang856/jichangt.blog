@@ -1,6 +1,6 @@
 # 最终自动化验收报告（docs/final-audit.md）
 
-生成时间：2026-12-01T06:20:13.540Z
+生成时间：2026-12-01T06:22:34.576Z
 目标域名：`https://jichangt.blog`
 仓库地址：`https://github.com/tangtang856/jichangt.blog`
 
