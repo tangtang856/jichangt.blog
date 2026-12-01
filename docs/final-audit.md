@@ -1,6 +1,6 @@
 # 最终自动化验收报告（docs/final-audit.md）
 
-生成时间：2026-12-01T06:22:34.576Z
+生成时间：2026-12-01T06:26:19.869Z
 目标域名：`https://jichangt.blog`
 仓库地址：`https://github.com/tangtang856/jichangt.blog`
 
@@ -16,7 +16,7 @@
 | JSON-LD Schema 语法检查 | PASS | 所有结构化数据均通过 JSON 解析且含 `@context` / `@type` |
 | Sitemap & robots.txt 检查 | PASS | `sitemap-index.xml` 与 `sitemap.xml` 已生成并排除 404/noindex |
 | 未替换变量 `{{...}}` 检查 | PASS | 全站无残留未替换占位符 |
-| 相对路径与死链/孤岛检查 | PASS | 共核查 2956 处站内引用，零根绝对路径 `/`，零死链，零孤岛页面 |
+| 相对路径与死链/孤岛检查 | PASS | 共核查 2968 处站内引用，零根绝对路径 `/`，零死链，零孤岛页面 |
 | 内容完整性与反虚构检查 | PASS | 核验 14 个品牌档案，未实测项目均标为「尚未核实」 |
 | IndexNow 本地配置与 Key 校验 | PASS | `npm run indexnow -- --verify` 校验 Key 文件与配置完整 |
 | IndexNow 线上真实推送 | NOT TESTED | 需站点上线至 `https://jichangt.blog` 并使 Key 文件公网可访问后执行 |
