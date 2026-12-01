@@ -111,6 +111,60 @@
     });
   }
 
+  // Contact Us modal & clipboard copy
+  var contactModal = document.getElementById("site-contact-modal");
+  var openContactBtns = document.querySelectorAll("[data-open-contact]");
+  var closeContactBtns = document.querySelectorAll("[data-close-contact]");
+  if (contactModal) {
+    openContactBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        contactModal.classList.add("open");
+        contactModal.setAttribute("aria-hidden", "false");
+      });
+    });
+    closeContactBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        contactModal.classList.remove("open");
+        contactModal.setAttribute("aria-hidden", "true");
+      });
+    });
+    contactModal.addEventListener("click", function (e) {
+      if (e.target === contactModal) {
+        contactModal.classList.remove("open");
+        contactModal.setAttribute("aria-hidden", "true");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && contactModal.classList.contains("open")) {
+        contactModal.classList.remove("open");
+        contactModal.setAttribute("aria-hidden", "true");
+      }
+    });
+  }
+
+  document.querySelectorAll("[data-copy-text]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var val = btn.getAttribute("data-copy-text");
+      var orig = btn.getAttribute("data-orig-label") || btn.textContent;
+      btn.setAttribute("data-orig-label", orig);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function () {
+          btn.textContent = "已复制 ✓";
+          setTimeout(function () { btn.textContent = orig; }, 1800);
+        });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = val;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        btn.textContent = "已复制 ✓";
+        setTimeout(function () { btn.textContent = orig; }, 1800);
+      }
+    });
+  });
+
   // Interactive per-GB & multiplier calculator on ranking/value
   var calcBtn = document.getElementById("gb-calc-btn");
   if (calcBtn) {

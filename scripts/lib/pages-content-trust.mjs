@@ -787,17 +787,44 @@ export function buildContentAndTrustPages(db) {
     },
     {
       filePath: "contact/index.html",
-      title: "联系方式与勘误反馈渠道 | jichangt.blog",
+      title: "联系方式与商务勘误通道（Gmail / Telegram）| jichangt.blog",
       h1: "联系我们与资料勘误",
-      desc: "如何向 jichangt.blog 提交价格变动勘误、死链反馈或编辑政策咨询。",
+      desc: "通过官方 Gmail（xintangtang888@gmail.com）或 Telegram（@xintangtang）向 jichangt.blog 提交价格勘误、品牌收录或商务合作咨询。",
       body: `
-        <h2>资料勘误与反馈方式</h2>
-        <p>由于各服务商官方套餐定价、促销节点或客户端版本可能随时调整，如果你发现页面中的数据与官方最新页面存在差异，欢迎通过以下公开渠道提交勘误：</p>
+        <h2>官方直达联络方式</h2>
+        <p>由于各品牌套餐定价、流量配额、优惠码与线路架构可能动态调整，如需提交<strong>价格勘误、品牌收录更新、死链反馈或商务合作咨询</strong>，请通过以下经过核验的官方渠道联络我们：</p>
+        <div class="grid grid-2" style="margin:1.1rem 0">
+          <div class="contact-channel">
+            <div class="contact-channel-top">
+              <strong>Gmail 官方邮箱</strong>
+              <span class="badge badge-verified">正式函件 / 勘误首选</span>
+            </div>
+            <div class="contact-handle">xintangtang888@gmail.com</div>
+            <p style="margin:0;font-size:0.86rem;color:var(--muted)">适合发送详细的套餐截图、官网变更依据与商务合作方案。</p>
+            <div class="contact-actions">
+              <a class="btn btn-primary btn-sm" href="mailto:xintangtang888@gmail.com?subject=%5Bjichangt.blog%5D%20%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%2F%E8%B5%84%E6%96%99%E5%8B%98%E8%AF%AF%E8%81%94%E7%BB%9C">发送 Gmail 邮件</a>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-text="xintangtang888@gmail.com">复制邮箱地址</button>
+            </div>
+          </div>
+          <div class="contact-channel">
+            <div class="contact-channel-top">
+              <strong>Telegram 即时联络（TG）</strong>
+              <span class="badge badge-official">在线实时对接</span>
+            </div>
+            <div class="contact-handle">@xintangtang</div>
+            <p style="margin:0;font-size:0.86rem;color:var(--muted)">适合快速沟通品牌信息同步、优惠码更新与站点合作。</p>
+            <div class="contact-actions">
+              <a class="btn btn-primary btn-sm" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow">打开 Telegram 对话</a>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-text="@xintangtang">复制 TG 账号</button>
+            </div>
+          </div>
+        </div>
+        <h2>反馈提交规范</h2>
         <ul>
-          <li><strong>GitHub Issues（推荐）</strong>：前往仓库 <a href="https://github.com/tangtang856/jichangt.blog/issues" rel="nofollow noopener" target="_blank">github.com/tangtang856/jichangt.blog/issues</a> 提交 Issue，并附上官方来源 URL。</li>
-          <li><strong>反馈时请注明</strong>：需要修正的页面路径、当前显示内容、以及可核验的官方出处截图或链接。</li>
+          <li><strong>资料勘误时请注明</strong>：需修正的页面路径、当前显示内容、以及可核验的官方出处链接或最新套餐截图。</li>
+          <li><strong>开源仓库反馈</strong>：亦可在 <a href="https://github.com/tangtang856/jichangt.blog/issues" rel="nofollow noopener" target="_blank">GitHub Issues</a> 公开提交改进建议。</li>
         </ul>
-        <p>注：本站不提供一对一付费代购、私下兜售账号或违反当地法律法规的网络接入服务。</p>
+        <p>合规声明：本站仅作为中文机场与 VPN 资讯整理平台，不提供一对一付费代购、私下兜售账号或违反当地法律法规的网络接入服务。</p>
       `
     },
     {

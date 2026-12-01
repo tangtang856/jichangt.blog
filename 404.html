@@ -45,6 +45,7 @@
         <a class="nav-link" href="blog/index.html">博客文章</a>
       </nav>
       <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open-contact aria-haspopup="dialog" aria-controls="site-contact-modal">联络我们</button>
         <button type="button" class="btn btn-outline btn-sm" data-open-search aria-label="站内搜索">搜索</button>
         <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="main-nav">菜单</button>
       </div>
@@ -121,6 +122,44 @@
         <button type="button" class="btn btn-outline btn-sm" data-close-search>关闭</button>
       </div>
       <div class="search-results" id="site-search-results"></div>
+    </div>
+  </div>
+
+  <div class="search-modal" id="site-contact-modal" aria-hidden="true" role="dialog" aria-label="联络编辑部">
+    <div class="contact-dialog">
+      <div class="contact-head">
+        <h3>联络我们 · 编辑部与商务对接通道</h3>
+        <button type="button" class="btn btn-outline btn-sm" style="border-color:#fff;color:#fff;background:transparent" data-close-contact>关闭</button>
+      </div>
+      <div class="contact-body">
+        <p style="margin:0;font-size:0.9rem">欢迎就<strong>套餐价格勘误、品牌收录申请、商务合作或站点建议</strong>与我们取得联系。请优先选择下方官方通道，并附带对应页面链接或核验出处：</p>
+        <div class="contact-channel">
+          <div class="contact-channel-top">
+            <strong>Gmail 官方邮箱</strong>
+            <span class="badge badge-verified">商务 / 勘误首选</span>
+          </div>
+          <div class="contact-handle">xintangtang888@gmail.com</div>
+          <div class="contact-actions">
+            <a class="btn btn-primary btn-sm" href="mailto:xintangtang888@gmail.com?subject=%5Bjichangt.blog%5D%20%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%2F%E8%B5%84%E6%96%99%E5%8B%98%E8%AF%AF%E8%81%94%E7%BB%9C">发送 Gmail 邮件</a>
+            <button type="button" class="btn btn-outline btn-sm" data-copy-text="xintangtang888@gmail.com">复制邮箱地址</button>
+          </div>
+        </div>
+        <div class="contact-channel">
+          <div class="contact-channel-top">
+            <strong>Telegram 即时联络（TG）</strong>
+            <span class="badge badge-official">快速沟通响应</span>
+          </div>
+          <div class="contact-handle">@xintangtang</div>
+          <div class="contact-actions">
+            <a class="btn btn-primary btn-sm" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow">打开 Telegram 对话</a>
+            <button type="button" class="btn btn-outline btn-sm" data-copy-text="@xintangtang">复制 TG 账号</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.83rem;color:var(--muted);border-top:1px solid var(--border);padding-top:0.65rem">
+          <span>不提供代购或私下兜售服务</span>
+          <a href="contact/index.html">完整联络规范 →</a>
+        </div>
+      </div>
     </div>
   </div>
 

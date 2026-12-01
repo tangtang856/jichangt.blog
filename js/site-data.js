@@ -2592,10 +2592,10 @@ window.SITE_DATA = {
     },
     {
       "path": "contact/index.html",
-      "title": "联系方式与勘误反馈渠道",
+      "title": "联系方式与商务勘误通道（Gmail / Telegram）",
       "keywords": "",
       "category": "联系我们与资料勘误",
-      "summary": "如何向 jichangt.blog 提交价格变动勘误、死链反馈或编辑政策咨询。"
+      "summary": "通过官方 Gmail（xintangtang888@gmail.com）或 Telegram（@xintangtang）向 jichangt.blog 提交价格勘误、品牌收录或商务合作咨询。"
     },
     {
       "path": "privacy-policy/index.html",
