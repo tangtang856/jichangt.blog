@@ -387,8 +387,8 @@ export function buildRankingsAndBrandPages(db) {
     ]);
     const speedTableHtml =
       Array.isArray(a.referenceBenchmarks) && a.referenceBenchmarks.length > 0
-        ? `<h2>节点分布与测速参考表（引用自参考来源）</h2>
-        <p style="font-size:0.9rem;color:var(--muted)">以下区域机房与延迟/吞吐数值提取自参考站点 <a href="https://jiediantuijian.shop/airport/${esc(a.slug)}/" target="_blank" rel="nofollow noopener">jiediantuijian.shop</a> 公开页面，仅供参考；本站独立连续实测状态目前仍为<strong>「尚未核实」</strong>。</p>
+        ? `<h2>节点分布与测速参考表</h2>
+        <p style="font-size:0.9rem;color:var(--muted)">以下区域机房与延迟/吞吐数值整理自公开基准参考数据，仅作横向对比参考；本站独立连续实测状态目前仍为<strong>「尚未核实」</strong>，建议 <a href="${esc(affLink)}" target="_blank" rel="nofollow noopener noreferrer"><strong>立刻前往${esc(a.name.replace(/\s+[A-Za-z]+$/, ""))}</strong></a> 按月付实测当地网络表现。</p>
         <div class="table-wrap" style="margin-bottom:1.25rem">
           <table>
             <thead>
@@ -666,7 +666,7 @@ export function buildRankingsAndBrandPages(db) {
         ${deep ? `<p>${esc(deep.benchmarkCommentary)}</p>` : ""}
         ${
           Array.isArray(a.referenceBenchmarks) && a.referenceBenchmarks.length > 0
-            ? `<p style="font-size:0.9rem;color:var(--muted)">以下节点区域与延迟/吞吐基准引用自参考站点 <a href="https://jiediantuijian.shop/airport/${esc(a.slug)}/" target="_blank" rel="nofollow noopener">jiediantuijian.shop</a> 公开页面，仅作横向参考；实际速率因本地运营商与时段而异：</p>
+            ? `<p style="font-size:0.9rem;color:var(--muted)">以下节点区域与延迟/吞吐参考值整理自公开基准资料，仅作横向参考；实际速率因本地运营商与时段而异，可点击 <a href="${esc(affLink)}" target="_blank" rel="nofollow noopener noreferrer"><strong>立刻前往${esc(a.name.replace(/\s+[A-Za-z]+$/, ""))}</strong></a> 了解实时套餐：</p>
         <div class="table-wrap" style="margin:0.75rem 0 1.25rem">
           <table>
             <thead>

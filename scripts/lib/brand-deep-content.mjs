@@ -13,7 +13,7 @@ export const BRAND_DEEP_CONTENT = {
     protocolGuide:
       "微风网络主推 VLESS 现代传输协议并兼容 Clash / Sing-box 通用订阅。Windows 与 macOS 用户建议使用 Clash Verge Rev 或 v2rayN 导入订阅后开启 Rule 规则分流，将国内常用服务走直连以节省 200GB 额度；iOS 端推荐使用 Shadowrocket（小火箭），Android 端可使用 Clash Meta 或 v2rayNG。",
     benchmarkCommentary:
-      "从参考来源（jiediantuijian.shop）披露的 6 大区域数据看，微风网络标注覆盖香港 Mega-i BGP、日本东京 Equinix TY8、新加坡 Global Switch、台湾台北是方电讯、美国洛杉矶 One Wilshire 与欧洲节点（参考香港延迟 15ms、峰值吞吐 831Mbps）。需要强调：上述跑分为第三方参考记录，本站尚未在大陆三网环境下独立连续采测，实测表现标为「尚未核实」。",
+      "从公开基准参考的 6 大区域数据看，微风网络标注覆盖香港 Mega-i BGP、日本东京 Equinix TY8、新加坡 Global Switch、台湾台北是方电讯、美国洛杉矶 One Wilshire 与欧洲节点（参考香港延迟 15ms、峰值吞吐 831Mbps）。需要强调：上述跑分为公开参考记录，本站尚未在大陆三网环境下独立连续采测，实测表现标为「尚未核实」。",
     faqs: [
       {
         q: "微风网络 ¥8 入门版和 ¥18 进阶版差在哪里？新手选哪个？",
@@ -35,7 +35,7 @@ export const BRAND_DEEP_CONTENT = {
     protocolGuide:
       "暮光网络采用 VLESS 协议并支持通用订阅分发。建议在桌面端结合 TUN 模式运行命令行及开发环境（如 Git、Homebrew、Python 包管理），移动端则配合分应用代理绕过国内银行与支付应用，避免不必要流量消耗。",
     benchmarkCommentary:
-      "参考资料（jiediantuijian.shop）列出暮光网络香港参考延迟 15ms（峰值 818Mbps）、日本东京参考延迟 31ms（峰值 779Mbps）、新加坡 39ms 与台湾 18ms。以上数值为第三方参考披露，本站尚未完成独立抽测，实际连接体验请以本地宽带月付试用结果为准（尚未核实）。",
+      "公开基准参考资料列出暮光网络香港参考延迟 15ms（峰值 818Mbps）、日本东京参考延迟 31ms（峰值 779Mbps）、新加坡 39ms 与台湾 18ms。以上数值仅作横向参考，本站尚未完成独立抽测，实际连接体验请以本地宽带月付试用结果为准（尚未核实）。",
     faqs: [
       {
         q: "暮光网络 ¥20 基础版 120GB 够看 YouTube 4K 吗？",
@@ -80,7 +80,7 @@ export const BRAND_DEEP_CONTENT = {
     protocolGuide:
       "无忧支持 Shadowsocks 与 V2Ray 协议，优势是几乎市面上所有新旧客户端（v2rayN、v2rayNG、Clash Verge Rev、Shadowrocket、OpenWrt 路由器插件）均能无缝识别，排查兼容问题的学习成本低。",
     benchmarkCommentary:
-      "参考来源（jiediantuijian.shop）给出无忧香港参考延迟 16ms（峰值 826Mbps）、日本东京 38ms（763Mbps）、新加坡 46ms。本站尚未对其 IPLC 路由比例与大陆三网丢包做独立实测，实际表现标为「尚未核实」。",
+      "公开基准资料给出无忧香港参考延迟 16ms（峰值 826Mbps）、日本东京 38ms（763Mbps）、新加坡 46ms。本站尚未对其 IPLC 路由比例与大陆三网丢包做独立实测，实际表现标为「尚未核实」。",
     faqs: [
       {
         q: "无忧的 Shadowsocks 与 V2Ray 协议在实际使用中选哪个？",
@@ -168,7 +168,7 @@ export const BRAND_DEEP_CONTENT = {
     protocolGuide:
       "由于基于 Shadowsocks 协议，跨界几乎兼容市面上所有代理工具与软路由固件（OpenWrt PassWall / SSR+ / Clash / Shadowrocket），特别适合在性能较弱的路由器或旧款手机上常驻运行。",
     benchmarkCommentary:
-      "参考资料（jiediantuijian.shop）给出跨界香港参考延迟 16ms（峰值 826Mbps）、日本东京 35ms（796Mbps）、新加坡 46ms。因 Shadowsocks 在高强度网络审查下的伪装特性与专线入口质量高度相关，本站将其实网稳定度标为「尚未核实」。",
+      "公开参考资料给出跨界香港参考延迟 16ms（峰值 826Mbps）、日本东京 35ms（796Mbps）、新加坡 46ms。因 Shadowsocks 在高强度网络审查下的伪装特性与专线入口质量高度相关，本站将其实网稳定度标为「尚未核实」。",
     faqs: [
       {
         q: "跨界使用 Shadowsocks 协议会容易被封锁吗？",
@@ -212,7 +212,7 @@ export const BRAND_DEEP_CONTENT = {
     protocolGuide:
       "支持主流 Clash / Sing-box 订阅链接。作为备用机场使用时，可以在 Clash Verge Rev 或 Shadowrocket 中保留两条订阅配置：一条主力专线、一条飞V 不限时配置，主线偶发维护时一键切换即可无缝兜底。",
     benchmarkCommentary:
-      "参考资料（jiediantuijian.shop）显示飞V 香港参考延迟 32ms（峰值 420Mbps）、日本 61ms（365Mbps），属于优化公网线路表现而非低延迟专线。晚高峰拥塞度与不限时套餐长期存活率目前在本站标为「尚未核实」。",
+      "公开参考资料显示飞V 香港参考延迟 32ms（峰值 420Mbps）、日本 61ms（365Mbps），属于优化公网线路表现而非低延迟专线。晚高峰拥塞度与不限时套餐长期存活率目前在本站标为「尚未核实」。",
     faqs: [
       {
         q: "飞V ¥29 不限时套餐和 ¥4.9 月付版怎么选？",
@@ -300,7 +300,7 @@ export const BRAND_DEEP_CONTENT = {
     protocolGuide:
       "在 Clash Verge Rev 或 Shadowrocket 中导入订阅后，可以看到 VLESS 与 Trojan 协议节点。建议平时优先按测速延迟选择节点；若遇校园网或公司内网对特定协议特征限制，可立刻切换另一协议组恢复连接。",
     benchmarkCommentary:
-      "参考来源（jiediantuijian.shop）列出全球云香港参考延迟 12ms（峰值 848Mbps）、日本东京 47ms（839Mbps）、新加坡 59ms（781Mbps）、台湾 30ms（819Mbps）。由于属于中转优化架构而非全程 IEPL 纯内网专线，晚高峰公网入口负载波动尚待验证，本站独立实测状态标为「尚未核实」。",
+      "公开参考资料列出全球云香港参考延迟 12ms（峰值 848Mbps）、日本东京 47ms（839Mbps）、新加坡 59ms（781Mbps）、台湾 30ms（819Mbps）。由于属于中转优化架构而非全程 IEPL 纯内网专线，晚高峰公网入口负载波动尚待验证，本站独立实测状态标为「尚未核实」。",
     faqs: [
       {
         q: "全球云支持 VLESS 和 Trojan 双协议有什么实际好处？",
