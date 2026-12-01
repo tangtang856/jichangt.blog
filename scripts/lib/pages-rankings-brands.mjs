@@ -1,4 +1,4 @@
-import { esc, rel, canonicalUrl } from "./layout.mjs";
+import { esc, rel, canonicalUrl, renderPager, renderRelatedBox } from "./layout.mjs";
 
 function avgScore(a) {
   const s = a.scores;
@@ -27,6 +27,15 @@ function rankingLayout({
     { file: "ranking/budget/index.html", label: "低预算入门排行榜" },
     { file: "ranking/stable/index.html", label: "专线与协议稳定性榜" }
   ];
+  const rIdx = rankLinks.findIndex((r) => r.file === filePath);
+  const prevRank =
+    rIdx > 0
+      ? { file: rankLinks[rIdx - 1].file, kicker: "上一张榜单", title: rankLinks[rIdx - 1].label }
+      : { file: "recommend/index.html", kicker: "相关栏目", title: "按场景推荐专题中心" };
+  const nextRank =
+    rIdx >= 0 && rIdx < rankLinks.length - 1
+      ? { file: rankLinks[rIdx + 1].file, kicker: "下一张榜单", title: rankLinks[rIdx + 1].label }
+      : { file: "compare/index.html", kicker: "下一步 · 工具", title: "2–4 家品牌横向对比工具" };
 
   const allSources = Array.from(new Set(sortedAirports.flatMap((a) => a.sources)));
 
@@ -106,6 +115,7 @@ function rankingLayout({
       <ul>
         ${allSources.slice(0, 14).map((u) => `<li><a href="${esc(u)}" rel="nofollow noopener" target="_blank">${esc(u)}</a></li>`).join("\n        ")}
       </ul>
+      ${renderPager(filePath, prevRank, nextRank)}
     </div>
     <aside class="sidebar">
       <div class="sidebar-box">
@@ -349,10 +359,25 @@ export function buildRankingsAndBrandPages(db) {
   }
 
   // 5. Brand Profile Pages (/airport/[slug]/index.html)
-  for (const a of airports) {
+  for (let i = 0; i < airports.length; i++) {
+    const a = airports[i];
     const filePath = `airport/${a.slug}/index.html`;
     const others = airports.filter((x) => x.id !== a.id);
     const affLink = a.affiliateUrl || a.officialUrl;
+    const prevAirport =
+      i === 0
+        ? { file: "ranking/overall/index.html", kicker: "返回榜单", title: "14 家机场综合评估排行榜" }
+        : { file: `airport/${airports[i - 1].slug}/index.html`, kicker: "上一个品牌档案", title: airports[i - 1].name };
+    const nextAirport =
+      i === airports.length - 1
+        ? { file: `review/${airports[0].slug}/index.html`, kicker: "下一站 · 深度评测", title: `${airports[0].name} 深度评测` }
+        : { file: `airport/${airports[i + 1].slug}/index.html`, kicker: "下一个品牌档案", title: airports[i + 1].name };
+    const profileRelated = renderRelatedBox(filePath, "推荐延伸阅读", [
+      { label: `${a.name} 17 项深度评测`, file: `review/${a.slug}/index.html` },
+      { label: "性价比与每 GB 单价核算榜", file: "ranking/value/index.html" },
+      { label: "新手四端配置使用教程", file: "guides/index.html" },
+      { label: "节点倍率与流量计算规则", file: "glossary/node-multiplier/index.html" }
+    ]);
     const speedTableHtml =
       Array.isArray(a.referenceBenchmarks) && a.referenceBenchmarks.length > 0
         ? `<h2>节点分布与测速参考表（引用自参考来源）</h2>
@@ -487,6 +512,8 @@ export function buildRankingsAndBrandPages(db) {
           <a class="btn btn-primary" href="${esc(rel(filePath, `review/${a.slug}/index.html`))}">阅读 ${esc(a.name)} 17 项深度评测</a>
           <a class="btn btn-outline" href="${esc(rel(filePath, "compare/index.html"))}">加入横向对比工具</a>
         </div>
+        ${profileRelated}
+        ${renderPager(filePath, prevAirport, nextAirport)}
       </div>
 
       <aside class="sidebar">
@@ -523,10 +550,33 @@ export function buildRankingsAndBrandPages(db) {
   }
 
   // 6. Deep Independent Reviews (/review/[slug]/index.html) - Strict 17-section template
-  for (const a of airports) {
+  for (let i = 0; i < airports.length; i++) {
+    const a = airports[i];
     const filePath = `review/${a.slug}/index.html`;
     const others = airports.filter((x) => x.id !== a.id);
     const affLink = a.affiliateUrl || a.officialUrl;
+    const prevReview =
+      i === 0
+        ? { file: "ranking/overall/index.html", kicker: "返回榜单", title: "14 家机场综合评估排行榜" }
+        : { file: `review/${airports[i - 1].slug}/index.html`, kicker: "上一篇评测", title: `${airports[i - 1].name} 深度评测` };
+    const nextReview =
+      i === airports.length - 1
+        ? { file: "compare/index.html", kicker: "下一步 · 横向对比", title: "多品牌参数横向对比工具" }
+        : { file: `review/${airports[i + 1].slug}/index.html`, kicker: "下一篇评测", title: `${airports[i + 1].name} 深度评测` };
+    const matchedCluster =
+      a.startingPrice <= 16
+        ? { label: "低预算与平价方案专题", file: "recommend/budget/index.html" }
+        : a.deviceCount >= 5 || a.lineType.includes("专线")
+        ? { label: "高端专线与跨境办公专题", file: "recommend/premium/index.html" }
+        : { label: "高稳定性与多协议容灾专题", file: "recommend/stable/index.html" };
+    const reviewRelated = renderRelatedBox(filePath, "延伸阅读与站内关联路径", [
+      { label: `${a.name} 精简参数档案页`, file: `airport/${a.slug}/index.html` },
+      matchedCluster,
+      { label: "如何计算每 GB 真实单价", file: "blog/how-to-calculate-per-gb-cost/index.html" },
+      { label: "IEPL 与 IPLC 专线技术解析", file: "glossary/iepl-iplc/index.html" },
+      { label: "Windows 客户端配置教程", file: "guides/windows/index.html" },
+      { label: "iOS / Shadowrocket 配置教程", file: "guides/ios/index.html" }
+    ]);
     const articleSchema = {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -678,6 +728,8 @@ export function buildRankingsAndBrandPages(db) {
 
         <h2>17. 最后核验日期与未核实汇总</h2>
         <p>最后核对日期：<strong>${esc(a.lastVerified)}</strong>。尚未核实清单：${esc(a.unverifiedFields.join("；"))}。</p>
+        ${reviewRelated}
+        ${renderPager(filePath, prevReview, nextReview)}
       </article>
 
       <aside class="sidebar">

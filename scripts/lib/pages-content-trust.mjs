@@ -1,4 +1,4 @@
-import { SITE, esc, rel, canonicalUrl } from "./layout.mjs";
+import { SITE, esc, rel, canonicalUrl, renderPager, renderRelatedBox } from "./layout.mjs";
 
 export function buildContentAndTrustPages(db) {
   const pages = [];
@@ -168,8 +168,24 @@ export function buildContentAndTrustPages(db) {
     });
   }
 
-  for (const g of osGuides) {
+  for (let i = 0; i < osGuides.length; i++) {
+    const g = osGuides[i];
     const filePath = `guides/${g.slug}/index.html`;
+    const prevGuide =
+      i === 0
+        ? { file: "guides/index.html", kicker: "返回总览", title: "新手使用教程中心" }
+        : { file: `guides/${osGuides[i - 1].slug}/index.html`, kicker: "上一篇教程", title: osGuides[i - 1].h1 };
+    const nextGuide =
+      i === osGuides.length - 1
+        ? { file: "glossary/iepl-iplc/index.html", kicker: "下一站 · 术语百科", title: "IEPL 与 IPLC 专线技术原理解析" }
+        : { file: `guides/${osGuides[i + 1].slug}/index.html`, kicker: "下一篇教程", title: osGuides[i + 1].h1 };
+    const guideRelated = renderRelatedBox(filePath, "教程关联推荐", [
+      ...g.relatedGlossary,
+      { label: "新手梯子推荐与选型专题", file: "recommend/beginner/index.html" },
+      { label: "微风网络（¥8/月起）深度评测", file: "review/breezenet/index.html" },
+      { label: "飞V（¥4.9/月起）深度评测", file: "review/feiv/index.html" },
+      { label: "2026 机场与 VPN 选型 6 步清单", file: "blog/how-to-choose-airport-vpn/index.html" }
+    ]);
     const articleSchema = {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -210,6 +226,8 @@ export function buildContentAndTrustPages(db) {
           ${g.relatedGlossary.map((r) => `<li><a href="${esc(rel(filePath, r.file))}">${esc(r.label)}</a></li>`).join("")}
           <li><a href="${esc(rel(filePath, "recommend/beginner/index.html"))}">返回新手梯子推荐与选型专题</a></li>
         </ul>
+        ${guideRelated}
+        ${renderPager(filePath, prevGuide, nextGuide)}
       </article>
       <aside class="sidebar">
         <div class="sidebar-box">
@@ -439,8 +457,25 @@ export function buildContentAndTrustPages(db) {
     });
   }
 
-  for (const b of blogArticles) {
+  for (let i = 0; i < blogArticles.length; i++) {
+    const b = blogArticles[i];
     const filePath = `blog/${b.slug}/index.html`;
+    const prevBlog =
+      i === 0
+        ? { file: "blog/index.html", kicker: "返回专栏", title: "深度选型文章与指南列表" }
+        : { file: `blog/${blogArticles[i - 1].slug}/index.html`, kicker: "上一篇文章", title: blogArticles[i - 1].h1 };
+    const nextBlog =
+      i === blogArticles.length - 1
+        ? { file: "ranking/value/index.html", kicker: "下一步 · 实战比价", title: "性价比机场与每 GB 成本核算排行榜" }
+        : { file: `blog/${blogArticles[i + 1].slug}/index.html`, kicker: "下一篇文章", title: blogArticles[i + 1].h1 };
+    const blogRelated = renderRelatedBox(filePath, "相关评测与专题内链", [
+      b.relatedRecommend,
+      { label: "微风网络 Breezenet 深度评测", file: "review/breezenet/index.html" },
+      { label: "飞猫云深度评测（¥16/350GB）", file: "review/feimaoyun/index.html" },
+      { label: "隐形人 IEPL 纯专线深度评测", file: "review/yinxingren/index.html" },
+      { label: "IEPL 与 IPLC 专线技术解析", file: "glossary/iepl-iplc/index.html" },
+      { label: "四端客户端使用教程中心", file: "guides/index.html" }
+    ]);
     const blogSchema = {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -484,6 +519,8 @@ export function buildContentAndTrustPages(db) {
           <li><a href="${esc(rel(filePath, "compare/index.html"))}">多品牌参数横向对比工具</a></li>
           <li><a href="${esc(rel(filePath, "editorial-policy/index.html"))}">了解本站资料核验与编辑政策</a></li>
         </ul>
+        ${blogRelated}
+        ${renderPager(filePath, prevBlog, nextBlog)}
       </article>
       <aside class="sidebar">
         <div class="sidebar-box">
@@ -631,8 +668,23 @@ export function buildContentAndTrustPages(db) {
     });
   }
 
-  for (const g of glossaryEntries) {
+  for (let i = 0; i < glossaryEntries.length; i++) {
+    const g = glossaryEntries[i];
     const filePath = `glossary/${g.slug}/index.html`;
+    const prevGloss =
+      i === 0
+        ? { file: "glossary/index.html", kicker: "返回百科", title: "机场与 VPN 术语知识百科" }
+        : { file: `glossary/${glossaryEntries[i - 1].slug}/index.html`, kicker: "上一个词条", title: glossaryEntries[i - 1].h1 };
+    const nextGloss =
+      i === glossaryEntries.length - 1
+        ? { file: "blog/how-to-choose-airport-vpn/index.html", kicker: "下一站 · 选型指南", title: "2026 机场与 VPN 选型完整核查清单" }
+        : { file: `glossary/${glossaryEntries[i + 1].slug}/index.html`, kicker: "下一个词条", title: glossaryEntries[i + 1].h1 };
+    const glossRelated = renderRelatedBox(filePath, "延伸实战与教程内链", [
+      g.guideLink,
+      { label: "商业 VPN 与代理机场本质区别", file: "blog/airport-vs-traditional-vpn/index.html" },
+      { label: "节点常用协议（SS/Trojan/VLESS）解析", file: "blog/airport-node-protocols-compared/index.html" },
+      { label: "Windows 客户端配置与分流教程", file: "guides/windows/index.html" }
+    ]);
     const schema = {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -662,6 +714,8 @@ export function buildContentAndTrustPages(db) {
           <li><a href="${esc(rel(filePath, g.guideLink.file))}">${esc(g.guideLink.label)}</a></li>
           <li><a href="${esc(rel(filePath, "guides/index.html"))}">浏览全平台使用教程中心</a></li>
         </ul>
+        ${glossRelated}
+        ${renderPager(filePath, prevGloss, nextGloss)}
       </article>
       <aside class="sidebar">
         <div class="sidebar-box">

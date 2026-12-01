@@ -1,4 +1,4 @@
-import { SITE, esc, rel } from "./layout.mjs";
+import { SITE, esc, rel, renderPager, renderRelatedBox } from "./layout.mjs";
 
 function renderAirportCard(airport, fromFile) {
   const statusBadge =
@@ -318,7 +318,6 @@ export function buildCorePages(db) {
         </div>
         <div class="grid grid-3">
           ${airports
-            .slice(0, 9)
             .map(
               (a) => `<article class="card">
             <h3 class="card-title"><a href="${esc(rel(filePath, `review/${a.slug}/index.html`))}">${esc(a.name)} 怎么样？</a></h3>
@@ -510,6 +509,11 @@ export function buildCorePages(db) {
           <li>如果你追求按每 GB 单价排序，请前往 <a href="${esc(rel(filePath, "ranking/value/index.html"))}">性价比排行榜</a>。</li>
           <li>如果你已经锁定 2–4 个候选品牌，请直接打开 <a href="${esc(rel(filePath, "compare/index.html"))}">横向比较工具</a>。</li>
         </ul>
+        ${renderPager(
+          filePath,
+          { file: "index.html", kicker: "返回入口", title: "jichangt.blog 首页" },
+          { file: "recommend/budget/index.html", kicker: "第一个场景专题", title: "低预算机场与平价梯子选型方案" }
+        )}
       </div>
       <aside class="sidebar">
         <div class="sidebar-box">
@@ -641,11 +645,28 @@ export function buildCorePages(db) {
     }
   ];
 
-  for (const c of clusters) {
+  for (let i = 0; i < clusters.length; i++) {
+    const c = clusters[i];
     const filePath = `recommend/${c.slug}/index.html`;
     const matchedAirports = c.picks
       .map((id) => airports.find((a) => a.id === id))
       .filter(Boolean);
+
+    const prevCluster =
+      i === 0
+        ? { file: "recommend/index.html", kicker: "返回总览", title: "VPN 推荐与多场景梯子选型中心" }
+        : { file: `recommend/${clusters[i - 1].slug}/index.html`, kicker: "上一个专题", title: clusters[i - 1].h1 };
+    const nextCluster =
+      i === clusters.length - 1
+        ? { file: "ranking/overall/index.html", kicker: "下一步 · 排行榜", title: "VPN 与机场服务综合评估排行榜" }
+        : { file: `recommend/${clusters[i + 1].slug}/index.html`, kicker: "下一个专题", title: clusters[i + 1].h1 };
+
+    const relatedBox = renderRelatedBox(filePath, "延伸阅读与跨栏目内链", [
+      { label: c.nextLink.label, file: c.nextLink.file },
+      { label: "性价比与每 GB 成本核算榜", file: "ranking/value/index.html" },
+      { label: "2026 机场与 VPN 选型 6 步清单", file: "blog/how-to-choose-airport-vpn/index.html" },
+      { label: "新手四端使用教程中心", file: "guides/index.html" }
+    ]);
 
     const bodyHtml = `
     <section class="page-head">
@@ -675,6 +696,8 @@ export function buildCorePages(db) {
           <div class="callout-title">延伸对比建议</div>
           <p style="margin:0">建议结合 <a href="${esc(rel(filePath, c.nextLink.file))}">${esc(c.nextLink.label)}</a> 与 <a href="${esc(rel(filePath, "compare/index.html"))}">横向比较工具</a> 进一步核对具体套餐细节。</p>
         </div>
+        ${relatedBox}
+        ${renderPager(filePath, prevCluster, nextCluster)}
       </div>
       <aside class="sidebar">
         <div class="sidebar-box">

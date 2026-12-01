@@ -628,6 +628,67 @@ tr:last-child td, tr:last-child th { border-bottom: none; }
 .sidebar-links { list-style: none; padding: 0; margin: 0; font-size: 0.88rem; }
 .sidebar-links li { margin-bottom: 0.42rem; }
 
+/* Prev / Next Article Navigation & Related Strip */
+.pager-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ink);
+}
+.pager-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.pager-card:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.pager-card.pager-next { text-align: right; }
+.pager-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.pager-title {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.related-box {
+  margin-top: 1.4rem;
+  padding: 1.1rem 1.15rem;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--ink);
+  border-radius: var(--radius);
+}
+.related-box h3 {
+  font-size: 0.96rem;
+  margin-bottom: 0.55rem;
+}
+.related-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.89rem;
+}
+
 /* FAQ */
 .faq-list { display: grid; gap: 0.75rem; }
 .faq-item {
@@ -787,9 +848,10 @@ tr:last-child td, tr:last-child th { border-bottom: none; }
     align-items: stretch;
   }
   .main-nav.open { display: flex; }
-  .strip-4, .bento-grid, .grid-2, .grid-3, .grid-4, .pros-cons, .footer-grid {
+  .strip-4, .bento-grid, .grid-2, .grid-3, .grid-4, .pros-cons, .footer-grid, .pager-nav, .related-links {
     grid-template-columns: 1fr;
   }
+  .pager-card.pager-next { text-align: left; }
   .strip-cell { border-right: none; border-bottom: 1px solid var(--border); }
   .strip-cell:last-child { border-bottom: none; }
   .article-body { padding: 1.15rem; }

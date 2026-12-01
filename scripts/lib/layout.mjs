@@ -39,6 +39,48 @@ export function canonicalUrl(filePath) {
   return `${SITE.baseUrl}/${filePath}`;
 }
 
+export function renderPager(fromFile, prev, next) {
+  const prevHtml = prev
+    ? `<a class="pager-card pager-prev" href="${esc(rel(fromFile, prev.file))}">
+        <span class="pager-label">← ${esc(prev.kicker || "上一篇")}</span>
+        <span class="pager-title">${esc(prev.title)}</span>
+      </a>`
+    : `<span class="pager-card" style="opacity:0.55">
+        <span class="pager-label">已是首篇</span>
+        <span class="pager-title">当前栏目起点</span>
+      </span>`;
+
+  const nextHtml = next
+    ? `<a class="pager-card pager-next" href="${esc(rel(fromFile, next.file))}">
+        <span class="pager-label">${esc(next.kicker || "下一篇")} →</span>
+        <span class="pager-title">${esc(next.title)}</span>
+      </a>`
+    : `<span class="pager-card pager-next" style="opacity:0.55">
+        <span class="pager-label">已是末篇</span>
+        <span class="pager-title">当前栏目终点</span>
+      </span>`;
+
+  return `<nav class="pager-nav" aria-label="文章前后篇导航">
+    ${prevHtml}
+    ${nextHtml}
+  </nav>`;
+}
+
+export function renderRelatedBox(fromFile, heading, links) {
+  if (!links || links.length === 0) return "";
+  return `<div class="related-box">
+    <h3>${esc(heading)}</h3>
+    <ul class="related-links">
+      ${links
+        .map(
+          (l) =>
+            `<li><a href="${esc(rel(fromFile, l.file))}">${esc(l.label)}</a></li>`
+        )
+        .join("\n      ")}
+    </ul>
+  </div>`;
+}
+
 export function buildBreadcrumbSchema(breadcrumbs) {
   return {
     "@context": "https://schema.org",
