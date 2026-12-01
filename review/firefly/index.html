@@ -75,11 +75,12 @@
           <p style="margin:0">萤火虫（Firefly） 属于「平价轻度机场」（优质线路），核心参数为「年付折算 ¥8/月 · 标准月付 ¥16/月（160GB） · 60 GB/月起（标准月付 160 GB/月）」。按参考资料看，其突出特点在于<strong>标准月付版 ¥16 给到 160GB 与 5 台设备，每 GB 仅 ¥0.100，比年付档还划算</strong>；但购买前需注意<strong>年付入门档仅 60GB/月且限 3 台设备，带宽标称 300 Mbps</strong>。本站尚未执行大陆三网连续实测，实时测速与解锁表现统一标为<strong>「尚未核实」</strong>。</p>
         </div>
 
-        <h2>5. 机场基本介绍（参考公开资料）</h2>
+        <h2>5. 机场基本介绍与定位分析</h2>
         <p>面向轻量查阅资料与学生群体的入门机场服务，支持 VLESS 协议，年付折算约 ¥8/月（60GB/月），纯月付标准版 ¥16/月含 160GB（优惠码 firefly）。</p>
+        <p>萤火虫（Firefly）是一个很典型需要「看懂月付与年付差异」的机场品牌：参考资料展示其年付折算价为 ¥8/月（每月 60GB、3 台设备，折算 ¥0.133/GB）；而它的标准月付版 ¥16/月反而包含高达 160GB 流量、600Mbps 端口与 5 台设备（仅 ¥0.100/GB）。对绝大多数用户而言，纯月付版不仅试错风险更低，单位流量还更便宜。</p>
         <p>当前参考可用优惠码：<code>firefly</code>。直达入口：<a href="https://vip02.fireflyaff.com/#/?code=uTKLkAyC" target="_blank" rel="noopener noreferrer nofollow">https://vip02.fireflyaff.com/#/?code=uTKLkAyC</a>（含本站推广追踪参数，价格与本站无利益加价）。</p>
 
-        <h2>6. 套餐价格表（已核对价格与流量）</h2>
+        <h2>6. 套餐价格表与定量成本拆解</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -107,6 +108,7 @@
           </table>
         </div>
         <p style="font-size:0.9rem;color:var(--muted);margin-top:0.65rem">每 GB 基准折算：标准月付 ¥0.100/GB（¥16÷160GB）；年付折算约 ¥0.133/GB。</p>
+        <ul><li>标准月付版（¥16/月 · 160GB · 600Mbps · 5 台设备）：本站更推荐优先评估的档位——单月 ¥16 无长期绑定，160GB 与 5 台设备覆盖大多数个人全设备场景。</li><li>特惠年付折算（¥8/月起 · 60GB/月 · 300Mbps · 3 台设备）：适合流量极小（月均 &lt;60GB）、仅 1–2 台设备且已验证当地可用性的长期轻量用户，支持优惠码 firefly。</li></ul>
 
         <h2>7. 节点分布与测速参考信息</h2>
         <ul>
@@ -114,6 +116,7 @@
           <li><strong>传输协议（参考资料）</strong>：VLESS、主流订阅客户端</li>
           <li><strong>本站独立实机测速（实际测试结果）</strong>：<span class="badge badge-unverified">尚未核实（未由本站连续抽测）</span></li>
         </ul>
+        <p>参考资料记录萤火虫香港参考延迟 32ms（峰值 420Mbps）、日本 57ms（398Mbps），属于定位平价而非千兆极速专线的类型。实际大陆三网晚高峰可用度目前标注为「尚未核实」。</p>
         <p style="font-size:0.9rem;color:var(--muted)">以下节点区域与延迟/吞吐基准引用自参考站点 <a href="https://jiediantuijian.shop/airport/firefly/" target="_blank" rel="nofollow noopener">jiediantuijian.shop</a> 公开页面，仅作横向参考；实际速率因本地运营商与时段而异：</p>
         <div class="table-wrap" style="margin:0.75rem 0 1.25rem">
           <table>
@@ -180,8 +183,8 @@
           </table>
         </div>
 
-        <h2>8. 客户端支持</h2>
-        <p><strong>设备限制：</strong>3–5 台设备同时在线。支持导入主流通用订阅客户端（如 Windows 端 Clash Verge Rev / v2rayN、iOS 端 Shadowrocket、Android 端 Clash Meta / sing-box、macOS 端 Clash Verge Rev），详细步骤见 <a href="../../guides/index.html">新手使用教程中心</a>。</p>
+        <h2>8. 客户端支持与实操配置建议</h2>
+        <p><strong>设备限制：</strong>3–5 台设备同时在线。采用 VLESS 现代协议，适配 Clash Verge Rev、v2rayN 与 Shadowrocket 等现代内核客户端。使用旧版仅支持 SS/SSR 的软件将无法解析 VLESS 节点，购买前请确认客户端内核支持。 完整四端图文设置可查阅 <a href="../../guides/index.html">新手使用教程中心</a>。</p>
 
         <h2>9. AI 与流媒体支持（区分宣传与实测）</h2>
         <ul>
@@ -207,6 +210,14 @@
 
         <h2>14. 常见问题（FAQ）</h2>
         <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>为什么萤火虫标准月付 ¥16 比年付 ¥8 每 GB 还便宜？</summary>
+            <p>因为年付 ¥8 档仅配 60GB/月（¥0.133/GB），而标准月付 ¥16 档给到了 160GB/月（¥0.100/GB）且设备上限从 3 台增至 5 台。如果预算允许 ¥16/月，标准月付版综合性价比更优。</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>萤火虫支持 VLESS 吗？旧版 Clash 能用吗？</summary>
+            <p>支持 VLESS。需注意早已停更的老旧原版 Clash for Windows 可能不支持最新 VLESS 特性，请使用仍在维护的 Clash Verge Rev 或 Mihomo 内核客户端。</p>
+          </details>
           <details class="faq-item" open>
             <summary>萤火虫（Firefly） 起步多少钱、有多少流量？</summary>
             <p>参考套餐为 年付折算 ¥8/月 · 标准月付 ¥16/月（160GB），流量配额 60 GB/月起（标准月付 160 GB/月），按 1x 基准折算约为 标准月付 ¥0.100/GB（¥16÷160GB）；年付折算约 ¥0.133/GB。</p>

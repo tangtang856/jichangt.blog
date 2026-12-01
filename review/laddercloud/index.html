@@ -75,11 +75,12 @@
           <p style="margin:0">梯子云 LadderCloud 属于「中转与专线混合机场」（优化中转 / 专线），核心参数为「¥25 / 月起（海量版 ¥48 / 月） · 125 GB/月起（最高可达 500 GB）」。按参考资料看，其突出特点在于<strong>高配弹性流量档最高可达 500GB，适合高音视频消耗人群</strong>；但购买前需注意<strong>入门档每 GB 成本 ¥0.200/GB，性价比低于 ¥8–¥16 价位梯队</strong>。本站尚未执行大陆三网连续实测，实时测速与解锁表现统一标为<strong>「尚未核实」</strong>。</p>
         </div>
 
-        <h2>5. 机场基本介绍（参考公开资料）</h2>
+        <h2>5. 机场基本介绍与定位分析</h2>
         <p>主打优化中转与专线结合的大流量机场服务，月付 ¥25 起步含 125GB，海量专线版 ¥48 含 350GB（最高可选 500GB 方案）。</p>
+        <p>梯子云 LadderCloud 定位「优化中转与专线混合」的大流量机场方案。基础版 ¥25/月含 125GB（4 台设备），海量专线版 ¥48/月含 350GB（千兆端口、6 台设备，并可扩展至最高 500GB 弹性方案）。每 GB 基准分别为 ¥0.200 与 ¥0.137，核心受众是存在较高音视频或大体积资料下载需求的重度用户。</p>
         <p>直达入口：<a href="https://varnexa.ladderaff.com/#/?code=eC6eLAbq" target="_blank" rel="noopener noreferrer nofollow">https://varnexa.ladderaff.com/#/?code=eC6eLAbq</a>（含本站推广追踪参数，价格与本站无利益加价）。</p>
 
-        <h2>6. 套餐价格表（已核对价格与流量）</h2>
+        <h2>6. 套餐价格表与定量成本拆解</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -107,6 +108,7 @@
           </table>
         </div>
         <p style="font-size:0.9rem;color:var(--muted);margin-top:0.65rem">每 GB 基准折算：¥0.200 / GB（¥25 ÷ 125GB）。</p>
+        <ul><li>中转基础版（¥25/月 · 125GB · 500Mbps · 4 台设备）：适合作为中度使用起点，但对比 ¥24/150GB 或 ¥16/350GB 的竞品，基础版单价并不突出。</li><li>海量专线版（¥48/月 · 350GB–500GB · 1000Mbps · 6 台设备）：如果确实需要单月 350GB–500GB 高配额与千兆端口，高配档性价比明显高于基础档。</li></ul>
 
         <h2>7. 节点分布与测速参考信息</h2>
         <ul>
@@ -114,6 +116,7 @@
           <li><strong>传输协议（参考资料）</strong>：主流代理订阅协议（Clash / Sing-box）</li>
           <li><strong>本站独立实机测速（实际测试结果）</strong>：<span class="badge badge-unverified">尚未核实（未由本站连续抽测）</span></li>
         </ul>
+        <p>参考资料记录梯子云香港参考延迟 23ms（峰值 634Mbps）、日本 49ms（613Mbps）。由于混合架构中中转节点与专线节点的具体分配比未在公开表单详列，本站将其实际线路占比与实测吞吐标为「尚未核实」。</p>
         <p style="font-size:0.9rem;color:var(--muted)">以下节点区域与延迟/吞吐基准引用自参考站点 <a href="https://jiediantuijian.shop/airport/laddercloud/" target="_blank" rel="nofollow noopener">jiediantuijian.shop</a> 公开页面，仅作横向参考；实际速率因本地运营商与时段而异：</p>
         <div class="table-wrap" style="margin:0.75rem 0 1.25rem">
           <table>
@@ -180,8 +183,8 @@
           </table>
         </div>
 
-        <h2>8. 客户端支持</h2>
-        <p><strong>设备限制：</strong>4–6 台设备同时在线。支持导入主流通用订阅客户端（如 Windows 端 Clash Verge Rev / v2rayN、iOS 端 Shadowrocket、Android 端 Clash Meta / sing-box、macOS 端 Clash Verge Rev），详细步骤见 <a href="../../guides/index.html">新手使用教程中心</a>。</p>
+        <h2>8. 客户端支持与实操配置建议</h2>
+        <p><strong>设备限制：</strong>4–6 台设备同时在线。支持通用 Clash / Sing-box 订阅导入。执行大文件下载或拉取 Docker 镜像时，务必关闭无关系统的全局代理，仅让目标软件走高速节点，避免大流量瞬间耗尽配额。 完整四端图文设置可查阅 <a href="../../guides/index.html">新手使用教程中心</a>。</p>
 
         <h2>9. AI 与流媒体支持（区分宣传与实测）</h2>
         <ul>
@@ -207,6 +210,14 @@
 
         <h2>14. 常见问题（FAQ）</h2>
         <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>梯子云的 500GB 方案怎么购买？</summary>
+            <p>参考资料提及基础为 125GB 与 350GB，最高弹性方案可达 500GB，具体高流量档位请在注册登录官网控制台后按最新套餐列表核实。</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>梯子云入门版 ¥25/125GB 性价比如何？</summary>
+            <p>按基准折算为 ¥0.200/GB，在 14 个品牌中处于中偏高价位，更推荐有高流量刚需的用户直接关注其高配大流量档或对比飞猫云/微风进阶版。</p>
+          </details>
           <details class="faq-item" open>
             <summary>梯子云 LadderCloud 起步多少钱、有多少流量？</summary>
             <p>参考套餐为 ¥25 / 月起（海量版 ¥48 / 月），流量配额 125 GB/月起（最高可达 500 GB），按 1x 基准折算约为 ¥0.200 / GB（¥25 ÷ 125GB）。</p>

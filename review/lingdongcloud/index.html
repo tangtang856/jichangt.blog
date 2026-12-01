@@ -75,11 +75,12 @@
           <p style="margin:0">灵动云 属于「优化节点机场」（优化节点），核心参数为「¥20 / 月起（畅享版 ¥36 / 月） · 100 GB/月起（畅享版 260 GB/月）」。按参考资料看，其突出特点在于<strong>采用 Trojan 协议模拟标准 TLS 流量，抗常规协议识别特征能力较强</strong>；但购买前需注意<strong>基础版 100GB/¥20 单价（¥0.200/GB）处于中等偏高区间</strong>。本站尚未执行大陆三网连续实测，实时测速与解锁表现统一标为<strong>「尚未核实」</strong>。</p>
         </div>
 
-        <h2>5. 机场基本介绍（参考公开资料）</h2>
+        <h2>5. 机场基本介绍与定位分析</h2>
         <p>配置均衡的 Trojan 协议优化节点机场，入门月付 ¥20 含 100GB（4 台设备），畅享月付版 ¥36 含 260GB（6 台设备）。</p>
+        <p>灵动云采用「Trojan 安全协议 + 均衡月付配置」路线，提供均衡基础版（¥20/月 · 100GB · 4 台设备）与畅享月付版（¥36/月 · 260GB · 6 台设备）。其核心差异点在于聚焦 Trojan 协议——利用标准 TLS 握手加密来伪装常规 HTTPS 网站流量，在协议抗识别层面拥有清晰的技术定位。</p>
         <p>直达入口：<a href="https://varnexa.lingdongaff.com/#/?code=kd4yTgUr" target="_blank" rel="noopener noreferrer nofollow">https://varnexa.lingdongaff.com/#/?code=kd4yTgUr</a>（含本站推广追踪参数，价格与本站无利益加价）。</p>
 
-        <h2>6. 套餐价格表（已核对价格与流量）</h2>
+        <h2>6. 套餐价格表与定量成本拆解</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -107,6 +108,7 @@
           </table>
         </div>
         <p style="font-size:0.9rem;color:var(--muted);margin-top:0.65rem">每 GB 基准折算：¥0.200 / GB（¥20 ÷ 100GB）。</p>
+        <ul><li>均衡基础版（¥20/月 · 100GB · 400Mbps · 4 台设备）：每 GB 为 ¥0.200，适合每月流量需求在 100GB 以内的日常办公与资料查阅。</li><li>畅享月付版（¥36/月 · 260GB · 800Mbps · 6 台设备）：每 GB 降至约 ¥0.138，端口翻倍至 800Mbps 且支持 6 台并发。</li></ul>
 
         <h2>7. 节点分布与测速参考信息</h2>
         <ul>
@@ -114,6 +116,7 @@
           <li><strong>传输协议（参考资料）</strong>：Trojan</li>
           <li><strong>本站独立实机测速（实际测试结果）</strong>：<span class="badge badge-unverified">尚未核实（未由本站连续抽测）</span></li>
         </ul>
+        <p>参考资料记录灵动云香港参考延迟 22ms（峰值 559Mbps）、日本东京 48ms（551Mbps）、新加坡 60ms（531Mbps），属于中稳优化节点表现。实际在不同省份宽带下的晚高峰丢包率目前标为「尚未核实」。</p>
         <p style="font-size:0.9rem;color:var(--muted)">以下节点区域与延迟/吞吐基准引用自参考站点 <a href="https://jiediantuijian.shop/airport/lingdongcloud/" target="_blank" rel="nofollow noopener">jiediantuijian.shop</a> 公开页面，仅作横向参考；实际速率因本地运营商与时段而异：</p>
         <div class="table-wrap" style="margin:0.75rem 0 1.25rem">
           <table>
@@ -180,8 +183,8 @@
           </table>
         </div>
 
-        <h2>8. 客户端支持</h2>
-        <p><strong>设备限制：</strong>4–6 台设备同时在线。支持导入主流通用订阅客户端（如 Windows 端 Clash Verge Rev / v2rayN、iOS 端 Shadowrocket、Android 端 Clash Meta / sing-box、macOS 端 Clash Verge Rev），详细步骤见 <a href="../../guides/index.html">新手使用教程中心</a>。</p>
+        <h2>8. 客户端支持与实操配置建议</h2>
+        <p><strong>设备限制：</strong>4–6 台设备同时在线。灵动云采用 Trojan 协议，兼容 Clash Verge Rev、Mihomo Party、v2rayN、Shadowrocket 与 sing-box 等主流客户端。在部分对传统 Shadowsocks 或裸 UDP 协议较敏感的网络下，Trojan 基于标准 443/TLS 端口的传输模型往往更具隐蔽优势。 完整四端图文设置可查阅 <a href="../../guides/index.html">新手使用教程中心</a>。</p>
 
         <h2>9. AI 与流媒体支持（区分宣传与实测）</h2>
         <ul>
@@ -207,6 +210,14 @@
 
         <h2>14. 常见问题（FAQ）</h2>
         <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Trojan 协议和 VLESS 协议有什么区别？</summary>
+            <p>两者均注重伪装标准 TLS 加密流量；Trojan 结构精简成熟、客户端覆盖广，VLESS（尤其搭配 Reality）则免除了伪装域名证书依赖。日常使用中二者稳定性都很依赖服务商落地与中转质量。</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>灵动云适合大流量下载吗？</summary>
+            <p>基础版 100GB（¥0.200/GB）并不主打大流量下载，若高频下载或追剧建议考虑 ¥36/260GB 畅享版或单价更低的月付方案。</p>
+          </details>
           <details class="faq-item" open>
             <summary>灵动云 起步多少钱、有多少流量？</summary>
             <p>参考套餐为 ¥20 / 月起（畅享版 ¥36 / 月），流量配额 100 GB/月起（畅享版 260 GB/月），按 1x 基准折算约为 ¥0.200 / GB（¥20 ÷ 100GB）。</p>

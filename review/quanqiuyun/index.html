@@ -75,11 +75,12 @@
           <p style="margin:0">全球云 属于「中转优化机场」（中转优化），核心参数为「¥20 / 月起（海量版 ¥38 / 月） · 120 GB/月起（海量版 300 GB/月）」。按参考资料看，其突出特点在于<strong>同时支持 VLESS 与 Trojan 双主流抗干扰协议，切换冗余度高</strong>；但购买前需注意<strong>属于中转优化架构而非全程 IEPL 纯内网专线，晚高峰表现受公网中转质量影响（尚未核实）</strong>。本站尚未执行大陆三网连续实测，实时测速与解锁表现统一标为<strong>「尚未核实」</strong>。</p>
         </div>
 
-        <h2>5. 机场基本介绍（参考公开资料）</h2>
+        <h2>5. 机场基本介绍与定位分析</h2>
         <p>采用中转优化架构与 VLESS / Trojan 双主流协议的均衡型机场，经典版月付 ¥20 含 120GB，海量版 ¥38 含 300GB（优惠码 tt88）。</p>
+        <p>全球云的显著亮点是采用「中转优化架构 + VLESS / Trojan 双主流协议并行」，经典版月付 ¥20 含 120GB（4 台设备），海量版 ¥38 含 300GB（6 台设备），支持优惠码 tt88。对于不想押注单一协议、希望在局部网络波动时能够随时在 VLESS 与 Trojan 之间一键切换的上班族与学生群体，双协议冗余提供了更高的容错空间。</p>
         <p>当前参考可用优惠码：<code>tt88</code>。直达入口：<a href="https://sswdh.gcvipaff.com/#/?code=8N1mSmYo" target="_blank" rel="noopener noreferrer nofollow">https://sswdh.gcvipaff.com/#/?code=8N1mSmYo</a>（含本站推广追踪参数，价格与本站无利益加价）。</p>
 
-        <h2>6. 套餐价格表（已核对价格与流量）</h2>
+        <h2>6. 套餐价格表与定量成本拆解</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -107,6 +108,7 @@
           </table>
         </div>
         <p style="font-size:0.9rem;color:var(--muted);margin-top:0.65rem">每 GB 基准折算：约 ¥0.167 / GB（¥20 ÷ 120GB）。</p>
+        <ul><li>中转经典版（¥20/月 · 120GB · 500Mbps · 4 台设备）：每 GB 约 ¥0.167，配合优惠码 tt88 适合作为主力或双协议均衡方案。</li><li>中转海量版（¥38/月 · 300GB · 800Mbps · 6 台设备）：每 GB 降至约 ¥0.127，满足多设备音视频与日常开发同步。</li></ul>
 
         <h2>7. 节点分布与测速参考信息</h2>
         <ul>
@@ -114,6 +116,7 @@
           <li><strong>传输协议（参考资料）</strong>：VLESS、Trojan</li>
           <li><strong>本站独立实机测速（实际测试结果）</strong>：<span class="badge badge-unverified">尚未核实（未由本站连续抽测）</span></li>
         </ul>
+        <p>参考来源（jiediantuijian.shop）列出全球云香港参考延迟 12ms（峰值 848Mbps）、日本东京 47ms（839Mbps）、新加坡 59ms（781Mbps）、台湾 30ms（819Mbps）。由于属于中转优化架构而非全程 IEPL 纯内网专线，晚高峰公网入口负载波动尚待验证，本站独立实测状态标为「尚未核实」。</p>
         <p style="font-size:0.9rem;color:var(--muted)">以下节点区域与延迟/吞吐基准引用自参考站点 <a href="https://jiediantuijian.shop/airport/quanqiuyun/" target="_blank" rel="nofollow noopener">jiediantuijian.shop</a> 公开页面，仅作横向参考；实际速率因本地运营商与时段而异：</p>
         <div class="table-wrap" style="margin:0.75rem 0 1.25rem">
           <table>
@@ -180,8 +183,8 @@
           </table>
         </div>
 
-        <h2>8. 客户端支持</h2>
-        <p><strong>设备限制：</strong>4–6 台设备同时在线。支持导入主流通用订阅客户端（如 Windows 端 Clash Verge Rev / v2rayN、iOS 端 Shadowrocket、Android 端 Clash Meta / sing-box、macOS 端 Clash Verge Rev），详细步骤见 <a href="../../guides/index.html">新手使用教程中心</a>。</p>
+        <h2>8. 客户端支持与实操配置建议</h2>
+        <p><strong>设备限制：</strong>4–6 台设备同时在线。在 Clash Verge Rev 或 Shadowrocket 中导入订阅后，可以看到 VLESS 与 Trojan 协议节点。建议平时优先按测速延迟选择节点；若遇校园网或公司内网对特定协议特征限制，可立刻切换另一协议组恢复连接。 完整四端图文设置可查阅 <a href="../../guides/index.html">新手使用教程中心</a>。</p>
 
         <h2>9. AI 与流媒体支持（区分宣传与实测）</h2>
         <ul>
@@ -207,6 +210,14 @@
 
         <h2>14. 常见问题（FAQ）</h2>
         <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>全球云支持 VLESS 和 Trojan 双协议有什么实际好处？</summary>
+            <p>不同地区运营商、校园网或企业路由对单协议的干扰策略会周期性变化，拥有双协议节点相当于自带备用通道，大幅降低全部节点同时不可用的概率。</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>全球云下单可以使用优惠码吗？</summary>
+            <p>参考资料披露优惠码为 tt88，建议下单前在结账页面验证折扣适用范围。</p>
+          </details>
           <details class="faq-item" open>
             <summary>全球云 起步多少钱、有多少流量？</summary>
             <p>参考套餐为 ¥20 / 月起（海量版 ¥38 / 月），流量配额 120 GB/月起（海量版 300 GB/月），按 1x 基准折算约为 约 ¥0.167 / GB（¥20 ÷ 120GB）。</p>

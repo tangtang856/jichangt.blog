@@ -1,4 +1,5 @@
 import { esc, rel, canonicalUrl, renderPager, renderRelatedBox } from "./layout.mjs";
+import { BRAND_DEEP_CONTENT } from "./brand-deep-content.mjs";
 
 function avgScore(a) {
   const s = a.scores;
@@ -361,6 +362,7 @@ export function buildRankingsAndBrandPages(db) {
   // 5. Brand Profile Pages (/airport/[slug]/index.html)
   for (let i = 0; i < airports.length; i++) {
     const a = airports[i];
+    const deep = BRAND_DEEP_CONTENT[a.id];
     const filePath = `airport/${a.slug}/index.html`;
     const others = airports.filter((x) => x.id !== a.id);
     const affLink = a.affiliateUrl || a.officialUrl;
@@ -482,6 +484,14 @@ export function buildRankingsAndBrandPages(db) {
             </tbody>
           </table>
         </div>
+        ${
+          deep
+            ? `<h2>档位选择与单价拆解</h2>
+        <ul>${deep.planBreakdown.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <h2>协议支持与客户端配置建议</h2>
+        <p>${esc(deep.protocolGuide)}</p>`
+            : ""
+        }
 
         ${speedTableHtml}
 
@@ -552,6 +562,7 @@ export function buildRankingsAndBrandPages(db) {
   // 6. Deep Independent Reviews (/review/[slug]/index.html) - Strict 17-section template
   for (let i = 0; i < airports.length; i++) {
     const a = airports[i];
+    const deep = BRAND_DEEP_CONTENT[a.id];
     const filePath = `review/${a.slug}/index.html`;
     const others = airports.filter((x) => x.id !== a.id);
     const affLink = a.affiliateUrl || a.officialUrl;
@@ -609,11 +620,12 @@ export function buildRankingsAndBrandPages(db) {
           <p style="margin:0">${esc(a.name)} 属于「${esc(a.category)}」（${esc(a.lineType)}），核心参数为「${esc(a.billingCycleLabel)} · ${esc(a.trafficLabel)}」。按参考资料看，其突出特点在于<strong>${esc(a.advantages[0])}</strong>；但购买前需注意<strong>${esc(a.disadvantages[0])}</strong>。本站尚未执行大陆三网连续实测，实时测速与解锁表现统一标为<strong>「尚未核实」</strong>。</p>
         </div>
 
-        <h2>5. 机场基本介绍（参考公开资料）</h2>
+        <h2>5. 机场基本介绍与定位分析</h2>
         <p>${esc(a.description)}</p>
+        ${deep ? `<p>${esc(deep.positioning)}</p>` : ""}
         <p>${a.coupon ? `当前参考可用优惠码：<code>${esc(a.coupon)}</code>。` : ""}直达入口：<a href="${esc(affLink)}" target="_blank" rel="noopener noreferrer nofollow">${esc(affLink)}</a>（含本站推广追踪参数，价格与本站无利益加价）。</p>
 
-        <h2>6. 套餐价格表（已核对价格与流量）</h2>
+        <h2>6. 套餐价格表与定量成本拆解</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -639,6 +651,7 @@ export function buildRankingsAndBrandPages(db) {
           </table>
         </div>
         <p style="font-size:0.9rem;color:var(--muted);margin-top:0.65rem">每 GB 基准折算：${esc(a.perGbLabel)}。</p>
+        ${deep ? `<ul>${deep.planBreakdown.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
 
         <h2>7. 节点分布与测速参考信息</h2>
         <ul>
@@ -646,6 +659,7 @@ export function buildRankingsAndBrandPages(db) {
           <li><strong>传输协议（参考资料）</strong>：${esc(a.protocols.join("、"))}</li>
           <li><strong>本站独立实机测速（实际测试结果）</strong>：<span class="badge badge-unverified">尚未核实（未由本站连续抽测）</span></li>
         </ul>
+        ${deep ? `<p>${esc(deep.benchmarkCommentary)}</p>` : ""}
         ${
           Array.isArray(a.referenceBenchmarks) && a.referenceBenchmarks.length > 0
             ? `<p style="font-size:0.9rem;color:var(--muted)">以下节点区域与延迟/吞吐基准引用自参考站点 <a href="https://jiediantuijian.shop/airport/${esc(a.slug)}/" target="_blank" rel="nofollow noopener">jiediantuijian.shop</a> 公开页面，仅作横向参考；实际速率因本地运营商与时段而异：</p>
@@ -680,8 +694,8 @@ export function buildRankingsAndBrandPages(db) {
             : ""
         }
 
-        <h2>8. 客户端支持</h2>
-        <p><strong>设备限制：</strong>${esc(a.deviceLimit)}。支持导入主流通用订阅客户端（如 Windows 端 Clash Verge Rev / v2rayN、iOS 端 Shadowrocket、Android 端 Clash Meta / sing-box、macOS 端 Clash Verge Rev），详细步骤见 <a href="${esc(rel(filePath, "guides/index.html"))}">新手使用教程中心</a>。</p>
+        <h2>8. 客户端支持与实操配置建议</h2>
+        <p><strong>设备限制：</strong>${esc(a.deviceLimit)}。${deep ? esc(deep.protocolGuide) : `支持导入主流通用订阅客户端，详细步骤见教程中心。`} 完整四端图文设置可查阅 <a href="${esc(rel(filePath, "guides/index.html"))}">新手使用教程中心</a>。</p>
 
         <h2>9. AI 与流媒体支持（区分宣传与实测）</h2>
         <ul>
@@ -707,6 +721,14 @@ export function buildRankingsAndBrandPages(db) {
 
         <h2>14. 常见问题（FAQ）</h2>
         <div class="faq-list">
+          ${(deep?.faqs || [])
+            .map(
+              (f) => `<details class="faq-item" open>
+            <summary>${esc(f.q)}</summary>
+            <p>${esc(f.a)}</p>
+          </details>`
+            )
+            .join("\n          ")}
           <details class="faq-item" open>
             <summary>${esc(a.name)} 起步多少钱、有多少流量？</summary>
             <p>参考套餐为 ${esc(a.billingCycleLabel)}，流量配额 ${esc(a.trafficLabel)}，按 1x 基准折算约为 ${esc(a.perGbLabel)}。</p>

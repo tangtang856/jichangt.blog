@@ -75,11 +75,12 @@
           <p style="margin:0">微风网络 Breezenet 属于「IEPL/IPLC 专线机场」（IEPL / IPLC 专线），核心参数为「¥8 / 月起（进阶 ¥18 / 月） · 200 GB/月起（进阶 500 GB/月）」。按参考资料看，其突出特点在于<strong>纯月付入门门槛低至 ¥8/月且含 200GB 流量，按 1x 折合每 GB 仅约 ¥0.040</strong>；但购买前需注意<strong>入门版限制 4 台设备，多设备用户需升级进阶版</strong>。本站尚未执行大陆三网连续实测，实时测速与解锁表现统一标为<strong>「尚未核实」</strong>。</p>
         </div>
 
-        <h2>5. 机场基本介绍（参考公开资料）</h2>
+        <h2>5. 机场基本介绍与定位分析</h2>
         <p>主打低门槛大流量的 IEPL/IPLC 专线机场节点服务，支持 VLESS 协议，入门月付 ¥8 起即包含 200GB 流量配额（优惠码 weifeng90）。</p>
+        <p>微风网络 Breezenet 在本次收录的 14 家机场中处于典型的「低门槛大流量纯月付」定位。入门版 ¥8/月即可拿到 200GB 流量与 4 台设备并发，按 1x 基准折算每 GB 仅约 ¥0.040；进阶版 ¥18/月给到 500GB 与千兆端口（6 台设备），每 GB 更降至 ¥0.036。相比很多要求年付才能压低月均价的服务，微风网络无需长周期预付即可直接以个位数月费起步，对新手首次验证当地网络兼容性非常友好。</p>
         <p>当前参考可用优惠码：<code>weifeng90</code>。直达入口：<a href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow">https://edp01.breezenetaff.com/#/?code=h4GlIXwC</a>（含本站推广追踪参数，价格与本站无利益加价）。</p>
 
-        <h2>6. 套餐价格表（已核对价格与流量）</h2>
+        <h2>6. 套餐价格表与定量成本拆解</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -107,6 +108,7 @@
           </table>
         </div>
         <p style="font-size:0.9rem;color:var(--muted);margin-top:0.65rem">每 GB 基准折算：约 ¥0.040 / GB（按入门月付 ¥8 ÷ 200GB 计）。</p>
+        <ul><li>微风入门版（¥8/月 · 200GB · 500Mbps · 4 台设备）：适合个人手机+电脑双端日常查阅资料、使用 AI 工具与适度 1080P/4K 视频播放（按 4K 约 7GB/小时估算，200GB 约可支撑 25–28 小时高画质视频）。</li><li>微风进阶版（¥18/月 · 500GB · 1000Mbps · 6 台设备）：适合家庭多设备、软路由轻度分流或高频观看海外 4K 流媒体的人群，且 6 台设备上限更宽松。</li><li>优惠提示：参考资料显示结账时可尝试使用优惠码 weifeng90，下单前请在官网结算页确认折扣是否生效及具体节点倍率规则。</li></ul>
 
         <h2>7. 节点分布与测速参考信息</h2>
         <ul>
@@ -114,6 +116,7 @@
           <li><strong>传输协议（参考资料）</strong>：VLESS、Clash / Sing-box 通用订阅</li>
           <li><strong>本站独立实机测速（实际测试结果）</strong>：<span class="badge badge-unverified">尚未核实（未由本站连续抽测）</span></li>
         </ul>
+        <p>从参考来源（jiediantuijian.shop）披露的 6 大区域数据看，微风网络标注覆盖香港 Mega-i BGP、日本东京 Equinix TY8、新加坡 Global Switch、台湾台北是方电讯、美国洛杉矶 One Wilshire 与欧洲节点（参考香港延迟 15ms、峰值吞吐 831Mbps）。需要强调：上述跑分为第三方参考记录，本站尚未在大陆三网环境下独立连续采测，实测表现标为「尚未核实」。</p>
         <p style="font-size:0.9rem;color:var(--muted)">以下节点区域与延迟/吞吐基准引用自参考站点 <a href="https://jiediantuijian.shop/airport/breezenet/" target="_blank" rel="nofollow noopener">jiediantuijian.shop</a> 公开页面，仅作横向参考；实际速率因本地运营商与时段而异：</p>
         <div class="table-wrap" style="margin:0.75rem 0 1.25rem">
           <table>
@@ -180,8 +183,8 @@
           </table>
         </div>
 
-        <h2>8. 客户端支持</h2>
-        <p><strong>设备限制：</strong>4–6 台设备同时在线。支持导入主流通用订阅客户端（如 Windows 端 Clash Verge Rev / v2rayN、iOS 端 Shadowrocket、Android 端 Clash Meta / sing-box、macOS 端 Clash Verge Rev），详细步骤见 <a href="../../guides/index.html">新手使用教程中心</a>。</p>
+        <h2>8. 客户端支持与实操配置建议</h2>
+        <p><strong>设备限制：</strong>4–6 台设备同时在线。微风网络主推 VLESS 现代传输协议并兼容 Clash / Sing-box 通用订阅。Windows 与 macOS 用户建议使用 Clash Verge Rev 或 v2rayN 导入订阅后开启 Rule 规则分流，将国内常用服务走直连以节省 200GB 额度；iOS 端推荐使用 Shadowrocket（小火箭），Android 端可使用 Clash Meta 或 v2rayNG。 完整四端图文设置可查阅 <a href="../../guides/index.html">新手使用教程中心</a>。</p>
 
         <h2>9. AI 与流媒体支持（区分宣传与实测）</h2>
         <ul>
@@ -207,6 +210,14 @@
 
         <h2>14. 常见问题（FAQ）</h2>
         <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>微风网络 ¥8 入门版和 ¥18 进阶版差在哪里？新手选哪个？</summary>
+            <p>核心差异在流量（200GB vs 500GB）、端口上限（500Mbps vs 1000Mbps）与同时在线设备数（4 台 vs 6 台）。初次使用建议先购 ¥8 入门版试用一个月，确认晚高峰流畅度后再决定是否升级。</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>微风网络支持哪些客户端？需要买专用软件吗？</summary>
+            <p>支持标准通用订阅链接，Windows/macOS/Android 可直接免费使用开源 Clash Verge Rev、v2rayN 或 sing-box，仅 iOS 端需外区 App Store 购买 Shadowrocket 等规则工具。</p>
+          </details>
           <details class="faq-item" open>
             <summary>微风网络 Breezenet 起步多少钱、有多少流量？</summary>
             <p>参考套餐为 ¥8 / 月起（进阶 ¥18 / 月），流量配额 200 GB/月起（进阶 500 GB/月），按 1x 基准折算约为 约 ¥0.040 / GB（按入门月付 ¥8 ÷ 200GB 计）。</p>

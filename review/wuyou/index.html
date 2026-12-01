@@ -75,11 +75,12 @@
           <p style="margin:0">无忧 属于「IPLC 专线机场」（IPLC 专线），核心参数为「¥19 / 月起（进阶 ¥36 / 月） · 100 GB/月起（进阶 260 GB/月）」。按参考资料看，其突出特点在于<strong>月付门槛控制在 20 元以内（¥19/月），且支持 Shadowsocks 与 V2Ray 双协议</strong>；但购买前需注意<strong>基础版 100GB 流量相对偏紧凑，不适合大体积文件频繁下载</strong>。本站尚未执行大陆三网连续实测，实时测速与解锁表现统一标为<strong>「尚未核实」</strong>。</p>
         </div>
 
-        <h2>5. 机场基本介绍（参考公开资料）</h2>
+        <h2>5. 机场基本介绍与定位分析</h2>
         <p>主打 IPLC 专线与 Shadowsocks / V2Ray 多协议支持的均衡机场，月付 ¥19 起含 100GB 流量（优惠码 wuyou666）。</p>
+        <p>无忧主打 20 元以内价位的 IPLC 专线接入与 Shadowsocks / V2Ray 双协议兼容。基础版 ¥19/月含 100GB（4 台设备），进阶版 ¥36/月含 260GB（6 台设备，每 GB 降至约 ¥0.138）。对于习惯传统 Shadowsocks/V2Ray 生态或软路由老旧设备、且希望预算卡在 20 元档内的用户具有较清晰定位。</p>
         <p>当前参考可用优惠码：<code>wuyou666</code>。直达入口：<a href="https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J" target="_blank" rel="noopener noreferrer nofollow">https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J</a>（含本站推广追踪参数，价格与本站无利益加价）。</p>
 
-        <h2>6. 套餐价格表（已核对价格与流量）</h2>
+        <h2>6. 套餐价格表与定量成本拆解</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -107,6 +108,7 @@
           </table>
         </div>
         <p style="font-size:0.9rem;color:var(--muted);margin-top:0.65rem">每 GB 基准折算：¥0.190 / GB（¥19 ÷ 100GB）。</p>
+        <ul><li>无忧基础版（¥19/月 · 100GB · 400Mbps · 4 台设备）：满足轻量办公、外贸邮件、学术检索及日常 AI 对话，使用优惠码 wuyou666 可在结算时核验优惠。</li><li>无忧进阶版（¥36/月 · 260GB · 800Mbps · 6 台设备）：流量提升至 2.6 倍、端口翻倍至 800Mbps，适合跨设备同步较多或需要更高并发的用户。</li></ul>
 
         <h2>7. 节点分布与测速参考信息</h2>
         <ul>
@@ -114,6 +116,7 @@
           <li><strong>传输协议（参考资料）</strong>：Shadowsocks、V2Ray</li>
           <li><strong>本站独立实机测速（实际测试结果）</strong>：<span class="badge badge-unverified">尚未核实（未由本站连续抽测）</span></li>
         </ul>
+        <p>参考来源（jiediantuijian.shop）给出无忧香港参考延迟 16ms（峰值 826Mbps）、日本东京 38ms（763Mbps）、新加坡 46ms。本站尚未对其 IPLC 路由比例与大陆三网丢包做独立实测，实际表现标为「尚未核实」。</p>
         <p style="font-size:0.9rem;color:var(--muted)">以下节点区域与延迟/吞吐基准引用自参考站点 <a href="https://jiediantuijian.shop/airport/wuyou/" target="_blank" rel="nofollow noopener">jiediantuijian.shop</a> 公开页面，仅作横向参考；实际速率因本地运营商与时段而异：</p>
         <div class="table-wrap" style="margin:0.75rem 0 1.25rem">
           <table>
@@ -180,8 +183,8 @@
           </table>
         </div>
 
-        <h2>8. 客户端支持</h2>
-        <p><strong>设备限制：</strong>4–6 台设备同时在线。支持导入主流通用订阅客户端（如 Windows 端 Clash Verge Rev / v2rayN、iOS 端 Shadowrocket、Android 端 Clash Meta / sing-box、macOS 端 Clash Verge Rev），详细步骤见 <a href="../../guides/index.html">新手使用教程中心</a>。</p>
+        <h2>8. 客户端支持与实操配置建议</h2>
+        <p><strong>设备限制：</strong>4–6 台设备同时在线。无忧支持 Shadowsocks 与 V2Ray 协议，优势是几乎市面上所有新旧客户端（v2rayN、v2rayNG、Clash Verge Rev、Shadowrocket、OpenWrt 路由器插件）均能无缝识别，排查兼容问题的学习成本低。 完整四端图文设置可查阅 <a href="../../guides/index.html">新手使用教程中心</a>。</p>
 
         <h2>9. AI 与流媒体支持（区分宣传与实测）</h2>
         <ul>
@@ -207,6 +210,14 @@
 
         <h2>14. 常见问题（FAQ）</h2>
         <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>无忧的 Shadowsocks 与 V2Ray 协议在实际使用中选哪个？</summary>
+            <p>通常在客户端直接测速后优先选择延迟低且连通正常的节点即可；若发现某协议在本地网络偶发断流，可切换至另一协议组作为备用。</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>100GB/月够日常使用吗？</summary>
+            <p>若以网页查阅、开发文档、ChatGPT 与邮件为主，100GB 绰绰有余；若频繁观看高码率 4K 视频，建议直接选择 260GB 进阶版。</p>
+          </details>
           <details class="faq-item" open>
             <summary>无忧 起步多少钱、有多少流量？</summary>
             <p>参考套餐为 ¥19 / 月起（进阶 ¥36 / 月），流量配额 100 GB/月起（进阶 260 GB/月），按 1x 基准折算约为 ¥0.190 / GB（¥19 ÷ 100GB）。</p>

@@ -75,11 +75,12 @@
           <p style="margin:0">闪跃 FlashLeap 属于「IPLC 纯专线机场」（IPLC 纯专线），核心参数为「¥24 / 月起（进阶 ¥46 / 月） · 150 GB/月起（进阶 360 GB/月）」。按参考资料看，其突出特点在于<strong>定位纯专线架构，150GB / 360GB 两档流量比例合理</strong>；但购买前需注意<strong>入门价格 ¥24/月高于平价中转机场</strong>。本站尚未执行大陆三网连续实测，实时测速与解锁表现统一标为<strong>「尚未核实」</strong>。</p>
         </div>
 
-        <h2>5. 机场基本介绍（参考公开资料）</h2>
+        <h2>5. 机场基本介绍与定位分析</h2>
         <p>主打低延迟 IPLC 纯专线骨干的机场节点品牌，入门月付 ¥24 含 150GB，进阶版 ¥46 含 360GB，支持优惠码 shanyue。</p>
+        <p>闪跃 FlashLeap 主打「IPLC 纯专线骨干与低延迟交互」定位，入门纯专线版 ¥24/月含 150GB（折合 ¥0.160/GB），进阶版 ¥46/月含 360GB（千兆端口，折合 ¥0.128/GB），支持优惠码 shanyue。相比 ¥25/150GB 同梯队产品，闪跃在单价与进阶档流量（360GB）上略微占优。</p>
         <p>当前参考可用优惠码：<code>shanyue</code>。直达入口：<a href="https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3" target="_blank" rel="noopener noreferrer nofollow">https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3</a>（含本站推广追踪参数，价格与本站无利益加价）。</p>
 
-        <h2>6. 套餐价格表（已核对价格与流量）</h2>
+        <h2>6. 套餐价格表与定量成本拆解</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -107,6 +108,7 @@
           </table>
         </div>
         <p style="font-size:0.9rem;color:var(--muted);margin-top:0.65rem">每 GB 基准折算：¥0.160 / GB（¥24 ÷ 150GB）。</p>
+        <ul><li>纯专线入门版（¥24/月 · 150GB · 500Mbps · 4 台设备）：使用优惠码 shanyue 后可作为纯专线体验首单。</li><li>纯专线进阶版（¥46/月 · 360GB · 1000Mbps · 6 台设备）：每 GB 降至约 ¥0.128，提供千兆端口上限，适合对大文件同步或高码率流媒体有要求的用户。</li></ul>
 
         <h2>7. 节点分布与测速参考信息</h2>
         <ul>
@@ -114,6 +116,7 @@
           <li><strong>传输协议（参考资料）</strong>：主流代理订阅协议（Clash / Sing-box）</li>
           <li><strong>本站独立实机测速（实际测试结果）</strong>：<span class="badge badge-unverified">尚未核实（未由本站连续抽测）</span></li>
         </ul>
+        <p>参考来源给出闪跃香港延迟 18ms（峰值 800Mbps）、日本东京 35ms（780Mbps）、新加坡 46ms、美国 131ms。因各地运营商出海路由差异明显，上述参考测速不代表你本地实测一定一致（实测标为「尚未核实」）。</p>
         <p style="font-size:0.9rem;color:var(--muted)">以下节点区域与延迟/吞吐基准引用自参考站点 <a href="https://jiediantuijian.shop/airport/flashleap/" target="_blank" rel="nofollow noopener">jiediantuijian.shop</a> 公开页面，仅作横向参考；实际速率因本地运营商与时段而异：</p>
         <div class="table-wrap" style="margin:0.75rem 0 1.25rem">
           <table>
@@ -180,8 +183,8 @@
           </table>
         </div>
 
-        <h2>8. 客户端支持</h2>
-        <p><strong>设备限制：</strong>4–6 台设备同时在线。支持导入主流通用订阅客户端（如 Windows 端 Clash Verge Rev / v2rayN、iOS 端 Shadowrocket、Android 端 Clash Meta / sing-box、macOS 端 Clash Verge Rev），详细步骤见 <a href="../../guides/index.html">新手使用教程中心</a>。</p>
+        <h2>8. 客户端支持与实操配置建议</h2>
+        <p><strong>设备限制：</strong>4–6 台设备同时在线。适配主流 Clash Verge Rev、Mihomo Party 与 Shadowrocket。若用于低延迟交互或外服联机，需留意游戏客户端本身是否走系统代理——通常必须启用客户端 TUN 虚拟网卡模式或使用支持 UDP 转发的规则组。 完整四端图文设置可查阅 <a href="../../guides/index.html">新手使用教程中心</a>。</p>
 
         <h2>9. AI 与流媒体支持（区分宣传与实测）</h2>
         <ul>
@@ -207,6 +210,14 @@
 
         <h2>14. 常见问题（FAQ）</h2>
         <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>闪跃 FlashLeap 适合拿来打外服游戏吗？</summary>
+            <p>参考资料将其定位为低延迟纯专线，但实际游戏是否丢包受本地运营商 UDP 策略、游戏端口和客户端 TUN/UDP 转发影响很大。请先按月付实测日服/港服延迟再长期使用。</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>闪跃支持多少台设备？</summary>
+            <p>入门版支持 4 台设备同时在线，进阶版支持 6 台。</p>
+          </details>
           <details class="faq-item" open>
             <summary>闪跃 FlashLeap 起步多少钱、有多少流量？</summary>
             <p>参考套餐为 ¥24 / 月起（进阶 ¥46 / 月），流量配额 150 GB/月起（进阶 360 GB/月），按 1x 基准折算约为 ¥0.160 / GB（¥24 ÷ 150GB）。</p>
