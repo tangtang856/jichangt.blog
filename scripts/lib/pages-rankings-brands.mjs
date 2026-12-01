@@ -136,10 +136,10 @@ export function buildRankingsAndBrandPages(db) {
   const pages = [];
   const airports = db.airports;
 
-  // 1. Overall Ranking
+  // 1. Overall Ranking (exact 1-14 curated order from data/airports.json)
   {
     const filePath = "ranking/overall/index.html";
-    const sorted = [...airports].sort((a, b) => Number(avgScore(b)) - Number(avgScore(a)));
+    const sorted = [...airports];
     const itemListSchema = {
       "@context": "https://schema.org",
       "@type": "ItemList",
@@ -155,7 +155,7 @@ export function buildRankingsAndBrandPages(db) {
     pages.push({
       filePath,
       title: "VPN 机场综合排行榜：基于公开参考资料与参数透明度评估 | jichangt.blog",
-      description: "基于 14 家机场公开价格、月度流量灵活性、套餐透明度与协议现代性四项规则生成的综合排行榜，未核实测速不参与打分。",
+      description: "完整收录 14 家机场品牌的综合评估排行榜（微风网络 Breezenet、暮光网络、飞猫云、无忧、灵猫、闪跃等），公开对比价格、流量与线路参数。",
       keywords: "vpn机场,机场排行,VPN排行榜",
       navActive: "ranking",
       breadcrumbs: [
@@ -166,20 +166,18 @@ export function buildRankingsAndBrandPages(db) {
       bodyHtml: rankingLayout({
         filePath,
         h1: "VPN 与机场服务综合评估排行榜",
-        subtitle: "覆盖全部 14 家收录品牌：依据可核对的方案透明度、月付灵活度与协议特征加权排序。",
+        subtitle: "按本站收录顺位完整展示 14 家机场品牌，公开呈现价格、流量、每 GB 单价与注意事项，不虚构主观跑分。",
         quickConclusion:
-          "按四项可核对维度综合评估：微风网络 Breezenet（¥8/月 200GB）与飞V（¥4.9/月 100GB + 不限时包）在门槛与灵活性上领先；飞猫云（纯月付 ¥16/350GB）与隐形人（5–8 台设备 IEPL）分别适合高性价比大流量与多设备办公群体。",
-        criteriaHtml: `<p>综合分由以下 4 项可核对维度等权平均（各 25%）：</p>
+          "本榜按本站既定收录顺位排列（#1 微风网络 Breezenet、#2 暮光网络、#3 飞猫云、#4 无忧、#5 灵猫、#6 闪跃 FlashLeap、#7 萤火虫、#8 跨界、#9 隐形人、#10 飞V、#11 梯子云 LadderCloud、#12 浪网 WaveNet、#13 灵动云、#14 全球云）。如需纯粹按每 GB 单价或起步价自动重排，可切换至「性价比排行榜」或「低预算排行榜」。",
+        criteriaHtml: `<p>本榜展示与评估遵循以下公开原则：</p>
         <ul>
-          <li><strong>套餐透明度（25%）</strong>：是否清楚列明价格、流量、设备数及优惠码。</li>
-          <li><strong>基础隐私与协议安全（25%）</strong>：是否采用现代加密传输协议、避免强绑定高风险捆绑。</li>
-          <li><strong>计费灵活性（25%）</strong>：是否支持纯月付小额试错或提供不限时备用档，而非强绑高额年付。</li>
-          <li><strong>协议现代性（25%）</strong>：对 VLESS / Trojan / Shadowsocks 及通用主流客户端的适配程度。</li>
-        </ul>
-        <p class="callout callout-warn">注意：由于未对上述品牌在大陆三网环境下执行连续实测，<strong>实测网速、丢包率与实时流媒体解锁均不参与评分（标注为「尚未核实」）</strong>。</p>`,
+          <li><strong>顺位与透明展示</strong>：按数据库预设顺位 #1–#14 呈现，同时支持点击「性价比排行榜」按纯月付每 GB 单价自动重排。</li>
+          <li><strong>套餐核对</strong>：清楚标明月付、年付折算与不限时流量包，并给出 1x 基准每 GB 成本。</li>
+          <li><strong>反虚构原则</strong>：所有品牌在大陆三网的实时晚高峰速度与解锁表现均尚未独立采样，统一标注为「尚未核实」，不编造 9.x 评分。</li>
+        </ul>`,
         sortedAirports: sorted,
-        scoreLabel: "公开维度均分",
-        scoreFn: (a) => `${avgScore(a)} / 100`,
+        scoreLabel: "每 GB 基准折算",
+        scoreFn: (a) => a.perGbLabel,
         db
       })
     });

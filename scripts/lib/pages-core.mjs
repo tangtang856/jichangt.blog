@@ -101,14 +101,9 @@ export function buildCorePages(db) {
       }))
     };
 
-    const ranked = [...airports].sort(
-      (a, b) =>
-        b.scores.transparency + b.scores.flexibility + b.scores.protocolModernity -
-        (a.scores.transparency + a.scores.flexibility + a.scores.protocolModernity)
-    );
-
-    const featuredIds = ["breezenet", "feimaoyun", "yinxingren", "feiv", "flashleap", "quanqiuyun"];
-    const featured = featuredIds.map((id) => airports.find((a) => a.id === id)).filter(Boolean);
+    // Preserve the exact 1-14 order configured in data/airports.json
+    const ranked = [...airports];
+    const featured = airports.slice(0, 6);
 
     const bodyHtml = `
     <!-- Section 2: Hero -->
@@ -188,7 +183,7 @@ export function buildCorePages(db) {
         <div class="section-header">
           <div>
             <h2>14 家机场综合评估排行榜</h2>
-            <p class="section-subtitle">依据价格灵活性、方案透明度与协议现代性排序；未核实实测速度不参与评分。</p>
+            <p class="section-subtitle">按本站编辑收录顺位（#1–#14）展示全部 14 家机场的价格、流量、线路与直达入口；未核实实测速度不虚构跑分。</p>
           </div>
           <a href="${esc(rel(filePath, "ranking/overall/index.html"))}">查看完整评分规则 →</a>
         </div>
