@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IEPL 与 IPLC 专线是什么意思？与普通公网线路的区别 | jichangt.blog</title>
+  <meta name="description" content="解释机场宣传中常见的 IEPL 和 IPLC 专线到底是什么，它们与普通公网直连、BGP 中转在成本、延迟与过墙方式上的区别。">
+  <meta name="keywords" content="IEPL,IPLC专线,机场专线">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://jichangt.blog/glossary/iepl-iplc/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="IEPL 与 IPLC 专线是什么意思？与普通公网线路的区别 | jichangt.blog">
+  <meta property="og:description" content="解释机场宣传中常见的 IEPL 和 IPLC 专线到底是什么，它们与普通公网直连、BGP 中转在成本、延迟与过墙方式上的区别。">
+  <meta property="og:url" content="https://jichangt.blog/glossary/iepl-iplc/">
+  <meta property="og:site_name" content="机场图鉴 · jichangt.blog">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="IEPL 与 IPLC 专线是什么意思？与普通公网线路的区别 | jichangt.blog">
+  <meta name="twitter:description" content="解释机场宣传中常见的 IEPL 和 IPLC 专线到底是什么，它们与普通公网直连、BGP 中转在成本、延迟与过墙方式上的区别。">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IEPL 与 IPLC 专线技术原理解析","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"jichangt.blog 编辑部"},"mainEntityOfPage":"https://jichangt.blog/glossary/iepl-iplc/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangt.blog/"},{"@type":"ListItem","position":2,"name":"知识百科","item":"https://jichangt.blog/glossary/"},{"@type":"ListItem","position":3,"name":"IEPL 与 IPLC 专线技术原理解析","item":"https://jichangt.blog/glossary/iepl-iplc/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">JT</span>
+        <span>机场图鉴</span>
+        <span class="brand-domain">jichangt.blog</span>
+      </a>
+      <nav class="main-nav" id="main-nav" data-main-nav aria-label="主导航">
+        <a class="nav-link" href="../../index.html">首页</a>
+        <a class="nav-link" href="../../recommend/index.html">机场推荐</a>
+        <a class="nav-link" href="../../ranking/overall/index.html">机场排行</a>
+        <a class="nav-link" href="../../review/mullvad-vpn/index.html">机场评测</a>
+        <a class="nav-link" href="../../compare/index.html">机场对比</a>
+        <a class="nav-link" href="../../guides/index.html">使用教程</a>
+        <a class="nav-link active" href="../../blog/index.html">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline btn-sm" data-open-search aria-label="站内搜索">搜索</button>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="main-nav">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb container" aria-label="面包屑导航"><a href="../../index.html">首页</a><span aria-hidden="true">/</span> <a href="../index.html">知识百科</a><span aria-hidden="true">/</span> <span aria-current="page">IEPL 与 IPLC 专线技术原理解析</span></nav>
+    
+    <section class="page-head">
+      <div class="container">
+        <h1>IEPL 与 IPLC 专线技术原理解析</h1>
+        <p class="section-subtitle">解释机场宣传中常见的 IEPL 和 IPLC 专线到底是什么，它们与普通公网直连、BGP 中转在成本、延迟与过墙方式上的区别。</p>
+      </div>
+    </section>
+    <div class="container article-layout">
+      <article class="article-body">
+        <div class="callout">
+          <div class="callout-title">一句话定义</div>
+          <p style="margin:0">IPLC（国际私有租用线路）与 IEPL（国际以太网专线）均指不经过常规公共互联网国际出口、由运营商点对点拉通的企业级内网跨境传输通道，成本远高于普通 VPS 公网。</p>
+        </div>
+        <h2>详细原理解析</h2>
+        <p>普通直连线路直接从国内公网穿过国际出口到达境外机房，晚高峰极易受到骨干网拥塞与波动影响；BGP 中转则通过国内云厂商多线入口服务器转发至境外。</p>
+        <p>IEPL/IPLC 专线由于走物理或二层以太网专用通道，通常具备极低的抖动和稳定往返延迟，但其带宽采购成本昂贵，因此很多低价产品宣称的“全节点 IEPL”并不符合基本商业成本逻辑，需谨慎甄别。</p>
+        <h2>关联教程与实战页面</h2>
+        <ul>
+          <li><a href="../../recommend/premium/index.html">参考高端稳定与远程办公选型标准</a></li>
+          <li><a href="../../guides/index.html">浏览全平台使用教程中心</a></li>
+        </ul>
+      </article>
+      <aside class="sidebar">
+        <div class="sidebar-box">
+          <h3>其他术语词条</h3>
+          <ul class="sidebar-links">
+            <li><a href="../node-multiplier/index.html">机场节点倍率与实际流量消耗计算规则</a></li><li><a href="../tun-vs-system-proxy/index.html">TUN 虚拟网卡模式与系统代理对比</a></li><li><a href="../bgp-transit-vs-direct/index.html">VPN 节点中的 BGP 中转与直连线路解析</a></li><li><a href="../dns-leak-and-routing/index.html">DNS 泄露原理与分流规则配置基础</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>机场图鉴 · jichangt.blog</h3>
+          <p>专注机场推荐、VPN 节点参数核验、每 GB 成本核算与客户端教程的中文资讯站。所有数据严格区分官方公开资料与未核实实测项，不虚构测速与排行评分。</p>
+        </div>
+        <div>
+          <h4>核心频道</h4>
+          <ul class="footer-links">
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../recommend/index.html">机场与 VPN 推荐</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../compare/index.html">横向对比工具</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>教程与百科</h4>
+          <ul class="footer-links">
+            <li><a href="../../guides/index.html">新手使用教程中心</a></li>
+            <li><a href="../../blog/index.html">深度选型文章</a></li>
+            <li><a href="../index.html">术语知识百科</a></li>
+            <li><a href="../../sitemap-index.xml">XML 站点地图</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>站点规范与政策</h4>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑与核验政策</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 jichangt.blog · 数据最后核验：2026-12-01</span>
+        <span>官方公开资料核验为主 · 未经实测指标统一标注「尚未核实」</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="site-search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
+    <div class="search-dialog">
+      <div class="search-head">
+        <input id="site-search-input" type="search" placeholder="搜索关键词：性价比机场、Mullvad、WireGuard、iOS 教程..." aria-label="输入搜索词">
+        <button type="button" class="btn btn-outline btn-sm" data-close-search>关闭</button>
+      </div>
+      <div class="search-results" id="site-search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/site-data.js" defer></script>
+  <script src="../../js/app.js" defer></script>
+</body>
+</html>

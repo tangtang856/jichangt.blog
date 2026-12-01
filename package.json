@@ -1,0 +1,14 @@
+{
+  "name": "jichangt-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "jichangt.blog pure static HTML/CSS Chinese VPN & Airport information portal optimized for Bing SEO.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "audit": "node scripts/audit-seo.mjs && node scripts/check-links.mjs && node scripts/validate-content.mjs",
+    "audit:seo": "node scripts/audit-seo.mjs",
+    "audit:links": "node scripts/check-links.mjs",
+    "audit:content": "node scripts/validate-content.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
+  }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VPN 与机场参数横向比较工具：价格、协议、设备数对比 | jichangt.blog</title>
+  <meta name="description" content="在线横向对比 2–4 家 VPN 与节点服务，涵盖价格、套餐流量、节点地区、支持协议、设备数量、优缺点与未核实实测提示。">
+  <meta name="keywords" content="VPN对比,机场对比,横向比较工具">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://jichangt.blog/compare/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VPN 与机场参数横向比较工具：价格、协议、设备数对比 | jichangt.blog">
+  <meta property="og:description" content="在线横向对比 2–4 家 VPN 与节点服务，涵盖价格、套餐流量、节点地区、支持协议、设备数量、优缺点与未核实实测提示。">
+  <meta property="og:url" content="https://jichangt.blog/compare/">
+  <meta property="og:site_name" content="机场图鉴 · jichangt.blog">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="VPN 与机场参数横向比较工具：价格、协议、设备数对比 | jichangt.blog">
+  <meta name="twitter:description" content="在线横向对比 2–4 家 VPN 与节点服务，涵盖价格、套餐流量、节点地区、支持协议、设备数量、优缺点与未核实实测提示。">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangt.blog/"},{"@type":"ListItem","position":2,"name":"机场对比","item":"https://jichangt.blog/compare/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">JT</span>
+        <span>机场图鉴</span>
+        <span class="brand-domain">jichangt.blog</span>
+      </a>
+      <nav class="main-nav" id="main-nav" data-main-nav aria-label="主导航">
+        <a class="nav-link" href="../index.html">首页</a>
+        <a class="nav-link" href="../recommend/index.html">机场推荐</a>
+        <a class="nav-link" href="../ranking/overall/index.html">机场排行</a>
+        <a class="nav-link" href="../review/mullvad-vpn/index.html">机场评测</a>
+        <a class="nav-link active" href="index.html">机场对比</a>
+        <a class="nav-link" href="../guides/index.html">使用教程</a>
+        <a class="nav-link" href="../blog/index.html">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline btn-sm" data-open-search aria-label="站内搜索">搜索</button>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="main-nav">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb container" aria-label="面包屑导航"><a href="../index.html">首页</a><span aria-hidden="true">/</span> <span aria-current="page">机场对比</span></nav>
+    
+    <section class="page-head">
+      <div class="container">
+        <h1>VPN 与节点服务多维度横向比较工具</h1>
+        <p class="section-subtitle">支持同时选择 2–4 个已核验品牌，实时对比价格、流量上限、支持协议、设备数量、AI/流媒体状态与优缺点。所有数据直接来自站内统一数据库。</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div id="compare-app">
+          <div class="toolbar">
+            <label for="compare-select"><strong>选择品牌加入对比（2–4 家）：</strong></label>
+            <select id="compare-select"></select>
+            <button type="button" id="compare-add-btn" class="btn btn-primary btn-sm">添加对比</button>
+          </div>
+          <div id="compare-chips" class="chip-list"></div>
+          <div id="compare-table-wrap">
+            <noscript>
+              <div class="callout callout-warn">
+                <div class="callout-title">静态表格降级视图</div>
+                <p style="margin:0">当前浏览器未启用脚本，请直接查看下方静态全量对比表。</p>
+              </div>
+            </noscript>
+          </div>
+        </div>
+
+        <h2 style="margin-top:2.25rem">全量核验品牌静态总览表</h2>
+        <p class="section-subtitle" style="margin-bottom:1rem">搜索引擎及无脚本环境下也可完整查阅以下结构化参数（手机端支持左右滑动）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>官方参考价格</th>
+                <th>流量上限</th>
+                <th>节点地区</th>
+                <th>协议</th>
+                <th>设备限制</th>
+                <th>AI / 流媒体状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="../airport/mullvad-vpn/index.html"><strong>Mullvad VPN</strong></a></td>
+                <td>€5 / 月（固定单价）</td>
+                <td>官方不限月流量（无 GB 上限）</td>
+                <td>多国节点（实时状态见官网）</td>
+                <td>WireGuard、OpenVPN、DAITA（抗流量分析）、Bridge 模式</td>
+                <td>最多 5 台设备同时在线</td>
+                <td>尚未核实（未实测各地区节点对 ChatGPT/Claude 风控拦截率）</td>
+              </tr>
+              <tr>
+                <td><a href="../airport/proton-vpn/index.html"><strong>Proton VPN</strong></a></td>
+                <td>免费版 $0 / Plus 月付 $9.99（长周期约 $2.99–$4.49/月）</td>
+                <td>官方不限月流量（Free 与 Plus 均无流量上限）</td>
+                <td>Plus 140+ 国家 / 免费版 10 国</td>
+                <td>WireGuard、OpenVPN (TCP/UDP)、Stealth（抗审查混淆）、IKEv2、Smart Protocol</td>
+                <td>Plus 最多 10 台设备（免费版 1 台）</td>
+                <td>尚未核实（未实测各地区节点对 AI 工具的风控表现）</td>
+              </tr>
+              <tr>
+                <td><a href="../airport/surfshark/index.html"><strong>Surfshark</strong></a></td>
+                <td>2 年付折合约 $2.49/月起（月付 Starter 约 $16.45/月）</td>
+                <td>官方不限月流量（无 GB 上限）</td>
+                <td>100 个国家 · 4,500+ 服务器</td>
+                <td>WireGuard、OpenVPN、IKEv2/IPsec</td>
+                <td>官方不限同时连接设备数</td>
+                <td>尚未核实（未对共享 IP 触发 AI 验证频率做实测）</td>
+              </tr>
+              <tr>
+                <td><a href="../airport/nordvpn/index.html"><strong>NordVPN</strong></a></td>
+                <td>2 年付 Basic 约 $2.88–$3.49/月（月付约 $12.99–$14.99/月）</td>
+                <td>官方不限月流量（无 GB 上限）</td>
+                <td>全球多国区域（含专门混淆节点）</td>
+                <td>NordLynx (WireGuard)、OpenVPN (UDP/TCP)、NordWhisper（混淆协议）、Post-Quantum Encryption</td>
+                <td>最多 10 台设备同时在线（Meshnet 免费支持最多 60 台关联设备）</td>
+                <td>尚未核实（未实测各节点对 AI 服务风控稳定性）</td>
+              </tr>
+              <tr>
+                <td><a href="../airport/ivpn/index.html"><strong>IVPN</strong></a></td>
+                <td>Standard 1 周 $2 / 月付 $6 / 年付 $60（$5/月）</td>
+                <td>官方不限月流量（无 GB 上限）</td>
+                <td>精选公开节点（非海量节点路线）</td>
+                <td>WireGuard（支持抗量子密钥）、OpenVPN、Multi-hop 多跳、Obfuscation 混淆、SOCKS5</td>
+                <td>Standard 5 台设备 / Pro Suite 最多 10 台设备</td>
+                <td>尚未核实（未实测各节点对 AI 服务的识别情况）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>机场图鉴 · jichangt.blog</h3>
+          <p>专注机场推荐、VPN 节点参数核验、每 GB 成本核算与客户端教程的中文资讯站。所有数据严格区分官方公开资料与未核实实测项，不虚构测速与排行评分。</p>
+        </div>
+        <div>
+          <h4>核心频道</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">网站首页</a></li>
+            <li><a href="../recommend/index.html">机场与 VPN 推荐</a></li>
+            <li><a href="../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="index.html">横向对比工具</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>教程与百科</h4>
+          <ul class="footer-links">
+            <li><a href="../guides/index.html">新手使用教程中心</a></li>
+            <li><a href="../blog/index.html">深度选型文章</a></li>
+            <li><a href="../glossary/index.html">术语知识百科</a></li>
+            <li><a href="../sitemap-index.xml">XML 站点地图</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>站点规范与政策</h4>
+          <ul class="footer-links">
+            <li><a href="../editorial-policy/index.html">编辑与核验政策</a></li>
+            <li><a href="../about/index.html">关于我们</a></li>
+            <li><a href="../contact/index.html">联系方式</a></li>
+            <li><a href="../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 jichangt.blog · 数据最后核验：2026-12-01</span>
+        <span>官方公开资料核验为主 · 未经实测指标统一标注「尚未核实」</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="site-search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
+    <div class="search-dialog">
+      <div class="search-head">
+        <input id="site-search-input" type="search" placeholder="搜索关键词：性价比机场、Mullvad、WireGuard、iOS 教程..." aria-label="输入搜索词">
+        <button type="button" class="btn btn-outline btn-sm" data-close-search>关闭</button>
+      </div>
+      <div class="search-results" id="site-search-results"></div>
+    </div>
+  </div>
+
+  <script src="../js/site-data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</body>
+</html>

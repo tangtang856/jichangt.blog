@@ -1,0 +1,38 @@
+Keyword,Intent,Target URL,Page Type,Priority,Title,H1
+机场推荐,Commercial/Navigational,https://jichangt.blog/,Homepage,P0,机场推荐与 VPN 节点选型指南（2026 客观核验版）| jichangt.blog,机场推荐与 VPN 节点客观选型指南
+vpn推荐,Commercial/Transactional,https://jichangt.blog/recommend/,Pillar Page,P0,VPN 推荐与梯子选型中心：按预算与场景选择 | jichangt.blog,VPN 推荐与多场景梯子选型中心
+性价比机场,Commercial/Comparison,https://jichangt.blog/ranking/value/,Ranking Page,P0,性价比机场与单价核算排行榜：月付/年付/倍率对比 | jichangt.blog,性价比机场与每 GB 成本核算排行榜
+机场节点,Informational/Commercial,https://jichangt.blog/blog/airport-node-protocols-compared/,Guide Article,P0,机场节点协议与线路解析：SS/Trojan/VLESS/WireGuard 对比 | jichangt.blog,机场节点常用协议与线路架构全解析
+梯子推荐,Commercial/Informational,https://jichangt.blog/recommend/beginner/,Cluster Page,P0,新手梯子推荐与入门选型指南：避坑与客户端说明 | jichangt.blog,新手梯子推荐与首次选型避坑指南
+vpn,Informational/Comparison,https://jichangt.blog/blog/airport-vs-traditional-vpn/,Guide Article,P0,VPN 与代理机场有什么区别？架构、隐私与成本客观对比 | jichangt.blog,商业 VPN 与代理机场节点的本质区别
+vpn机场,Commercial/Comparison,https://jichangt.blog/ranking/overall/,Ranking Page,P0,VPN 机场综合排行榜：基于公开官方资料与透明度评估 | jichangt.blog,VPN 与机场服务综合评估排行榜
+vpn节点,Informational/Technical,https://jichangt.blog/glossary/bgp-transit-vs-direct/,Glossary Page,P1,VPN 节点线路解析：BGP 中转、直连与多区域分布说明 | jichangt.blog,VPN 节点中的 BGP 中转与直连线路解析
+低预算机场推荐,Commercial/Budget,https://jichangt.blog/recommend/budget/,Cluster Page,P1,低预算梯子与平价 VPN 选型建议：控制成本不踩坑 | jichangt.blog,低预算 VPN 与平价梯子选型方案
+高端稳定专线推荐,Commercial/Premium,https://jichangt.blog/recommend/premium/,Cluster Page,P1,高端稳定 VPN 与跨境办公方案选择标准 | jichangt.blog,高端稳定服务与远程办公选型标准
+稳定VPN推荐,Commercial/Stability,https://jichangt.blog/recommend/stable/,Cluster Page,P1,高稳定性 VPN 与抗干扰协议选型指南 | jichangt.blog,高稳定性 VPN 与多协议容灾选型指南
+AI专用VPN节点,Commercial/Use-Case,https://jichangt.blog/recommend/ai/,Cluster Page,P1,AI 服务访问节点选择指南：ChatGPT/Claude 网络要求解析 | jichangt.blog,AI 工具访问对 VPN 节点与 IP 纯净度的要求
+流媒体解锁VPN,Commercial/Use-Case,https://jichangt.blog/recommend/streaming/,Cluster Page,P1,流媒体 VPN 节点选择逻辑：区域库与 DNS 识别原理 | jichangt.blog,流媒体平台对 VPN 节点与 IP 归属的识别逻辑
+便宜VPN排行榜,Commercial/Budget,https://jichangt.blog/ranking/budget/,Ranking Page,P1,低预算 VPN 价格对比榜：月付与长期方案门槛整理 | jichangt.blog,低预算 VPN 与入门门槛对比排行榜
+稳定机场排行榜,Commercial/Stability,https://jichangt.blog/ranking/stable/,Ranking Page,P1,VPN 协议与基础架构稳定性对比榜 | jichangt.blog,协议安全与基础架构透明度排行榜
+VPN横向对比工具,Comparison/Tool,https://jichangt.blog/compare/,Interactive Tool,P1,VPN 与机场参数横向比较工具：价格、协议、设备数对比 | jichangt.blog,VPN 与节点服务多维度横向比较工具
+Mullvad VPN 评测,Brand/Review,https://jichangt.blog/review/mullvad-vpn/,Review Page,P1,Mullvad VPN 深度资料评测：€5 固定月费与匿名隐私架构 | jichangt.blog,Mullvad VPN 深度评测与核验报告
+Proton VPN 评测,Brand/Review,https://jichangt.blog/review/proton-vpn/,Review Page,P1,Proton VPN 深度资料评测：免费版限制、Stealth 协议与 Plus 方案 | jichangt.blog,Proton VPN 深度评测与核验报告
+Surfshark 评测,Brand/Review,https://jichangt.blog/review/surfshark/,Review Page,P1,Surfshark 深度资料评测：不限设备数与 100 国节点整理 | jichangt.blog,Surfshark 深度评测与核验报告
+NordVPN 评测,Brand/Review,https://jichangt.blog/review/nordvpn/,Review Page,P1,NordVPN 深度资料评测：NordLynx 协议与分级套餐分析 | jichangt.blog,NordVPN 深度评测与核验报告
+IVPN 评测,Brand/Review,https://jichangt.blog/review/ivpn/,Review Page,P1,IVPN 深度资料评测：无邮箱注册、多跳与周付试用机制 | jichangt.blog,IVPN 深度评测与核验报告
+Mullvad VPN 资料,Brand/Entity,https://jichangt.blog/airport/mullvad-vpn/,Brand Profile,P2,Mullvad VPN 品牌资料页：官方价格、设备限制与协议清单 | jichangt.blog,Mullvad VPN 品牌档案与核验参数
+Proton VPN 资料,Brand/Entity,https://jichangt.blog/airport/proton-vpn/,Brand Profile,P2,Proton VPN 品牌资料页：套餐结构、140+ 国家与安全特性 | jichangt.blog,Proton VPN 品牌档案与核验参数
+Surfshark 资料,Brand/Entity,https://jichangt.blog/airport/surfshark/,Brand Profile,P2,Surfshark 品牌资料页：Starter/One 套餐与 RAM-only 节点 | jichangt.blog,Surfshark 品牌档案与核验参数
+NordVPN 资料,Brand/Entity,https://jichangt.blog/airport/nordvpn/,Brand Profile,P2,NordVPN 品牌资料页：Basic/Plus 价格与混淆协议参数 | jichangt.blog,NordVPN 品牌档案与核验参数
+IVPN 资料,Brand/Entity,https://jichangt.blog/airport/ivpn/,Brand Profile,P2,IVPN 品牌资料页：Standard/Pro 方案与隐私支付方式 | jichangt.blog,IVPN 品牌档案与核验参数
+Windows 梯子教程,Tutorial,https://jichangt.blog/guides/windows/,Tutorial Page,P1,Windows VPN 与代理客户端使用教程：安装、分流与排错 | jichangt.blog,Windows 端配置与分流使用教程
+Android 梯子教程,Tutorial,https://jichangt.blog/guides/android/,Tutorial Page,P1,Android VPN 与手机客户端配置教程：后台保活与规则分流 | jichangt.blog,Android 端安装配置与保活教程
+iOS 梯子教程,Tutorial,https://jichangt.blog/guides/ios/,Tutorial Page,P1,iOS / iPhone VPN 与客户端下载教程：外区 Apple ID 与配置 | jichangt.blog,iOS 端获取应用与配置指南
+macOS 梯子教程,Tutorial,https://jichangt.blog/guides/macos/,Tutorial Page,P1,macOS VPN 与桌面代理设置教程：TUN 模式与终端变量 | jichangt.blog,macOS 端客户端配置与终端代理教程
+机场怎么选,Question/Informational,https://jichangt.blog/blog/how-to-choose-airport-vpn/,Guide Article,P1,机场和 VPN 怎么选？2026 新手选型 6 步核查清单 | jichangt.blog,2026 机场与 VPN 选型完整核查清单
+每GB流量单价怎么算,Question/Informational,https://jichangt.blog/blog/how-to-calculate-per-gb-cost/,Guide Article,P1,性价比机场每 GB 成本怎么算？倍率折算与年付风险提示 | jichangt.blog,如何计算机场每 GB 真实单价与倍率成本
+如何避免机场跑路,Question/Informational,https://jichangt.blog/blog/how-to-avoid-runaway-airports/,Guide Article,P1,如何识别高风险机场？避免跑路与隐私泄露的 8 个检查点 | jichangt.blog,购前避坑：识别高风险机场的 8 个检查点
+IEPL和IPLC是什么,Informational/Glossary,https://jichangt.blog/glossary/iepl-iplc/,Glossary Page,P2,IEPL 与 IPLC 专线是什么意思？与普通公网线路的区别 | jichangt.blog,IEPL 与 IPLC 专线技术原理解析
+机场节点倍率是什么,Informational/Glossary,https://jichangt.blog/glossary/node-multiplier/,Glossary Page,P2,机场节点倍率是什么意思？0.5x 与 2x 倍率流量计算方法 | jichangt.blog,机场节点倍率与实际流量消耗计算规则
+TUN模式和系统代理区别,Informational/Glossary,https://jichangt.blog/glossary/tun-vs-system-proxy/,Glossary Page,P2,TUN 模式与系统代理有什么区别？适用场景与优缺点 | jichangt.blog,TUN 虚拟网卡模式与系统代理对比
+DNS泄露与分流规则,Informational/Glossary,https://jichangt.blog/glossary/dns-leak-and-routing/,Glossary Page,P2,DNS 泄露是什么？分流规则如何影响访问与隐私 | jichangt.blog,DNS 泄露原理与分流规则配置基础
