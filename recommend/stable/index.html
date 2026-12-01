@@ -4,21 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>高稳定性 VPN 与抗干扰协议选型指南 | jichangt.blog</title>
-  <meta name="description" content="从协议栈与基础设施透明角度分析稳定性：WireGuard、Stealth、NordWhisper 与混淆机制说明。">
+  <meta name="description" content="从 VLESS、Trojan 等现代传输协议及双协议容灾设计角度分析抗干扰能力，注明实测尚未核实。">
   <meta name="keywords" content="稳定VPN推荐,抗封锁协议,高稳定机场">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://jichangt.blog/recommend/stable/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="website">
   <meta property="og:title" content="高稳定性 VPN 与抗干扰协议选型指南 | jichangt.blog">
-  <meta property="og:description" content="从协议栈与基础设施透明角度分析稳定性：WireGuard、Stealth、NordWhisper 与混淆机制说明。">
+  <meta property="og:description" content="从 VLESS、Trojan 等现代传输协议及双协议容灾设计角度分析抗干扰能力，注明实测尚未核实。">
   <meta property="og:url" content="https://jichangt.blog/recommend/stable/">
   <meta property="og:site_name" content="机场图鉴 · jichangt.blog">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="高稳定性 VPN 与抗干扰协议选型指南 | jichangt.blog">
-  <meta name="twitter:description" content="从协议栈与基础设施透明角度分析稳定性：WireGuard、Stealth、NordWhisper 与混淆机制说明。">
+  <meta name="twitter:description" content="从 VLESS、Trojan 等现代传输协议及双协议容灾设计角度分析抗干扰能力，注明实测尚未核实。">
   <link rel="stylesheet" href="../../css/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangt.blog/"},{"@type":"ListItem","position":2,"name":"机场推荐","item":"https://jichangt.blog/recommend/"},{"@type":"ListItem","position":3,"name":"高稳定性 VPN 与多协议容灾选型指南","item":"https://jichangt.blog/recommend/stable/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangt.blog/"},{"@type":"ListItem","position":2,"name":"机场推荐","item":"https://jichangt.blog/recommend/"},{"@type":"ListItem","position":3,"name":"高稳定性机场与多协议容灾选型指南","item":"https://jichangt.blog/recommend/stable/"}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -33,7 +33,7 @@
         <a class="nav-link" href="../../index.html">首页</a>
         <a class="nav-link active" href="../index.html">机场推荐</a>
         <a class="nav-link" href="../../ranking/overall/index.html">机场排行</a>
-        <a class="nav-link" href="../../review/mullvad-vpn/index.html">机场评测</a>
+        <a class="nav-link" href="../../review/breezenet/index.html">机场评测</a>
         <a class="nav-link" href="../../compare/index.html">机场对比</a>
         <a class="nav-link" href="../../guides/index.html">使用教程</a>
         <a class="nav-link" href="../../blog/index.html">博客文章</a>
@@ -46,179 +46,234 @@
   </header>
 
   <main id="main-content">
-    <nav class="breadcrumb container" aria-label="面包屑导航"><a href="../../index.html">首页</a><span aria-hidden="true">/</span> <a href="../index.html">机场推荐</a><span aria-hidden="true">/</span> <span aria-current="page">高稳定性 VPN 与多协议容灾选型指南</span></nav>
+    <nav class="breadcrumb container" aria-label="面包屑导航"><a href="../../index.html">首页</a><span aria-hidden="true">/</span> <a href="../index.html">机场推荐</a><span aria-hidden="true">/</span> <span aria-current="page">高稳定性机场与多协议容灾选型指南</span></nav>
     
     <section class="page-head">
       <div class="container">
-        <h1>高稳定性 VPN 与多协议容灾选型指南</h1>
-        <p class="section-subtitle">从协议栈与基础设施透明角度分析稳定性：WireGuard、Stealth、NordWhisper 与混淆机制说明。</p>
+        <h1>高稳定性机场与多协议容灾选型指南</h1>
+        <p class="section-subtitle">从 VLESS、Trojan 等现代传输协议及双协议容灾设计角度分析抗干扰能力，注明实测尚未核实。</p>
         <div class="page-meta">
           <span>栏目：专题推荐</span>
-          <span>最后核验：2026-12-01</span>
-          <span>数据说明：仅采信官方公开参数</span>
+          <span>最后核对：2026-12-01</span>
+          <span>数据说明：价格与流量提取自参考站公开条目，实测指标标注「尚未核实」</span>
         </div>
       </div>
     </section>
     <div class="container article-layout">
       <div class="article-body">
         <h2>核心选型逻辑</h2>
-        <p>真正的稳定性来自合理的协议容灾与清晰的网络架构，而不是广告页上的“永久不断连”口号。在复杂网络环境中，单一明文特征协议很容易受到干扰，具备多协议自动切换或混淆能力的客户端更具韧性。</p>
+        <p>长期使用中的稳定性不仅取决于线路本身，也取决于客户端与服务端是否具备现代抗识别协议（如 VLESS、Trojan）以及多协议冗余切换能力。</p>
         <h2>本场景重点核查要点</h2>
         <ul>
-          <li>Proton VPN 内置 Smart Protocol 与专门的 Stealth 抗审查协议，可在常规 UDP 受阻时回退。</li>
-          <li>NordVPN 提供 NordLynx 与 NordWhisper 混淆方案以适应受限网络特征。</li>
-          <li>IVPN 与 Mullvad 分别提供 Obfuscation 混淆与 Bridge 桥接模式；注：以上协议在大陆实网连通率目前仍标为「尚未核实」。</li>
+          <li>双协议切换：全球云同时提供 VLESS 与 Trojan 双主流协议（¥20/120GB 起，优惠码 tt88）。</li>
+          <li>VLESS 协议阵营：微风网络、暮光网络、萤火虫、浪网 WaveNet。</li>
+          <li>Trojan TLS 伪装阵营：灵动云、全球云。</li>
+          <li>透明提示：不同运营商对 UDP/TCP 策略动态调整，本站尚未执行大陆多省市连续采样（尚未核实）。</li>
         </ul>
-        <h2>候选参考档案（官方公开资料）</h2>
+        <h2>匹配本场景的候选品牌</h2>
         <div class="grid grid-1" style="gap:1rem;margin:1rem 0">
           <article class="card">
     <div class="card-header">
       <div>
-        <h3 class="card-title"><a href="../../airport/proton-vpn/index.html">Proton VPN</a></h3>
-        <div style="font-size:0.84rem;color:var(--muted)">瑞士安全 VPN · 免费版可用 · Stealth 抗审查</div>
+        <h3 class="card-title"><a href="../../airport/quanqiuyun/index.html">全球云</a></h3>
+        <div style="font-size:0.84rem;color:var(--muted)">中转优化 · ¥20/月起 · VLESS / Trojan 双协议</div>
       </div>
-      <span class="badge badge-official">官方公开资料已核验</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:flex-end">
+        <span class="badge badge-verified">优惠码：tt88</span>
+        <span class="badge badge-official">参考资料已核对</span>
+      </div>
     </div>
-    <p style="font-size:0.93rem;margin:0">由瑞士 Proton AG 运营的开源商业 VPN，提供不限流量的免费入门版本（覆盖 10 国自动分配），Plus 付费版解锁 140+ 国家、10 台设备与 Stealth 抗审查协议。</p>
+    <p style="font-size:0.93rem;margin:0">采用中转优化架构与 VLESS / Trojan 双主流协议的均衡型机场，经典版月付 ¥20 含 120GB，海量版 ¥38 含 300GB（优惠码 tt88）。</p>
     <ul class="spec-list">
-      <li><span class="spec-label">参考价格</span><span class="spec-value">免费版 $0 / Plus 月付 $9.99（长周期约 $2.99–$4.49/月）</span></li>
-      <li><span class="spec-label">套餐流量</span><span class="spec-value">官方不限月流量（Free 与 Plus 均无流量上限）</span></li>
-      <li><span class="spec-label">支持协议</span><span class="spec-value">WireGuard / OpenVPN (TCP/UDP) / Stealth（抗审查混淆）</span></li>
-      <li><span class="spec-label">设备限制</span><span class="spec-value">Plus 最多 10 台设备（免费版 1 台）</span></li>
-      <li><span class="spec-label">适合人群</span><span class="spec-value">希望先用正规免费档测试兼容性再决定是否付费的新手</span></li>
+      <li><span class="spec-label">起步价格</span><span class="spec-value">¥20 / 月起（海量版 ¥38 / 月）</span></li>
+      <li><span class="spec-label">套餐流量</span><span class="spec-value">120 GB/月起（海量版 300 GB/月）</span></li>
+      <li><span class="spec-label">每 GB 折算</span><span class="spec-value">约 ¥0.167 / GB（¥20 ÷ 120GB）</span></li>
+      <li><span class="spec-label">线路 / 协议</span><span class="spec-value">中转优化 · VLESS / Trojan</span></li>
+      <li><span class="spec-label">设备限制</span><span class="spec-value">4–6 台设备同时在线</span></li>
+      <li><span class="spec-label">适合人群</span><span class="spec-value">希望在 VLESS 与 Trojan 之间灵活切换的中等流量上班族与学生</span></li>
     </ul>
     <div class="pros-cons">
       <div class="pros-box">
-        <strong>核验优点</strong>
-        <ul><li>拥有罕见的真·不限流量免费套餐，零成本验证客户端兼容性</li><li>提供开源客户端与独立安全审计，并专门研发了 Stealth 抗审查协议</li></ul>
+        <strong>主要优点</strong>
+        <ul><li>同时支持 VLESS 与 Trojan 双主流抗干扰协议，切换冗余度高</li><li>提供优惠码 tt88，月付 120GB / 300GB 档位适合上班族与学生</li></ul>
       </div>
       <div class="cons-box">
         <strong>注意事项</strong>
-        <ul><li>Plus 单月订阅 $9.99 门槛偏高，需通过长周期方案降低月均成本</li><li>免费版无法手动选择国家节点且仅限 1 台设备</li></ul>
+        <ul><li>属于中转优化架构而非全程 IEPL 纯内网专线，晚高峰表现受公网中转质量影响（尚未核实）</li></ul>
       </div>
     </div>
     <div class="card-footer">
-      <span style="font-size:0.8rem;color:var(--muted)">核验日期：2026-12-01 · 测速：尚未核实</span>
-      <div style="display:flex;gap:0.5rem">
-        <a class="btn btn-outline btn-sm" href="../../airport/proton-vpn/index.html">品牌档案</a>
-        <a class="btn btn-primary btn-sm" href="../../review/proton-vpn/index.html">查看详情</a>
+      <span style="font-size:0.8rem;color:var(--muted)">核对日期：2026-12-01 · 实测：尚未核实</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
+        <a class="btn btn-outline btn-sm" href="../../review/quanqiuyun/index.html">查看详情</a>
+        <a class="btn btn-primary btn-sm" href="https://sswdh.gcvipaff.com/#/?code=8N1mSmYo" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
       </div>
     </div>
   </article>
           <article class="card">
     <div class="card-header">
       <div>
-        <h3 class="card-title"><a href="../../airport/nordvpn/index.html">NordVPN</a></h3>
-        <div style="font-size:0.84rem;color:var(--muted)">老牌商业 VPN · NordLynx · 10 台设备</div>
+        <h3 class="card-title"><a href="../../airport/breezenet/index.html">微风网络 Breezenet</a></h3>
+        <div style="font-size:0.84rem;color:var(--muted)">IEPL / IPLC 专线 · ¥8/月起 · 200GB 大流量</div>
       </div>
-      <span class="badge badge-official">官方公开资料已核验</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:flex-end">
+        <span class="badge badge-verified">优惠码：weifeng90</span>
+        <span class="badge badge-official">参考资料已核对</span>
+      </div>
     </div>
-    <p style="font-size:0.93rem;margin:0">知名老牌商业 VPN，自研基于 WireGuard 的 NordLynx 协议并引入混淆协议 NordWhisper 与后量子加密支持，单个账号支持 10 台设备。</p>
+    <p style="font-size:0.93rem;margin:0">主打低门槛大流量的 IEPL/IPLC 专线机场节点服务，支持 VLESS 协议，入门月付 ¥8 起即包含 200GB 流量配额（优惠码 weifeng90）。</p>
     <ul class="spec-list">
-      <li><span class="spec-label">参考价格</span><span class="spec-value">2 年付 Basic 约 $2.88–$3.49/月（月付约 $12.99–$14.99/月）</span></li>
-      <li><span class="spec-label">套餐流量</span><span class="spec-value">官方不限月流量（无 GB 上限）</span></li>
-      <li><span class="spec-label">支持协议</span><span class="spec-value">NordLynx (WireGuard) / OpenVPN (UDP/TCP) / NordWhisper（混淆协议）</span></li>
-      <li><span class="spec-label">设备限制</span><span class="spec-value">最多 10 台设备同时在线（Meshnet 免费支持最多 60 台关联设备）</span></li>
-      <li><span class="spec-label">适合人群</span><span class="spec-value">海外办公、跨国出差或已具备稳定基础网络的长期用户</span></li>
+      <li><span class="spec-label">起步价格</span><span class="spec-value">¥8 / 月起（进阶 ¥18 / 月）</span></li>
+      <li><span class="spec-label">套餐流量</span><span class="spec-value">200 GB/月起（进阶 500 GB/月）</span></li>
+      <li><span class="spec-label">每 GB 折算</span><span class="spec-value">约 ¥0.040 / GB（按入门月付 ¥8 ÷ 200GB 计）</span></li>
+      <li><span class="spec-label">线路 / 协议</span><span class="spec-value">IEPL / IPLC 专线 · VLESS / Clash / Sing-box 通用订阅</span></li>
+      <li><span class="spec-label">设备限制</span><span class="spec-value">4–6 台设备同时在线</span></li>
+      <li><span class="spec-label">适合人群</span><span class="spec-value">新手首次尝试月付机场节点、控制试错成本的用户</span></li>
     </ul>
     <div class="pros-cons">
       <div class="pros-box">
-        <strong>核验优点</strong>
-        <ul><li>NordLynx 基于 WireGuard 架构并解决双 NAT 隐私问题，协议成熟度高</li><li>提供 NordWhisper 与专门混淆服务器配置应对深度包检测</li></ul>
+        <strong>主要优点</strong>
+        <ul><li>纯月付入门门槛低至 ¥8/月且含 200GB 流量，按 1x 折合每 GB 仅约 ¥0.040</li><li>不需要一次预付高额年费即可先月付试用</li></ul>
       </div>
       <div class="cons-box">
         <strong>注意事项</strong>
-        <ul><li>套餐层级繁多（Basic/Plus/Complete/Prime），新手容易误选高价捆绑包</li><li>月付门槛高，且首期 2 年优惠到期后续费成本显著提升</li></ul>
+        <ul><li>入门版限制 4 台设备，多设备用户需升级进阶版</li><li>本站尚未在大陆三网环境下独立测速，晚高峰实际丢包率标注为尚未核实</li></ul>
       </div>
     </div>
     <div class="card-footer">
-      <span style="font-size:0.8rem;color:var(--muted)">核验日期：2026-12-01 · 测速：尚未核实</span>
-      <div style="display:flex;gap:0.5rem">
-        <a class="btn btn-outline btn-sm" href="../../airport/nordvpn/index.html">品牌档案</a>
-        <a class="btn btn-primary btn-sm" href="../../review/nordvpn/index.html">查看详情</a>
+      <span style="font-size:0.8rem;color:var(--muted)">核对日期：2026-12-01 · 实测：尚未核实</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
+        <a class="btn btn-outline btn-sm" href="../../review/breezenet/index.html">查看详情</a>
+        <a class="btn btn-primary btn-sm" href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
       </div>
     </div>
   </article>
           <article class="card">
     <div class="card-header">
       <div>
-        <h3 class="card-title"><a href="../../airport/ivpn/index.html">IVPN</a></h3>
-        <div style="font-size:0.84rem;color:var(--muted)">高透明度商业 VPN · 支持周付 · 多跳混淆</div>
+        <h3 class="card-title"><a href="../../airport/muguang/index.html">暮光网络</a></h3>
+        <div style="font-size:0.84rem;color:var(--muted)">专线节点 · ¥20/月起 · 120GB 专线</div>
       </div>
-      <span class="badge badge-official">官方公开资料已核验</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:flex-end">
+        
+        <span class="badge badge-official">参考资料已核对</span>
+      </div>
     </div>
-    <p style="font-size:0.93rem;margin:0">专注隐私与极简透明度的商业 VPN 服务，提供罕见的 $2/周试用档、无邮箱匿名注册与多跳（Multi-hop）路由，全线支持抗量子 WireGuard。</p>
+    <p style="font-size:0.93rem;margin:0">定位均衡型专线机场服务，提供 120GB/月（¥20）与 300GB/月（¥38）两档纯月付方案，支持 VLESS 协议。</p>
     <ul class="spec-list">
-      <li><span class="spec-label">参考价格</span><span class="spec-value">Standard 1 周 $2 / 月付 $6 / 年付 $60（$5/月）</span></li>
-      <li><span class="spec-label">套餐流量</span><span class="spec-value">官方不限月流量（无 GB 上限）</span></li>
-      <li><span class="spec-label">支持协议</span><span class="spec-value">WireGuard（支持抗量子密钥） / OpenVPN / Multi-hop 多跳</span></li>
-      <li><span class="spec-label">设备限制</span><span class="spec-value">Standard 5 台设备 / Pro Suite 最多 10 台设备</span></li>
-      <li><span class="spec-label">适合人群</span><span class="spec-value">需要低成本周付测试、反感自动续费套路的技术用户</span></li>
+      <li><span class="spec-label">起步价格</span><span class="spec-value">¥20 / 月起（进阶 ¥38 / 月）</span></li>
+      <li><span class="spec-label">套餐流量</span><span class="spec-value">120 GB/月起（进阶 300 GB/月）</span></li>
+      <li><span class="spec-label">每 GB 折算</span><span class="spec-value">约 ¥0.167 / GB（¥20 ÷ 120GB）</span></li>
+      <li><span class="spec-label">线路 / 协议</span><span class="spec-value">专线节点 · VLESS / Clash / Sing-box 通用订阅</span></li>
+      <li><span class="spec-label">设备限制</span><span class="spec-value">4–6 台设备同时在线</span></li>
+      <li><span class="spec-label">适合人群</span><span class="spec-value">每月流量在 100GB–300GB 区间、偏好纯月付结算的用户</span></li>
     </ul>
     <div class="pros-cons">
       <div class="pros-box">
-        <strong>核验优点</strong>
-        <ul><li>罕见提供 $2/周低门槛短期档，月付 $6 价格稳定无续费涨价陷阱</li><li>无需邮箱即可生成账户，支持门罗币/比特币/现金支付</li></ul>
+        <strong>主要优点</strong>
+        <ul><li>纯月付结构清晰，¥20/120GB 与 ¥38/300GB 阶梯分明</li><li>支持 VLESS 现代传输协议，客户端兼容性较好</li></ul>
       </div>
       <div class="cons-box">
         <strong>注意事项</strong>
-        <ul><li>节点国家数量明显少于 Proton VPN 与 Surfshark</li><li>不针对流媒体解锁优化，娱乐追剧体验尚未核实且非其定位</li></ul>
+        <ul><li>入门档每 GB 成本（¥0.167/GB）高于超低价入门梯队</li><li>大陆三网实时测速及晚高峰丢包未由本站独立实测（尚未核实）</li></ul>
       </div>
     </div>
     <div class="card-footer">
-      <span style="font-size:0.8rem;color:var(--muted)">核验日期：2026-12-01 · 测速：尚未核实</span>
-      <div style="display:flex;gap:0.5rem">
-        <a class="btn btn-outline btn-sm" href="../../airport/ivpn/index.html">品牌档案</a>
-        <a class="btn btn-primary btn-sm" href="../../review/ivpn/index.html">查看详情</a>
+      <span style="font-size:0.8rem;color:var(--muted)">核对日期：2026-12-01 · 实测：尚未核实</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
+        <a class="btn btn-outline btn-sm" href="../../review/muguang/index.html">查看详情</a>
+        <a class="btn btn-primary btn-sm" href="https://varnexa.twilightaff.com/#/?code=8EtJCnBT" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
       </div>
     </div>
   </article>
           <article class="card">
     <div class="card-header">
       <div>
-        <h3 class="card-title"><a href="../../airport/mullvad-vpn/index.html">Mullvad VPN</a></h3>
-        <div style="font-size:0.84rem;color:var(--muted)">商业隐私 VPN · 固定月费 · 极简隐私</div>
+        <h3 class="card-title"><a href="../../airport/lingdongcloud/index.html">灵动云</a></h3>
+        <div style="font-size:0.84rem;color:var(--muted)">优化节点 · ¥20/月起 · Trojan 协议</div>
       </div>
-      <span class="badge badge-official">官方公开资料已核验</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:flex-end">
+        
+        <span class="badge badge-official">参考资料已核对</span>
+      </div>
     </div>
-    <p style="font-size:0.93rem;margin:0">瑞典隐私导向商业 VPN 服务，采用 €5/月固定费率制度，不设长期锁定折扣，支持无邮箱随机账号编号注册与现金/加密货币匿名支付。</p>
+    <p style="font-size:0.93rem;margin:0">配置均衡的 Trojan 协议优化节点机场，入门月付 ¥20 含 100GB（4 台设备），畅享月付版 ¥36 含 260GB（6 台设备）。</p>
     <ul class="spec-list">
-      <li><span class="spec-label">参考价格</span><span class="spec-value">€5 / 月（固定单价）</span></li>
-      <li><span class="spec-label">套餐流量</span><span class="spec-value">官方不限月流量（无 GB 上限）</span></li>
-      <li><span class="spec-label">支持协议</span><span class="spec-value">WireGuard / OpenVPN / DAITA（抗流量分析）</span></li>
-      <li><span class="spec-label">设备限制</span><span class="spec-value">最多 5 台设备同时在线</span></li>
-      <li><span class="spec-label">适合人群</span><span class="spec-value">重视隐私合规、讨厌复杂续费套路的月付用户</span></li>
+      <li><span class="spec-label">起步价格</span><span class="spec-value">¥20 / 月起（畅享版 ¥36 / 月）</span></li>
+      <li><span class="spec-label">套餐流量</span><span class="spec-value">100 GB/月起（畅享版 260 GB/月）</span></li>
+      <li><span class="spec-label">每 GB 折算</span><span class="spec-value">¥0.200 / GB（¥20 ÷ 100GB）</span></li>
+      <li><span class="spec-label">线路 / 协议</span><span class="spec-value">优化节点 · Trojan</span></li>
+      <li><span class="spec-label">设备限制</span><span class="spec-value">4–6 台设备同时在线</span></li>
+      <li><span class="spec-label">适合人群</span><span class="spec-value">偏好 Trojan 协议、每月流量 100–260GB 的日常办公与轻度娱乐用户</span></li>
     </ul>
     <div class="pros-cons">
       <div class="pros-box">
-        <strong>核验优点</strong>
-        <ul><li>定价极度透明：月付即 €5，无需捆绑 2 年预付即可获得最低单价</li><li>极简匿名注册：无需邮箱或手机号，系统生成随机数字账号即可使用</li></ul>
+        <strong>主要优点</strong>
+        <ul><li>采用 Trojan 协议模拟标准 TLS 流量，抗常规协议识别特征能力较强</li><li>套餐结构简单，纯月付起买</li></ul>
       </div>
       <div class="cons-box">
         <strong>注意事项</strong>
-        <ul><li>国内直连或复杂防火墙环境下的实时连通率尚未核实</li><li>同时在线设备限制为 5 台，多设备家庭用户略显紧凑</li></ul>
+        <ul><li>基础版 100GB/¥20 单价（¥0.200/GB）处于中等偏高区间</li><li>未核实具体国内入口机房归属与晚高峰实测丢包</li></ul>
       </div>
     </div>
     <div class="card-footer">
-      <span style="font-size:0.8rem;color:var(--muted)">核验日期：2026-12-01 · 测速：尚未核实</span>
-      <div style="display:flex;gap:0.5rem">
-        <a class="btn btn-outline btn-sm" href="../../airport/mullvad-vpn/index.html">品牌档案</a>
-        <a class="btn btn-primary btn-sm" href="../../review/mullvad-vpn/index.html">查看详情</a>
+      <span style="font-size:0.8rem;color:var(--muted)">核对日期：2026-12-01 · 实测：尚未核实</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
+        <a class="btn btn-outline btn-sm" href="../../review/lingdongcloud/index.html">查看详情</a>
+        <a class="btn btn-primary btn-sm" href="https://varnexa.lingdongaff.com/#/?code=kd4yTgUr" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
+      </div>
+    </div>
+  </article>
+          <article class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title"><a href="../../airport/yinxingren/index.html">隐形人</a></h3>
+        <div style="font-size:0.84rem;color:var(--muted)">IEPL 纯专线 · ¥24/月起 · 144GB · 最多 8 设备</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:flex-end">
+        <span class="badge badge-verified">优惠码：yxr888</span>
+        <span class="badge badge-official">参考资料已核对</span>
+      </div>
+    </div>
+    <p style="font-size:0.93rem;margin:0">主打 IEPL 纯专线架构的机场节点品牌，入门月付 ¥24 含 144GB（5 台设备），主力版 ¥48 含 350GB（8 台设备），提供优惠码 yxr888。</p>
+    <ul class="spec-list">
+      <li><span class="spec-label">起步价格</span><span class="spec-value">¥24 / 月起（主力版 ¥48 / 月）</span></li>
+      <li><span class="spec-label">套餐流量</span><span class="spec-value">144 GB/月起（主力版 350 GB/月）</span></li>
+      <li><span class="spec-label">每 GB 折算</span><span class="spec-value">约 ¥0.167 / GB（¥24 ÷ 144GB）</span></li>
+      <li><span class="spec-label">线路 / 协议</span><span class="spec-value">IEPL 纯专线 · 主流代理订阅协议（Clash / Sing-box）</span></li>
+      <li><span class="spec-label">设备限制</span><span class="spec-value">5–8 台设备同时在线</span></li>
+      <li><span class="spec-label">适合人群</span><span class="spec-value">同时拥有电脑、手机、平板等多台设备（5–8 台）的办公与开发用户</span></li>
+    </ul>
+    <div class="pros-cons">
+      <div class="pros-box">
+        <strong>主要优点</strong>
+        <ul><li>入门版即允许 5 台设备并发（主力版达 8 台），多设备容忍度高于多数同行</li><li>提供优惠码 yxr888，纯月付结构无长周期强绑</li></ul>
+      </div>
+      <div class="cons-box">
+        <strong>注意事项</strong>
+        <ul><li>起步月费 ¥24，对超低预算用户门槛偏高</li><li>官方宣传的“无视晚高峰”尚未由本站完成多日实测（尚未核实）</li></ul>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span style="font-size:0.8rem;color:var(--muted)">核对日期：2026-12-01 · 实测：尚未核实</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
+        <a class="btn btn-outline btn-sm" href="../../review/yinxingren/index.html">查看详情</a>
+        <a class="btn btn-primary btn-sm" href="https://varnexa.invisibleaff.com/#/?code=5BkMj6bD" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
       </div>
     </div>
   </article>
         </div>
         <div class="callout">
           <div class="callout-title">延伸对比建议</div>
-          <p style="margin:0">建议结合 <a href="../../ranking/stable/index.html">查看协议与架构稳定性榜单</a> 与 <a href="../../compare/index.html">横向比较工具</a> 进一步核对具体套餐细节。</p>
+          <p style="margin:0">建议结合 <a href="../../ranking/stable/index.html">查看专线与协议稳定性榜单</a> 与 <a href="../../compare/index.html">横向比较工具</a> 进一步核对具体套餐细节。</p>
         </div>
       </div>
       <aside class="sidebar">
         <div class="sidebar-box">
           <h3>其他需求专题</h3>
           <ul class="sidebar-links">
-            <li><a href="../budget/index.html">低预算 VPN 与平价梯子选型方案</a></li>
-            <li><a href="../premium/index.html">高端稳定服务与远程办公选型标准</a></li>
+            <li><a href="../budget/index.html">低预算机场与平价梯子选型方案</a></li>
+            <li><a href="../premium/index.html">高端专线机场与远程办公选型标准</a></li>
             <li><a href="../beginner/index.html">新手梯子推荐与首次选型避坑指南</a></li>
             <li><a href="../ai/index.html">AI 工具访问对 VPN 节点与 IP 纯净度的要求</a></li>
             <li><a href="../streaming/index.html">流媒体平台对 VPN 节点与 IP 归属的识别逻辑</a></li>
@@ -283,7 +338,7 @@
   <div class="search-modal" id="site-search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
     <div class="search-dialog">
       <div class="search-head">
-        <input id="site-search-input" type="search" placeholder="搜索关键词：性价比机场、Mullvad、WireGuard、iOS 教程..." aria-label="输入搜索词">
+        <input id="site-search-input" type="search" placeholder="搜索关键词：性价比机场、微风网络、飞猫云、iOS 教程..." aria-label="输入搜索词">
         <button type="button" class="btn btn-outline btn-sm" data-close-search>关闭</button>
       </div>
       <div class="search-results" id="site-search-results"></div>

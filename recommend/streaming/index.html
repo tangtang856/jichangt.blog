@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>流媒体平台对 VPN 节点与 IP 归属的识别逻辑 | jichangt.blog</title>
-  <meta name="description" content="了解主流流媒体如何检测数据中心 IP 与 DNS 泄露，区分官方流媒体声明与真实未核实状态。">
+  <meta name="description" content="了解 Netflix、YouTube 等流媒体如何检测数据中心 IP 与 DNS 泄露，理性看待解锁宣传。">
   <meta name="keywords" content="流媒体解锁VPN,Netflix节点,DNS防泄露">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://jichangt.blog/recommend/streaming/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="website">
   <meta property="og:title" content="流媒体平台对 VPN 节点与 IP 归属的识别逻辑 | jichangt.blog">
-  <meta property="og:description" content="了解主流流媒体如何检测数据中心 IP 与 DNS 泄露，区分官方流媒体声明与真实未核实状态。">
+  <meta property="og:description" content="了解 Netflix、YouTube 等流媒体如何检测数据中心 IP 与 DNS 泄露，理性看待解锁宣传。">
   <meta property="og:url" content="https://jichangt.blog/recommend/streaming/">
   <meta property="og:site_name" content="机场图鉴 · jichangt.blog">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="流媒体平台对 VPN 节点与 IP 归属的识别逻辑 | jichangt.blog">
-  <meta name="twitter:description" content="了解主流流媒体如何检测数据中心 IP 与 DNS 泄露，区分官方流媒体声明与真实未核实状态。">
+  <meta name="twitter:description" content="了解 Netflix、YouTube 等流媒体如何检测数据中心 IP 与 DNS 泄露，理性看待解锁宣传。">
   <link rel="stylesheet" href="../../css/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangt.blog/"},{"@type":"ListItem","position":2,"name":"机场推荐","item":"https://jichangt.blog/recommend/"},{"@type":"ListItem","position":3,"name":"流媒体平台对 VPN 节点与 IP 归属的识别逻辑","item":"https://jichangt.blog/recommend/streaming/"}]}</script>
 </head>
@@ -33,7 +33,7 @@
         <a class="nav-link" href="../../index.html">首页</a>
         <a class="nav-link active" href="../index.html">机场推荐</a>
         <a class="nav-link" href="../../ranking/overall/index.html">机场排行</a>
-        <a class="nav-link" href="../../review/mullvad-vpn/index.html">机场评测</a>
+        <a class="nav-link" href="../../review/breezenet/index.html">机场评测</a>
         <a class="nav-link" href="../../compare/index.html">机场对比</a>
         <a class="nav-link" href="../../guides/index.html">使用教程</a>
         <a class="nav-link" href="../../blog/index.html">博客文章</a>
@@ -51,125 +51,213 @@
     <section class="page-head">
       <div class="container">
         <h1>流媒体平台对 VPN 节点与 IP 归属的识别逻辑</h1>
-        <p class="section-subtitle">了解主流流媒体如何检测数据中心 IP 与 DNS 泄露，区分官方流媒体声明与真实未核实状态。</p>
+        <p class="section-subtitle">了解 Netflix、YouTube 等流媒体如何检测数据中心 IP 与 DNS 泄露，理性看待解锁宣传。</p>
         <div class="page-meta">
           <span>栏目：专题推荐</span>
-          <span>最后核验：2026-12-01</span>
-          <span>数据说明：仅采信官方公开参数</span>
+          <span>最后核对：2026-12-01</span>
+          <span>数据说明：价格与流量提取自参考站公开条目，实测指标标注「尚未核实」</span>
         </div>
       </div>
     </section>
     <div class="container article-layout">
       <div class="article-body">
         <h2>核心选型逻辑</h2>
-        <p>流媒体平台通常通过 ASN 归属库、IP 并发特征与 DNS 解析一致性来判断用户是否处于代理环境。隐私极客向品牌（如 Mullvad、IVPN）通常明确不以流媒体解锁为目标，而面向大众的商业 VPN（如 Proton VPN Plus、Surfshark、NordVPN）则在官网功能页中标注了流媒体支持。</p>
+        <p>参考资料中部分机场标注了港/日/新/台地区流媒体或 4K 播放适用场景，但版权流媒体平台会持续更新 IP 黑名单库，任何第三方宣称的“永久全解锁”都应理性看待。</p>
         <h2>本场景重点核查要点</h2>
         <ul>
-          <li>区分“官方宣称支持”与“你所在网络当下实测可看 4K”——后者极易随版权风控波动，本站统一标注「尚未核实」。</li>
-          <li>若遇到片库未切换，优先排查浏览器 WebRTC 或本地 DNS 是否泄露（参考 DNS 泄露百科）。</li>
-          <li>对流媒体毫无需求、只重视隐私的用户，完全没必要为娱乐营销溢价买单。</li>
+          <li>看 4K 视频流量消耗极大（每小时约 7GB–10GB），若常看高画质流媒体，建议优先考虑月度流量 300GB+ 且单价低的方案（如飞猫云畅享月付 ¥16/350GB、微风进阶版 ¥18/500GB）。</li>
+          <li>遇到地区片库不匹配时，优先检查本地客户端 DNS 分流规则是否发生泄露。</li>
+          <li>真实解锁状态随时波动，本站将所有即时解锁结果标注为「尚未核实」。</li>
         </ul>
-        <h2>候选参考档案（官方公开资料）</h2>
+        <h2>匹配本场景的候选品牌</h2>
         <div class="grid grid-1" style="gap:1rem;margin:1rem 0">
           <article class="card">
     <div class="card-header">
       <div>
-        <h3 class="card-title"><a href="../../airport/proton-vpn/index.html">Proton VPN</a></h3>
-        <div style="font-size:0.84rem;color:var(--muted)">瑞士安全 VPN · 免费版可用 · Stealth 抗审查</div>
+        <h3 class="card-title"><a href="../../airport/breezenet/index.html">微风网络 Breezenet</a></h3>
+        <div style="font-size:0.84rem;color:var(--muted)">IEPL / IPLC 专线 · ¥8/月起 · 200GB 大流量</div>
       </div>
-      <span class="badge badge-official">官方公开资料已核验</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:flex-end">
+        <span class="badge badge-verified">优惠码：weifeng90</span>
+        <span class="badge badge-official">参考资料已核对</span>
+      </div>
     </div>
-    <p style="font-size:0.93rem;margin:0">由瑞士 Proton AG 运营的开源商业 VPN，提供不限流量的免费入门版本（覆盖 10 国自动分配），Plus 付费版解锁 140+ 国家、10 台设备与 Stealth 抗审查协议。</p>
+    <p style="font-size:0.93rem;margin:0">主打低门槛大流量的 IEPL/IPLC 专线机场节点服务，支持 VLESS 协议，入门月付 ¥8 起即包含 200GB 流量配额（优惠码 weifeng90）。</p>
     <ul class="spec-list">
-      <li><span class="spec-label">参考价格</span><span class="spec-value">免费版 $0 / Plus 月付 $9.99（长周期约 $2.99–$4.49/月）</span></li>
-      <li><span class="spec-label">套餐流量</span><span class="spec-value">官方不限月流量（Free 与 Plus 均无流量上限）</span></li>
-      <li><span class="spec-label">支持协议</span><span class="spec-value">WireGuard / OpenVPN (TCP/UDP) / Stealth（抗审查混淆）</span></li>
-      <li><span class="spec-label">设备限制</span><span class="spec-value">Plus 最多 10 台设备（免费版 1 台）</span></li>
-      <li><span class="spec-label">适合人群</span><span class="spec-value">希望先用正规免费档测试兼容性再决定是否付费的新手</span></li>
+      <li><span class="spec-label">起步价格</span><span class="spec-value">¥8 / 月起（进阶 ¥18 / 月）</span></li>
+      <li><span class="spec-label">套餐流量</span><span class="spec-value">200 GB/月起（进阶 500 GB/月）</span></li>
+      <li><span class="spec-label">每 GB 折算</span><span class="spec-value">约 ¥0.040 / GB（按入门月付 ¥8 ÷ 200GB 计）</span></li>
+      <li><span class="spec-label">线路 / 协议</span><span class="spec-value">IEPL / IPLC 专线 · VLESS / Clash / Sing-box 通用订阅</span></li>
+      <li><span class="spec-label">设备限制</span><span class="spec-value">4–6 台设备同时在线</span></li>
+      <li><span class="spec-label">适合人群</span><span class="spec-value">新手首次尝试月付机场节点、控制试错成本的用户</span></li>
     </ul>
     <div class="pros-cons">
       <div class="pros-box">
-        <strong>核验优点</strong>
-        <ul><li>拥有罕见的真·不限流量免费套餐，零成本验证客户端兼容性</li><li>提供开源客户端与独立安全审计，并专门研发了 Stealth 抗审查协议</li></ul>
+        <strong>主要优点</strong>
+        <ul><li>纯月付入门门槛低至 ¥8/月且含 200GB 流量，按 1x 折合每 GB 仅约 ¥0.040</li><li>不需要一次预付高额年费即可先月付试用</li></ul>
       </div>
       <div class="cons-box">
         <strong>注意事项</strong>
-        <ul><li>Plus 单月订阅 $9.99 门槛偏高，需通过长周期方案降低月均成本</li><li>免费版无法手动选择国家节点且仅限 1 台设备</li></ul>
+        <ul><li>入门版限制 4 台设备，多设备用户需升级进阶版</li><li>本站尚未在大陆三网环境下独立测速，晚高峰实际丢包率标注为尚未核实</li></ul>
       </div>
     </div>
     <div class="card-footer">
-      <span style="font-size:0.8rem;color:var(--muted)">核验日期：2026-12-01 · 测速：尚未核实</span>
-      <div style="display:flex;gap:0.5rem">
-        <a class="btn btn-outline btn-sm" href="../../airport/proton-vpn/index.html">品牌档案</a>
-        <a class="btn btn-primary btn-sm" href="../../review/proton-vpn/index.html">查看详情</a>
+      <span style="font-size:0.8rem;color:var(--muted)">核对日期：2026-12-01 · 实测：尚未核实</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
+        <a class="btn btn-outline btn-sm" href="../../review/breezenet/index.html">查看详情</a>
+        <a class="btn btn-primary btn-sm" href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
       </div>
     </div>
   </article>
           <article class="card">
     <div class="card-header">
       <div>
-        <h3 class="card-title"><a href="../../airport/surfshark/index.html">Surfshark</a></h3>
-        <div style="font-size:0.84rem;color:var(--muted)">多设备商业 VPN · 不限设备数 · 2 年付低月均</div>
+        <h3 class="card-title"><a href="../../airport/feimaoyun/index.html">飞猫云</a></h3>
+        <div style="font-size:0.84rem;color:var(--muted)">IEPL/IPLC / 优质中转 · 年付折算 ¥7/月起 · 月付 ¥16/350GB</div>
       </div>
-      <span class="badge badge-official">官方公开资料已核验</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:flex-end">
+        <span class="badge badge-verified">优惠码：flycat888</span>
+        <span class="badge badge-official">参考资料已核对</span>
+      </div>
     </div>
-    <p style="font-size:0.93rem;margin:0">主打不限同时连接设备数的商业 VPN 服务，覆盖 100 个国家 4,500+ RAM-only 服务器，提供 Starter、One 与 One+ 三档长期折扣套餐。</p>
+    <p style="font-size:0.93rem;margin:0">兼顾低预算与大流量的 IEPL/IPLC 与优质中转线路机场，特惠年付折算约 ¥7/月起（150GB/月），纯月付畅享版 ¥16/月含 350GB 流量（优惠码 flycat888）。</p>
     <ul class="spec-list">
-      <li><span class="spec-label">参考价格</span><span class="spec-value">2 年付折合约 $2.49/月起（月付 Starter 约 $16.45/月）</span></li>
-      <li><span class="spec-label">套餐流量</span><span class="spec-value">官方不限月流量（无 GB 上限）</span></li>
-      <li><span class="spec-label">支持协议</span><span class="spec-value">WireGuard / OpenVPN / IKEv2/IPsec</span></li>
-      <li><span class="spec-label">设备限制</span><span class="spec-value">官方不限同时连接设备数</span></li>
-      <li><span class="spec-label">适合人群</span><span class="spec-value">拥有超过 10 台设备需要同时联网的海外或跨境工作室用户</span></li>
+      <li><span class="spec-label">起步价格</span><span class="spec-value">年付折算 ¥7/月起 · 纯月付 ¥16/月（350GB）</span></li>
+      <li><span class="spec-label">套餐流量</span><span class="spec-value">150 GB/月起（月付畅享版 350 GB/月）</span></li>
+      <li><span class="spec-label">每 GB 折算</span><span class="spec-value">纯月付约 ¥0.046/GB（¥16÷350GB）；年付折算约 ¥0.047/GB</span></li>
+      <li><span class="spec-label">线路 / 协议</span><span class="spec-value">IEPL/IPLC / 优质中转 · 主流代理订阅协议（Clash / Sing-box）</span></li>
+      <li><span class="spec-label">设备限制</span><span class="spec-value">4–6 台设备同时在线</span></li>
+      <li><span class="spec-label">适合人群</span><span class="spec-value">预算敏感、需要 300GB+ 月付大流量的学生或影音用户</span></li>
     </ul>
     <div class="pros-cons">
       <div class="pros-box">
-        <strong>核验优点</strong>
-        <ul><li>不限同时在线设备数量，适合多台电脑、手机、平板及家庭共享</li><li>2 年期 Starter 首购折合月均约 $2.49，长周期单月分摊成本低</li></ul>
+        <strong>主要优点</strong>
+        <ul><li>纯月付 ¥16 给到 350GB 大流量（约 ¥0.046/GB），单月成本控制优秀</li><li>公开区分年付折算档与月付畅享档，选择弹性较高</li></ul>
       </div>
       <div class="cons-box">
         <strong>注意事项</strong>
-        <ul><li>单月按月购买价格高昂（约 $16.45/月），灵活性差</li><li>2 年期首购优惠到期后续费价格通常会明显上调</li></ul>
+        <ul><li>¥7/月属于年付折算价格，初次尝试不建议直接年付，建议先购 ¥16 月付版体验</li><li>实际跨网晚高峰带宽与专线比例尚未由本站独立实测</li></ul>
       </div>
     </div>
     <div class="card-footer">
-      <span style="font-size:0.8rem;color:var(--muted)">核验日期：2026-12-01 · 测速：尚未核实</span>
-      <div style="display:flex;gap:0.5rem">
-        <a class="btn btn-outline btn-sm" href="../../airport/surfshark/index.html">品牌档案</a>
-        <a class="btn btn-primary btn-sm" href="../../review/surfshark/index.html">查看详情</a>
+      <span style="font-size:0.8rem;color:var(--muted)">核对日期：2026-12-01 · 实测：尚未核实</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
+        <a class="btn btn-outline btn-sm" href="../../review/feimaoyun/index.html">查看详情</a>
+        <a class="btn btn-primary btn-sm" href="https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
       </div>
     </div>
   </article>
           <article class="card">
     <div class="card-header">
       <div>
-        <h3 class="card-title"><a href="../../airport/nordvpn/index.html">NordVPN</a></h3>
-        <div style="font-size:0.84rem;color:var(--muted)">老牌商业 VPN · NordLynx · 10 台设备</div>
+        <h3 class="card-title"><a href="../../airport/lingmao/index.html">灵猫</a></h3>
+        <div style="font-size:0.84rem;color:var(--muted)">IPLC 专线 · ¥25/月起 · 150GB IPLC</div>
       </div>
-      <span class="badge badge-official">官方公开资料已核验</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:flex-end">
+        
+        <span class="badge badge-official">参考资料已核对</span>
+      </div>
     </div>
-    <p style="font-size:0.93rem;margin:0">知名老牌商业 VPN，自研基于 WireGuard 的 NordLynx 协议并引入混淆协议 NordWhisper 与后量子加密支持，单个账号支持 10 台设备。</p>
+    <p style="font-size:0.93rem;margin:0">面向白领办公与追剧人群的 IPLC 专线节点服务，入门月付 ¥25 含 150GB，旗舰月付 ¥48 含 350GB 流量。</p>
     <ul class="spec-list">
-      <li><span class="spec-label">参考价格</span><span class="spec-value">2 年付 Basic 约 $2.88–$3.49/月（月付约 $12.99–$14.99/月）</span></li>
-      <li><span class="spec-label">套餐流量</span><span class="spec-value">官方不限月流量（无 GB 上限）</span></li>
-      <li><span class="spec-label">支持协议</span><span class="spec-value">NordLynx (WireGuard) / OpenVPN (UDP/TCP) / NordWhisper（混淆协议）</span></li>
-      <li><span class="spec-label">设备限制</span><span class="spec-value">最多 10 台设备同时在线（Meshnet 免费支持最多 60 台关联设备）</span></li>
-      <li><span class="spec-label">适合人群</span><span class="spec-value">海外办公、跨国出差或已具备稳定基础网络的长期用户</span></li>
+      <li><span class="spec-label">起步价格</span><span class="spec-value">¥25 / 月起（旗舰 ¥48 / 月）</span></li>
+      <li><span class="spec-label">套餐流量</span><span class="spec-value">150 GB/月起（旗舰 350 GB/月）</span></li>
+      <li><span class="spec-label">每 GB 折算</span><span class="spec-value">约 ¥0.167 / GB（¥25 ÷ 150GB）</span></li>
+      <li><span class="spec-label">线路 / 协议</span><span class="spec-value">IPLC 专线 · 主流代理订阅协议（Clash / Shadowrocket）</span></li>
+      <li><span class="spec-label">设备限制</span><span class="spec-value">4–6 台设备同时在线</span></li>
+      <li><span class="spec-label">适合人群</span><span class="spec-value">月度流量在 150GB 左右、看重中等价位专线定位的上班族</span></li>
     </ul>
     <div class="pros-cons">
       <div class="pros-box">
-        <strong>核验优点</strong>
-        <ul><li>NordLynx 基于 WireGuard 架构并解决双 NAT 隐私问题，协议成熟度高</li><li>提供 NordWhisper 与专门混淆服务器配置应对深度包检测</li></ul>
+        <strong>主要优点</strong>
+        <ul><li>150GB 起步配额比较贴合日常办公与追剧的月度用量</li><li>两档均为纯月付方案，无需强绑长周期</li></ul>
       </div>
       <div class="cons-box">
         <strong>注意事项</strong>
-        <ul><li>套餐层级繁多（Basic/Plus/Complete/Prime），新手容易误选高价捆绑包</li><li>月付门槛高，且首期 2 年优惠到期后续费成本显著提升</li></ul>
+        <ul><li>暂无官方公开优惠码信息，入门月付 ¥25 属于中端价位</li><li>实际跨网晚高峰速度与流媒体解锁表现尚未核实</li></ul>
       </div>
     </div>
     <div class="card-footer">
-      <span style="font-size:0.8rem;color:var(--muted)">核验日期：2026-12-01 · 测速：尚未核实</span>
-      <div style="display:flex;gap:0.5rem">
-        <a class="btn btn-outline btn-sm" href="../../airport/nordvpn/index.html">品牌档案</a>
-        <a class="btn btn-primary btn-sm" href="../../review/nordvpn/index.html">查看详情</a>
+      <span style="font-size:0.8rem;color:var(--muted)">核对日期：2026-12-01 · 实测：尚未核实</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
+        <a class="btn btn-outline btn-sm" href="../../review/lingmao/index.html">查看详情</a>
+        <a class="btn btn-primary btn-sm" href="https://vip02.civetaff.com/#/?code=SXY8qyrG" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
+      </div>
+    </div>
+  </article>
+          <article class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title"><a href="../../airport/flashleap/index.html">闪跃 FlashLeap</a></h3>
+        <div style="font-size:0.84rem;color:var(--muted)">IPLC 纯专线 · ¥24/月起 · 150GB 纯专线</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:flex-end">
+        <span class="badge badge-verified">优惠码：shanyue</span>
+        <span class="badge badge-official">参考资料已核对</span>
+      </div>
+    </div>
+    <p style="font-size:0.93rem;margin:0">主打低延迟 IPLC 纯专线骨干的机场节点品牌，入门月付 ¥24 含 150GB，进阶版 ¥46 含 360GB，支持优惠码 shanyue。</p>
+    <ul class="spec-list">
+      <li><span class="spec-label">起步价格</span><span class="spec-value">¥24 / 月起（进阶 ¥46 / 月）</span></li>
+      <li><span class="spec-label">套餐流量</span><span class="spec-value">150 GB/月起（进阶 360 GB/月）</span></li>
+      <li><span class="spec-label">每 GB 折算</span><span class="spec-value">¥0.160 / GB（¥24 ÷ 150GB）</span></li>
+      <li><span class="spec-label">线路 / 协议</span><span class="spec-value">IPLC 纯专线 · 主流代理订阅协议（Clash / Sing-box）</span></li>
+      <li><span class="spec-label">设备限制</span><span class="spec-value">4–6 台设备同时在线</span></li>
+      <li><span class="spec-label">适合人群</span><span class="spec-value">对低延迟交互与晚高峰稳定性有一定要求的中重度用户</span></li>
+    </ul>
+    <div class="pros-cons">
+      <div class="pros-box">
+        <strong>主要优点</strong>
+        <ul><li>定位纯专线架构，150GB / 360GB 两档流量比例合理</li><li>提供专属优惠码 shanyue，支持按月灵活订阅</li></ul>
+      </div>
+      <div class="cons-box">
+        <strong>注意事项</strong>
+        <ul><li>入门价格 ¥24/月高于平价中转机场</li><li>游戏外服实时抖动与晚高峰丢包未由本站独立采样（尚未核实）</li></ul>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span style="font-size:0.8rem;color:var(--muted)">核对日期：2026-12-01 · 实测：尚未核实</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
+        <a class="btn btn-outline btn-sm" href="../../review/flashleap/index.html">查看详情</a>
+        <a class="btn btn-primary btn-sm" href="https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
+      </div>
+    </div>
+  </article>
+          <article class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title"><a href="../../airport/laddercloud/index.html">梯子云 LadderCloud</a></h3>
+        <div style="font-size:0.84rem;color:var(--muted)">优化中转 / 专线 · ¥25/月起 · 125–500GB</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:flex-end">
+        
+        <span class="badge badge-official">参考资料已核对</span>
+      </div>
+    </div>
+    <p style="font-size:0.93rem;margin:0">主打优化中转与专线结合的大流量机场服务，月付 ¥25 起步含 125GB，海量专线版 ¥48 含 350GB（最高可选 500GB 方案）。</p>
+    <ul class="spec-list">
+      <li><span class="spec-label">起步价格</span><span class="spec-value">¥25 / 月起（海量版 ¥48 / 月）</span></li>
+      <li><span class="spec-label">套餐流量</span><span class="spec-value">125 GB/月起（最高可达 500 GB）</span></li>
+      <li><span class="spec-label">每 GB 折算</span><span class="spec-value">¥0.200 / GB（¥25 ÷ 125GB）</span></li>
+      <li><span class="spec-label">线路 / 协议</span><span class="spec-value">优化中转 / 专线 · 主流代理订阅协议（Clash / Sing-box）</span></li>
+      <li><span class="spec-label">设备限制</span><span class="spec-value">4–6 台设备同时在线</span></li>
+      <li><span class="spec-label">适合人群</span><span class="spec-value">需要大流量传输与多设备分享的中重度影音用户</span></li>
+    </ul>
+    <div class="pros-cons">
+      <div class="pros-box">
+        <strong>主要优点</strong>
+        <ul><li>高配弹性流量档最高可达 500GB，适合高音视频消耗人群</li><li>纯月付起步，档位梯度清晰</li></ul>
+      </div>
+      <div class="cons-box">
+        <strong>注意事项</strong>
+        <ul><li>入门档每 GB 成本 ¥0.200/GB，性价比低于 ¥8–¥16 价位梯队</li><li>中转与专线的具体节点分配比例尚未核实</li></ul>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span style="font-size:0.8rem;color:var(--muted)">核对日期：2026-12-01 · 实测：尚未核实</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
+        <a class="btn btn-outline btn-sm" href="../../review/laddercloud/index.html">查看详情</a>
+        <a class="btn btn-primary btn-sm" href="https://varnexa.ladderaff.com/#/?code=eC6eLAbq" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
       </div>
     </div>
   </article>
@@ -183,10 +271,10 @@
         <div class="sidebar-box">
           <h3>其他需求专题</h3>
           <ul class="sidebar-links">
-            <li><a href="../budget/index.html">低预算 VPN 与平价梯子选型方案</a></li>
-            <li><a href="../premium/index.html">高端稳定服务与远程办公选型标准</a></li>
+            <li><a href="../budget/index.html">低预算机场与平价梯子选型方案</a></li>
+            <li><a href="../premium/index.html">高端专线机场与远程办公选型标准</a></li>
             <li><a href="../beginner/index.html">新手梯子推荐与首次选型避坑指南</a></li>
-            <li><a href="../stable/index.html">高稳定性 VPN 与多协议容灾选型指南</a></li>
+            <li><a href="../stable/index.html">高稳定性机场与多协议容灾选型指南</a></li>
             <li><a href="../ai/index.html">AI 工具访问对 VPN 节点与 IP 纯净度的要求</a></li>
           </ul>
         </div>
@@ -249,7 +337,7 @@
   <div class="search-modal" id="site-search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
     <div class="search-dialog">
       <div class="search-head">
-        <input id="site-search-input" type="search" placeholder="搜索关键词：性价比机场、Mullvad、WireGuard、iOS 教程..." aria-label="输入搜索词">
+        <input id="site-search-input" type="search" placeholder="搜索关键词：性价比机场、微风网络、飞猫云、iOS 教程..." aria-label="输入搜索词">
         <button type="button" class="btn btn-outline btn-sm" data-close-search>关闭</button>
       </div>
       <div class="search-results" id="site-search-results"></div>

@@ -31,8 +31,8 @@ export function runContentValidation() {
   const dbPath = path.join(ROOT, "data", "airports.json");
   const db = JSON.parse(fs.readFileSync(dbPath, "utf8"));
 
-  if (!Array.isArray(db.airports) || db.airports.length < 5) {
-    errors.push("data/airports.json 品牌档案数量不足 5 个");
+  if (!Array.isArray(db.airports) || db.airports.length < 14) {
+    errors.push("data/airports.json 品牌档案数量不足 14 个");
   }
 
   for (const a of db.airports) {

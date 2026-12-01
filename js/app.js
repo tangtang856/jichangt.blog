@@ -48,7 +48,7 @@
 
     if (matched.length === 0) {
       searchResults.innerHTML =
-        '<div class="empty-state" style="padding:1.25rem">未找到匹配的页面，请尝试搜索“性价比”“Mullvad”“教程”或“WireGuard”。</div>';
+        '<div class="empty-state" style="padding:1.25rem">未找到匹配的页面，请尝试搜索“性价比”“微风网络”“飞猫云”“教程”或“VLESS”。</div>';
       return;
     }
 
@@ -144,7 +144,7 @@
   var compareRoot = document.getElementById("compare-app");
   if (compareRoot && window.SITE_DATA && window.SITE_DATA.airports) {
     var airports = window.SITE_DATA.airports;
-    var selectedIds = ["mullvad-vpn", "proton-vpn", "surfshark"];
+    var selectedIds = ["breezenet", "feimaoyun", "yinxingren"];
     var selectEl = document.getElementById("compare-select");
     var addBtn = document.getElementById("compare-add-btn");
     var chipsEl = document.getElementById("compare-chips");
@@ -204,20 +204,24 @@
         {
           label: "资料状态",
           get: function (a) {
-            return a.testStatus === "official-data" ? "官方公开资料已核验（未做大陆实测）" : "尚未核实";
+            return a.testStatus === "official-data" ? "参考价格/流量已核对（测速尚未核实）" : "尚未核实";
           }
         },
         {
-          label: "官方参考价格",
-          get: function (a) { return a.billingCycleLabel; }
+          label: "套餐价格",
+          get: function (a) { return a.billingCycleLabel + (a.coupon ? "（优惠码：" + a.coupon + "）" : ""); }
         },
         {
-          label: "套餐流量上限",
+          label: "套餐流量",
           get: function (a) { return a.trafficLabel; }
         },
         {
-          label: "每 GB 成本核算",
-          get: function (a) { return "商业不限流量模型（无按 GB 计费档，请参考月均 ÷ 设备数）"; }
+          label: "每 GB 成本",
+          get: function (a) { return a.perGbLabel; }
+        },
+        {
+          label: "线路类型",
+          get: function (a) { return a.lineType || a.category; }
         },
         {
           label: "节点地区",
@@ -250,14 +254,16 @@
           raw: true
         },
         {
-          label: "资料与评测入口",
+          label: "详情与官网直达",
           get: function (a) {
             return (
               '<a href="' +
               escapeHtml(prefix + "airport/" + a.slug + "/index.html") +
-              '">品牌档案</a> · <a href="' +
+              '">档案</a> · <a href="' +
               escapeHtml(prefix + "review/" + a.slug + "/index.html") +
-              '">深度评测</a>'
+              '">评测</a> · <a href="' +
+              escapeHtml(a.affiliateUrl || a.officialUrl) +
+              '" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>'
             );
           },
           raw: true

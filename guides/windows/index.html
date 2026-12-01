@@ -34,7 +34,7 @@
         <a class="nav-link" href="../../index.html">首页</a>
         <a class="nav-link" href="../../recommend/index.html">机场推荐</a>
         <a class="nav-link" href="../../ranking/overall/index.html">机场排行</a>
-        <a class="nav-link" href="../../review/mullvad-vpn/index.html">机场评测</a>
+        <a class="nav-link" href="../../review/breezenet/index.html">机场评测</a>
         <a class="nav-link" href="../../compare/index.html">机场对比</a>
         <a class="nav-link active" href="../index.html">使用教程</a>
         <a class="nav-link" href="../../blog/index.html">博客文章</a>
@@ -65,7 +65,7 @@
           <div class="callout-title">核心要点速览</div>
           <p style="margin:0">Windows 桌面端的核心差异在于「官方专属 VPN 客户端」与「第三方多协议内核客户端（如 Clash Verge Rev / v2rayN）」。理解系统代理与虚拟网卡 TUN 模式的边界，能解决 90% 的终端、游戏或桌面应用不走代理问题。</p>
         </div>
-        <h2>一、区分两类客户端：官方客户端 vs 通用代理客户端</h2><p>如果你选用的是 Mullvad、Proton VPN、Surfshark 或 NordVPN 等商业 VPN，直接从官网下载安装 Windows 安装包（.exe/.msi）即可，它们默认通过虚拟网卡接管系统全部加密流量。如果你使用的是提供 Shadowsocks/VLESS/Trojan 订阅链接的代理机场，则需要通过开源客户端（如 Clash Verge Rev、v2rayN）导入订阅链接。</p>
+        <h2>一、区分两类客户端：通用代理客户端 vs 自研客户端</h2><p>绝大多数机场节点（如微风网络、飞猫云、隐形人、闪跃、全球云等）都提供标准订阅链接，在 Windows 上推荐下载开源通用客户端 Clash Verge Rev 或 v2rayN 导入订阅即可使用；部分提供自研集成客户端的服务（如浪网 WaveNet）可直接登录软件使用，但闭源软件建议谨慎核查来源。</p>
         <h2>二、系统代理与 TUN 模式的正确切换时机</h2><p>浏览网页时，开启「系统代理（System Proxy）」即可让 Chrome、Edge 读取本地代理端口（常见为 7890 或 10808）；但命令行工具（git、npm、curl）、Docker、以及部分 UWP 应用并不遵循系统代理设置。此时应开启管理员权限下的「TUN 模式（虚拟网卡）」，将三层网络流量统一路由。</p>
         <h2>三、Windows 常见连接故障排查 4 步法</h2><ul><li>核对本地系统时间：TLS/Trojan/VLESS 协议通常要求设备时间与标准 UTC 误差不超过 60 秒，建议开启 Windows 自动同步时间。</li><li>检查安全软件与多重代理冲突：同时开启两个 VPN 客户端、或浏览器残留旧的代理扩展（如 SwitchyOmega 冲突规则）会导致网页全部无法打开。</li><li>排查 DNS 污染与泄露：在规则分流中确保境外域名使用 DoH/远程 DNS 解析，避免本地运营商返回错误 IP。</li><li>验证出口连通性：确认不是订阅过期或节点端口在当地运营商网络被临时阻断。</li></ul>
         <h2>相关基础知识与选型建议</h2>
@@ -139,7 +139,7 @@
   <div class="search-modal" id="site-search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
     <div class="search-dialog">
       <div class="search-head">
-        <input id="site-search-input" type="search" placeholder="搜索关键词：性价比机场、Mullvad、WireGuard、iOS 教程..." aria-label="输入搜索词">
+        <input id="site-search-input" type="search" placeholder="搜索关键词：性价比机场、微风网络、飞猫云、iOS 教程..." aria-label="输入搜索词">
         <button type="button" class="btn btn-outline btn-sm" data-close-search>关闭</button>
       </div>
       <div class="search-results" id="site-search-results"></div>

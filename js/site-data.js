@@ -2,464 +2,1170 @@ window.SITE_DATA = {
   "lastUpdated": "2026-12-01",
   "airports": [
     {
-      "id": "mullvad-vpn",
-      "name": "Mullvad VPN",
-      "slug": "mullvad-vpn",
-      "category": "商业隐私 VPN",
-      "shortTag": "固定月费 · 极简隐私",
-      "description": "瑞典隐私导向商业 VPN 服务，采用 €5/月固定费率制度，不设长期锁定折扣，支持无邮箱随机账号编号注册与现金/加密货币匿名支付。",
-      "officialUrl": "https://mullvad.net/pricing",
-      "startingPrice": 5,
-      "currency": "EUR",
-      "billingCycleLabel": "€5 / 月（固定单价）",
-      "trafficLabel": "官方不限月流量（无 GB 上限）",
+      "id": "breezenet",
+      "name": "微风网络 Breezenet",
+      "slug": "breezenet",
+      "category": "IEPL/IPLC 专线机场",
+      "shortTag": "¥8/月起 · 200GB 大流量",
+      "description": "主打低门槛大流量的 IEPL/IPLC 专线机场节点服务，支持 VLESS 协议，入门月付 ¥8 起即包含 200GB 流量配额（优惠码 weifeng90）。",
+      "officialUrl": "https://edp01.breezenetaff.com/#/?code=h4GlIXwC",
+      "affiliateUrl": "https://edp01.breezenetaff.com/#/?code=h4GlIXwC",
+      "coupon": "weifeng90",
+      "startingPrice": 8,
+      "currency": "CNY",
+      "billingCycleLabel": "¥8 / 月起（进阶 ¥18 / 月）",
+      "trafficLabel": "200 GB/月起（进阶 500 GB/月）",
+      "monthlyPriceForPerGb": 8,
+      "monthlyTrafficGbForPerGb": 200,
+      "perGbLabel": "约 ¥0.040 / GB（按入门月付 ¥8 ÷ 200GB 计）",
+      "lineType": "IEPL / IPLC 专线",
       "plans": [
         {
-          "name": "标准月付（统一费率）",
+          "name": "微风入门版",
           "cycle": "monthly",
-          "price": 5,
-          "currency": "EUR",
-          "trafficGB": null,
-          "trafficNote": "不限流量（受公平使用规范约束）",
-          "multiplierNote": "无倍率机制（1:1 全节点通用）",
-          "notes": "使用比特币、比特币现金或门罗币支付可享 10% 折扣；支持 14 天退款保障（现金支付除外）"
+          "price": 8,
+          "currency": "CNY",
+          "trafficGB": 200,
+          "trafficNote": "200 GB/月，500 Mbps 端口，4 台设备",
+          "multiplierNote": "按 1x 基准折算（具体节点倍率以官网面板实时显示为准）",
+          "notes": "¥8/月起，专属优惠码 weifeng90"
+        },
+        {
+          "name": "微风进阶版",
+          "cycle": "monthly",
+          "price": 18,
+          "currency": "CNY",
+          "trafficGB": 500,
+          "trafficNote": "500 GB/月，1000 Mbps 端口，6 台设备",
+          "multiplierNote": "按 1x 基准折算（具体节点倍率以官网面板实时显示为准）",
+          "notes": "IEPL/IPLC 线路，适合较高流量月付需求"
         }
       ],
       "protocols": [
-        "WireGuard",
-        "OpenVPN",
-        "DAITA（抗流量分析）",
-        "Bridge 模式"
+        "VLESS",
+        "Clash / Sing-box 通用订阅"
       ],
       "regions": [
-        "官方服务器列表覆盖欧美及亚太多个国家/城市（具体实时在线节点见官网 servers 页面）"
+        "香港、日本、新加坡、台湾、美国及欧洲等常见区域（以官方订阅列表为准）"
       ],
-      "regionCountLabel": "多国节点（实时状态见官网）",
-      "deviceLimit": "最多 5 台设备同时在线",
-      "deviceCount": 5,
+      "regionCountLabel": "港/日/新/台/美/欧等常规区域",
+      "deviceLimit": "4–6 台设备同时在线",
+      "deviceCount": 4,
       "aiSupport": [
-        "尚未核实（未实测各地区节点对 ChatGPT/Claude 风控拦截率）"
+        "参考资料提及日/美区节点，本站未独立实测风控率（尚未核实）"
       ],
       "streamingSupport": [
-        "尚未核实（Mullvad 官方不以流媒体解锁作为核心卖点）"
+        "参考资料提及主流流媒体解锁，本站未独立实测（尚未核实）"
       ],
       "advantages": [
-        "定价极度透明：月付即 €5，无需捆绑 2 年预付即可获得最低单价",
-        "极简匿名注册：无需邮箱或手机号，系统生成随机数字账号即可使用",
-        "全 RAM-only 无盘服务器架构，支持 WireGuard 与现金/XMR 支付"
+        "纯月付入门门槛低至 ¥8/月且含 200GB 流量，按 1x 折合每 GB 仅约 ¥0.040",
+        "不需要一次预付高额年费即可先月付试用",
+        "支持 VLESS 现代协议，适配 Clash Verge Rev、Shadowrocket 等主流客户端"
       ],
       "disadvantages": [
-        "国内直连或复杂防火墙环境下的实时连通率尚未核实",
-        "同时在线设备限制为 5 台，多设备家庭用户略显紧凑",
-        "不主打流媒体区域库解锁，客服无实时在线聊天窗口"
+        "入门版限制 4 台设备，多设备用户需升级进阶版",
+        "本站尚未在大陆三网环境下独立测速，晚高峰实际丢包率标注为尚未核实",
+        "部分特殊节点是否临时调整倍率需以下单时官网控制台为准"
       ],
       "suitableFor": [
-        "重视隐私合规、讨厌复杂续费套路的月付用户",
-        "只需要 1–5 台设备短期或按月灵活使用的开发者",
-        "不依赖第三方流媒体解锁、注重开源客户端审计的人群"
+        "新手首次尝试月付机场节点、控制试错成本的用户",
+        "追求低每 GB 单价与较大月度流量配额的日常使用者"
       ],
       "sources": [
-        "https://mullvad.net/pricing",
-        "https://mullvad.net/en/servers",
-        "https://mullvad.net/en/help/about-our-servers"
+        "https://jiediantuijian.shop/airport/breezenet/",
+        "https://edp01.breezenetaff.com/#/?code=h4GlIXwC"
       ],
       "lastVerified": "2026-12-01",
       "testStatus": "official-data",
       "unverifiedFields": [
-        "中国大陆三网实时延迟与丢包率",
-        "当前时段 Netflix / ChatGPT 具体节点通过率"
+        "大陆三网晚高峰实时延迟与实际跑速",
+        "各节点当前真实倍率与 AI/流媒体实时解锁率"
       ],
       "scores": {
-        "transparency": 96,
-        "privacy": 98,
-        "flexibility": 95,
-        "protocolModernity": 92
+        "transparency": 88,
+        "privacy": 78,
+        "flexibility": 96,
+        "protocolModernity": 90
       }
     },
     {
-      "id": "proton-vpn",
-      "name": "Proton VPN",
-      "slug": "proton-vpn",
-      "category": "瑞士安全 VPN",
-      "shortTag": "免费版可用 · Stealth 抗审查",
-      "description": "由瑞士 Proton AG 运营的开源商业 VPN，提供不限流量的免费入门版本（覆盖 10 国自动分配），Plus 付费版解锁 140+ 国家、10 台设备与 Stealth 抗审查协议。",
-      "officialUrl": "https://protonvpn.com/pricing",
-      "startingPrice": 0,
-      "currency": "USD",
-      "billingCycleLabel": "免费版 $0 / Plus 月付 $9.99（长周期约 $2.99–$4.49/月）",
-      "trafficLabel": "官方不限月流量（Free 与 Plus 均无流量上限）",
+      "id": "muguang",
+      "name": "暮光网络",
+      "slug": "muguang",
+      "category": "专线机场节点",
+      "shortTag": "¥20/月起 · 120GB 专线",
+      "description": "定位均衡型专线机场服务，提供 120GB/月（¥20）与 300GB/月（¥38）两档纯月付方案，支持 VLESS 协议。",
+      "officialUrl": "https://varnexa.twilightaff.com/#/?code=8EtJCnBT",
+      "affiliateUrl": "https://varnexa.twilightaff.com/#/?code=8EtJCnBT",
+      "coupon": "",
+      "startingPrice": 20,
+      "currency": "CNY",
+      "billingCycleLabel": "¥20 / 月起（进阶 ¥38 / 月）",
+      "trafficLabel": "120 GB/月起（进阶 300 GB/月）",
+      "monthlyPriceForPerGb": 20,
+      "monthlyTrafficGbForPerGb": 120,
+      "perGbLabel": "约 ¥0.167 / GB（¥20 ÷ 120GB）",
+      "lineType": "专线节点",
       "plans": [
         {
-          "name": "Proton VPN Free（免费版）",
-          "cycle": "free",
-          "price": 0,
-          "currency": "USD",
-          "trafficGB": null,
-          "trafficNote": "不限流量，1 台设备，自动分配 10 个国家节点（不可手动切换国家）",
-          "multiplierNote": "无倍率机制",
-          "notes": "适合轻量体验客户端功能；不含流媒体解锁与 P2P 支持"
-        },
-        {
-          "name": "Proton VPN Plus（月付）",
+          "name": "专线基础月付",
           "cycle": "monthly",
-          "price": 9.99,
-          "currency": "USD",
-          "trafficGB": null,
-          "trafficNote": "不限流量，最多 10 台设备，140+ 国家手动选服",
-          "multiplierNote": "无倍率机制",
-          "notes": "支持 30 天退款保障，含 Stealth 协议、NetShield 与 Secure Core"
+          "price": 20,
+          "currency": "CNY",
+          "trafficGB": 120,
+          "trafficNote": "120 GB/月，500 Mbps 端口，4 台设备",
+          "multiplierNote": "按 1x 基准折算（具体节点倍率以官网为准）",
+          "notes": "¥20/月起，120GB/月专线节点"
         },
         {
-          "name": "Proton VPN Plus（年付/多年付折算）",
-          "cycle": "annual-multi",
-          "price": 4.49,
-          "currency": "USD",
-          "trafficGB": null,
-          "trafficNote": "按官方促销周期折合约 $2.99–$4.49/月（需一次性预付周期费用）",
-          "multiplierNote": "无倍率机制",
-          "notes": "具体促销折扣随官方活动浮动，续费价格请以结算页为准"
+          "name": "海量进阶月付",
+          "cycle": "monthly",
+          "price": 38,
+          "currency": "CNY",
+          "trafficGB": 300,
+          "trafficNote": "300 GB/月，800 Mbps 端口，6 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "满足较高流量与多设备并发需求"
         }
       ],
       "protocols": [
-        "WireGuard",
-        "OpenVPN (TCP/UDP)",
-        "Stealth（抗审查混淆）",
-        "IKEv2",
-        "Smart Protocol"
+        "VLESS",
+        "Clash / Sing-box 通用订阅"
       ],
       "regions": [
-        "Plus 版官方覆盖 140+ 国家与地区；免费版覆盖美、荷、日、新、瑞士等 10 国"
+        "香港、日本、新加坡、台湾、美国、欧洲等常见区域"
       ],
-      "regionCountLabel": "Plus 140+ 国家 / 免费版 10 国",
-      "deviceLimit": "Plus 最多 10 台设备（免费版 1 台）",
-      "deviceCount": 10,
+      "regionCountLabel": "港/日/新/台/美/欧等常规区域",
+      "deviceLimit": "4–6 台设备同时在线",
+      "deviceCount": 4,
       "aiSupport": [
-        "尚未核实（未实测各地区节点对 AI 工具的风控表现）"
+        "尚未核实（未由本站实测风控表现）"
       ],
       "streamingSupport": [
-        "官方标注 Plus 支持主流流媒体（实际大陆访问表现尚未核实）"
+        "尚未核实（未由本站实测）"
       ],
       "advantages": [
-        "拥有罕见的真·不限流量免费套餐，零成本验证客户端兼容性",
-        "提供开源客户端与独立安全审计，并专门研发了 Stealth 抗审查协议",
-        "Plus 版覆盖 140+ 国家且支持最多 10 台设备同时在线"
+        "纯月付结构清晰，¥20/120GB 与 ¥38/300GB 阶梯分明",
+        "支持 VLESS 现代传输协议，客户端兼容性较好",
+        "入门与进阶均支持 4–6 台设备"
       ],
       "disadvantages": [
-        "Plus 单月订阅 $9.99 门槛偏高，需通过长周期方案降低月均成本",
-        "免费版无法手动选择国家节点且仅限 1 台设备",
-        "中国大陆复杂网络环境下 Stealth 协议实测稳定性尚未核实"
+        "入门档每 GB 成本（¥0.167/GB）高于超低价入门梯队",
+        "大陆三网实时测速及晚高峰丢包未由本站独立实测（尚未核实）"
       ],
       "suitableFor": [
-        "希望先用正规免费档测试兼容性再决定是否付费的新手",
-        "需要大范围国家覆盖（140+ 国家）与瑞士司法管辖背景的用户",
-        "需要 WireGuard 与抗审查协议自动切换的跨平台使用者"
+        "每月流量在 100GB–300GB 区间、偏好纯月付结算的用户",
+        "需要基础 4K 视频浏览与日常海外办公的人群"
       ],
       "sources": [
-        "https://protonvpn.com/pricing",
-        "https://protonvpn.com/features"
+        "https://jiediantuijian.shop/airport/muguang/",
+        "https://varnexa.twilightaff.com/#/?code=8EtJCnBT"
       ],
       "lastVerified": "2026-12-01",
       "testStatus": "official-data",
       "unverifiedFields": [
-        "中国大陆三网直连/Stealth 成功率实测",
-        "特定冷门流媒体地区库实测"
+        "大陆实网晚高峰测速与实际解锁表现"
       ],
       "scores": {
-        "transparency": 92,
-        "privacy": 95,
+        "transparency": 84,
+        "privacy": 78,
         "flexibility": 88,
-        "protocolModernity": 95
+        "protocolModernity": 89
       }
     },
     {
-      "id": "surfshark",
-      "name": "Surfshark",
-      "slug": "surfshark",
-      "category": "多设备商业 VPN",
-      "shortTag": "不限设备数 · 2 年付低月均",
-      "description": "主打不限同时连接设备数的商业 VPN 服务，覆盖 100 个国家 4,500+ RAM-only 服务器，提供 Starter、One 与 One+ 三档长期折扣套餐。",
-      "officialUrl": "https://surfshark.com/",
-      "startingPrice": 2.49,
-      "currency": "USD",
-      "billingCycleLabel": "2 年付折合约 $2.49/月起（月付 Starter 约 $16.45/月）",
-      "trafficLabel": "官方不限月流量（无 GB 上限）",
+      "id": "feimaoyun",
+      "name": "飞猫云",
+      "slug": "feimaoyun",
+      "category": "IEPL/IPLC 混合中转机场",
+      "shortTag": "年付折算 ¥7/月起 · 月付 ¥16/350GB",
+      "description": "兼顾低预算与大流量的 IEPL/IPLC 与优质中转线路机场，特惠年付折算约 ¥7/月起（150GB/月），纯月付畅享版 ¥16/月含 350GB 流量（优惠码 flycat888）。",
+      "officialUrl": "https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx",
+      "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx",
+      "coupon": "flycat888",
+      "startingPrice": 7,
+      "currency": "CNY",
+      "billingCycleLabel": "年付折算 ¥7/月起 · 纯月付 ¥16/月（350GB）",
+      "trafficLabel": "150 GB/月起（月付畅享版 350 GB/月）",
+      "monthlyPriceForPerGb": 16,
+      "monthlyTrafficGbForPerGb": 350,
+      "perGbLabel": "纯月付约 ¥0.046/GB（¥16÷350GB）；年付折算约 ¥0.047/GB",
+      "lineType": "IEPL/IPLC / 优质中转",
       "plans": [
         {
-          "name": "Surfshark Starter（月付）",
-          "cycle": "monthly",
-          "price": 16.45,
-          "currency": "USD",
-          "trafficGB": null,
-          "trafficNote": "不限流量，不限同时在线设备数量",
-          "multiplierNote": "无倍率机制",
-          "notes": "单月价格较高，仅适合极短期应急"
-        },
-        {
-          "name": "Surfshark Starter（1 年付折算）",
+          "name": "特惠年付折算",
           "cycle": "annual",
-          "price": 3.39,
-          "currency": "USD",
-          "trafficGB": null,
-          "trafficNote": "不限流量，不限设备（预付 1 年）",
-          "multiplierNote": "无倍率机制",
-          "notes": "含基础 VPN 与广告拦截"
+          "price": 7,
+          "currency": "CNY",
+          "trafficGB": 150,
+          "trafficNote": "150 GB/月，400 Mbps 端口，4 台设备（注：此为年付折算月均价）",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "需按年周期结算折算约 ¥7/月，优惠码 flycat888"
         },
         {
-          "name": "Surfshark Starter（2 年付折算）",
-          "cycle": "biennial",
-          "price": 2.49,
-          "currency": "USD",
-          "trafficGB": null,
-          "trafficNote": "不限流量，不限设备（预付 2 年，常附赠额外月份）",
-          "multiplierNote": "无倍率机制",
-          "notes": "首期促销价，续费将按官网届时标准费率执行"
+          "name": "畅享月付版",
+          "cycle": "monthly",
+          "price": 16,
+          "currency": "CNY",
+          "trafficGB": 350,
+          "trafficNote": "350 GB/月，800 Mbps 端口，6 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "支持纯月付，350GB 配额适合高性价比大流量场景"
         }
       ],
       "protocols": [
-        "WireGuard",
-        "OpenVPN",
-        "IKEv2/IPsec"
+        "主流代理订阅协议（Clash / Sing-box）"
       ],
       "regions": [
-        "官方覆盖 100 个国家/地区、4,500+ 台 10Gbps RAM-only 服务器"
+        "香港、日本、新加坡、台湾、美国、欧洲等常见区域"
       ],
-      "regionCountLabel": "100 个国家 · 4,500+ 服务器",
-      "deviceLimit": "官方不限同时连接设备数",
-      "deviceCount": 999,
+      "regionCountLabel": "港/日/新/台/美/欧等常规区域",
+      "deviceLimit": "4–6 台设备同时在线",
+      "deviceCount": 4,
       "aiSupport": [
-        "尚未核实（未对共享 IP 触发 AI 验证频率做实测）"
+        "尚未核实（未由本站实测）"
       ],
       "streamingSupport": [
-        "尚未核实（官方宣传支持流媒体，具体地区稳定性未实测）"
+        "尚未核实（未由本站实测）"
       ],
       "advantages": [
-        "不限同时在线设备数量，适合多台电脑、手机、平板及家庭共享",
-        "2 年期 Starter 首购折合月均约 $2.49，长周期单月分摊成本低",
-        "全网采用 10Gbps 端口与 100% RAM-only 无盘架构"
+        "纯月付 ¥16 给到 350GB 大流量（约 ¥0.046/GB），单月成本控制优秀",
+        "公开区分年付折算档与月付畅享档，选择弹性较高",
+        "提供优惠码 flycat888"
       ],
       "disadvantages": [
-        "单月按月购买价格高昂（约 $16.45/月），灵活性差",
-        "2 年期首购优惠到期后续费价格通常会明显上调",
-        "在中国大陆受限网络下的实际连接可用性尚未核实"
+        "¥7/月属于年付折算价格，初次尝试不建议直接年付，建议先购 ¥16 月付版体验",
+        "实际跨网晚高峰带宽与专线比例尚未由本站独立实测"
       ],
       "suitableFor": [
-        "拥有超过 10 台设备需要同时联网的海外或跨境工作室用户",
-        "愿意一次性预付 2 年换取较低月均单价的用户",
-        "需要 WireGuard 与 100 国常规 IP 覆盖的常规隐私场景"
+        "预算敏感、需要 300GB+ 月付大流量的学生或影音用户",
+        "希望先用低价月付验证后再决定是否转年付的用户"
       ],
       "sources": [
-        "https://surfshark.com/",
-        "https://surfshark.com/features"
+        "https://jiediantuijian.shop/airport/feimaoyun/",
+        "https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx"
       ],
       "lastVerified": "2026-12-01",
       "testStatus": "official-data",
       "unverifiedFields": [
-        "中国大陆网络穿透率与晚高峰测速",
-        "续费实际扣款汇率与税费地区差异"
+        "大陆实际测速与不同地区节点真实专线占比"
       ],
       "scores": {
-        "transparency": 82,
-        "privacy": 85,
-        "flexibility": 76,
+        "transparency": 86,
+        "privacy": 78,
+        "flexibility": 92,
+        "protocolModernity": 86
+      }
+    },
+    {
+      "id": "wuyou",
+      "name": "无忧",
+      "slug": "wuyou",
+      "category": "IPLC 专线机场",
+      "shortTag": "¥19/月起 · IPLC 专线",
+      "description": "主打 IPLC 专线与 Shadowsocks / V2Ray 多协议支持的均衡机场，月付 ¥19 起含 100GB 流量（优惠码 wuyou666）。",
+      "officialUrl": "https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J",
+      "affiliateUrl": "https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J",
+      "coupon": "wuyou666",
+      "startingPrice": 19,
+      "currency": "CNY",
+      "billingCycleLabel": "¥19 / 月起（进阶 ¥36 / 月）",
+      "trafficLabel": "100 GB/月起（进阶 260 GB/月）",
+      "monthlyPriceForPerGb": 19,
+      "monthlyTrafficGbForPerGb": 100,
+      "perGbLabel": "¥0.190 / GB（¥19 ÷ 100GB）",
+      "lineType": "IPLC 专线",
+      "plans": [
+        {
+          "name": "无忧基础版",
+          "cycle": "monthly",
+          "price": 19,
+          "currency": "CNY",
+          "trafficGB": 100,
+          "trafficNote": "100 GB/月，400 Mbps 端口，4 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "¥19/月起，100GB/月 IPLC 专线，优惠码 wuyou666"
+        },
+        {
+          "name": "无忧进阶版",
+          "cycle": "monthly",
+          "price": 36,
+          "currency": "CNY",
+          "trafficGB": 260,
+          "trafficNote": "260 GB/月，800 Mbps 端口，6 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "支持 Shadowsocks / V2Ray 多协议"
+        }
+      ],
+      "protocols": [
+        "Shadowsocks",
+        "V2Ray"
+      ],
+      "regions": [
+        "香港、日本、新加坡、台湾、美国、欧洲等常见区域"
+      ],
+      "regionCountLabel": "港/日/新/台/美/欧等常规区域",
+      "deviceLimit": "4–6 台设备同时在线",
+      "deviceCount": 4,
+      "aiSupport": [
+        "尚未核实"
+      ],
+      "streamingSupport": [
+        "尚未核实"
+      ],
+      "advantages": [
+        "月付门槛控制在 20 元以内（¥19/月），且支持 Shadowsocks 与 V2Ray 双协议",
+        "进阶版提升至 260GB 与 6 台设备，每 GB 单价降至约 ¥0.138/GB"
+      ],
+      "disadvantages": [
+        "基础版 100GB 流量相对偏紧凑，不适合大体积文件频繁下载",
+        "实际连通稳定性未由本站执行连续抽测（尚未核实）"
+      ],
+      "suitableFor": [
+        "预算在 20 元左右、用于轻量办公与资料检索的用户",
+        "偏好 Shadowsocks/V2Ray 传统通用协议客户端的用户"
+      ],
+      "sources": [
+        "https://jiediantuijian.shop/airport/wuyou/",
+        "https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J"
+      ],
+      "lastVerified": "2026-12-01",
+      "testStatus": "official-data",
+      "unverifiedFields": [
+        "IPLC 实际路由比例与大陆三网实测丢包率"
+      ],
+      "scores": {
+        "transparency": 84,
+        "privacy": 78,
+        "flexibility": 87,
+        "protocolModernity": 84
+      }
+    },
+    {
+      "id": "lingmao",
+      "name": "灵猫",
+      "slug": "lingmao",
+      "category": "IPLC 专线机场",
+      "shortTag": "¥25/月起 · 150GB IPLC",
+      "description": "面向白领办公与追剧人群的 IPLC 专线节点服务，入门月付 ¥25 含 150GB，旗舰月付 ¥48 含 350GB 流量。",
+      "officialUrl": "https://vip02.civetaff.com/#/?code=SXY8qyrG",
+      "affiliateUrl": "https://vip02.civetaff.com/#/?code=SXY8qyrG",
+      "coupon": "",
+      "startingPrice": 25,
+      "currency": "CNY",
+      "billingCycleLabel": "¥25 / 月起（旗舰 ¥48 / 月）",
+      "trafficLabel": "150 GB/月起（旗舰 350 GB/月）",
+      "monthlyPriceForPerGb": 25,
+      "monthlyTrafficGbForPerGb": 150,
+      "perGbLabel": "约 ¥0.167 / GB（¥25 ÷ 150GB）",
+      "lineType": "IPLC 专线",
+      "plans": [
+        {
+          "name": "IPLC专线版",
+          "cycle": "monthly",
+          "price": 25,
+          "currency": "CNY",
+          "trafficGB": 150,
+          "trafficNote": "150 GB/月，500 Mbps 端口，4 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "¥25/月起，150GB/月 IPLC 专线"
+        },
+        {
+          "name": "旗舰大流量版",
+          "cycle": "monthly",
+          "price": 48,
+          "currency": "CNY",
+          "trafficGB": 350,
+          "trafficNote": "350 GB/月，1000 Mbps 端口，6 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "定位高带宽多设备办公与高画质视频"
+        }
+      ],
+      "protocols": [
+        "主流代理订阅协议（Clash / Shadowrocket）"
+      ],
+      "regions": [
+        "香港、日本、新加坡、台湾、美国、欧洲等常见区域"
+      ],
+      "regionCountLabel": "港/日/新/台/美/欧等常规区域",
+      "deviceLimit": "4–6 台设备同时在线",
+      "deviceCount": 4,
+      "aiSupport": [
+        "尚未核实（未由本站实测）"
+      ],
+      "streamingSupport": [
+        "尚未核实（未由本站实测）"
+      ],
+      "advantages": [
+        "150GB 起步配额比较贴合日常办公与追剧的月度用量",
+        "两档均为纯月付方案，无需强绑长周期"
+      ],
+      "disadvantages": [
+        "暂无官方公开优惠码信息，入门月付 ¥25 属于中端价位",
+        "实际跨网晚高峰速度与流媒体解锁表现尚未核实"
+      ],
+      "suitableFor": [
+        "月度流量在 150GB 左右、看重中等价位专线定位的上班族",
+        "需要 4–6 台设备日常切换的跨端使用者"
+      ],
+      "sources": [
+        "https://jiediantuijian.shop/airport/lingmao/",
+        "https://vip02.civetaff.com/#/?code=SXY8qyrG"
+      ],
+      "lastVerified": "2026-12-01",
+      "testStatus": "official-data",
+      "unverifiedFields": [
+        "大陆三网晚高峰延迟与实际解锁表现"
+      ],
+      "scores": {
+        "transparency": 83,
+        "privacy": 78,
+        "flexibility": 85,
+        "protocolModernity": 86
+      }
+    },
+    {
+      "id": "flashleap",
+      "name": "闪跃 FlashLeap",
+      "slug": "flashleap",
+      "category": "IPLC 纯专线机场",
+      "shortTag": "¥24/月起 · 150GB 纯专线",
+      "description": "主打低延迟 IPLC 纯专线骨干的机场节点品牌，入门月付 ¥24 含 150GB，进阶版 ¥46 含 360GB，支持优惠码 shanyue。",
+      "officialUrl": "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
+      "affiliateUrl": "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
+      "coupon": "shanyue",
+      "startingPrice": 24,
+      "currency": "CNY",
+      "billingCycleLabel": "¥24 / 月起（进阶 ¥46 / 月）",
+      "trafficLabel": "150 GB/月起（进阶 360 GB/月）",
+      "monthlyPriceForPerGb": 24,
+      "monthlyTrafficGbForPerGb": 150,
+      "perGbLabel": "¥0.160 / GB（¥24 ÷ 150GB）",
+      "lineType": "IPLC 纯专线",
+      "plans": [
+        {
+          "name": "纯专线入门版",
+          "cycle": "monthly",
+          "price": 24,
+          "currency": "CNY",
+          "trafficGB": 150,
+          "trafficNote": "150 GB/月，500 Mbps 端口，4 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "¥24/月起，150GB/月 IPLC 纯专线，优惠码 shanyue"
+        },
+        {
+          "name": "纯专线进阶版",
+          "cycle": "monthly",
+          "price": 46,
+          "currency": "CNY",
+          "trafficGB": 360,
+          "trafficNote": "360 GB/月，1000 Mbps 端口，6 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "千兆端口定位，单价降至约 ¥0.128/GB"
+        }
+      ],
+      "protocols": [
+        "主流代理订阅协议（Clash / Sing-box）"
+      ],
+      "regions": [
+        "香港、日本、新加坡、台湾、美国、欧洲等常见区域"
+      ],
+      "regionCountLabel": "港/日/新/台/美/欧等常规区域",
+      "deviceLimit": "4–6 台设备同时在线",
+      "deviceCount": 4,
+      "aiSupport": [
+        "尚未核实"
+      ],
+      "streamingSupport": [
+        "尚未核实"
+      ],
+      "advantages": [
+        "定位纯专线架构，150GB / 360GB 两档流量比例合理",
+        "提供专属优惠码 shanyue，支持按月灵活订阅"
+      ],
+      "disadvantages": [
+        "入门价格 ¥24/月高于平价中转机场",
+        "游戏外服实时抖动与晚高峰丢包未由本站独立采样（尚未核实）"
+      ],
+      "suitableFor": [
+        "对低延迟交互与晚高峰稳定性有一定要求的中重度用户",
+        "预算在 ¥24–¥46/月区间寻找纯专线体验的人群"
+      ],
+      "sources": [
+        "https://jiediantuijian.shop/airport/flashleap/",
+        "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3"
+      ],
+      "lastVerified": "2026-12-01",
+      "testStatus": "official-data",
+      "unverifiedFields": [
+        "日/港节点实测游戏延迟与晚高峰稳定率"
+      ],
+      "scores": {
+        "transparency": 85,
+        "privacy": 78,
+        "flexibility": 86,
+        "protocolModernity": 87
+      }
+    },
+    {
+      "id": "firefly",
+      "name": "萤火虫（Firefly）",
+      "slug": "firefly",
+      "category": "平价轻度机场",
+      "shortTag": "年付折算 ¥8/月 · 月付 ¥16/160GB",
+      "description": "面向轻量查阅资料与学生群体的入门机场服务，支持 VLESS 协议，年付折算约 ¥8/月（60GB/月），纯月付标准版 ¥16/月含 160GB（优惠码 firefly）。",
+      "officialUrl": "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
+      "affiliateUrl": "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
+      "coupon": "firefly",
+      "startingPrice": 8,
+      "currency": "CNY",
+      "billingCycleLabel": "年付折算 ¥8/月 · 标准月付 ¥16/月（160GB）",
+      "trafficLabel": "60 GB/月起（标准月付 160 GB/月）",
+      "monthlyPriceForPerGb": 16,
+      "monthlyTrafficGbForPerGb": 160,
+      "perGbLabel": "标准月付 ¥0.100/GB（¥16÷160GB）；年付折算约 ¥0.133/GB",
+      "lineType": "优质线路",
+      "plans": [
+        {
+          "name": "特惠年付折算",
+          "cycle": "annual",
+          "price": 8,
+          "currency": "CNY",
+          "trafficGB": 60,
+          "trafficNote": "60 GB/月，300 Mbps 端口，3 台设备（年付折算月均）",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "适合确定长期轻量使用的用户，优惠码 firefly"
+        },
+        {
+          "name": "标准月付版",
+          "cycle": "monthly",
+          "price": 16,
+          "currency": "CNY",
+          "trafficGB": 160,
+          "trafficNote": "160 GB/月，600 Mbps 端口，5 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "月付 ¥16 含 160GB 与 5 台设备，单位流量成本更低"
+        }
+      ],
+      "protocols": [
+        "VLESS",
+        "主流订阅客户端"
+      ],
+      "regions": [
+        "香港、日本、新加坡、台湾、美国、欧洲等常见区域"
+      ],
+      "regionCountLabel": "港/日/新/台/美/欧等常规区域",
+      "deviceLimit": "3–5 台设备同时在线",
+      "deviceCount": 3,
+      "aiSupport": [
+        "尚未核实"
+      ],
+      "streamingSupport": [
+        "尚未核实"
+      ],
+      "advantages": [
+        "标准月付版 ¥16 给到 160GB 与 5 台设备，每 GB 仅 ¥0.100，比年付档还划算",
+        "支持 VLESS 协议与优惠码 firefly"
+      ],
+      "disadvantages": [
+        "年付入门档仅 60GB/月且限 3 台设备，带宽标称 300 Mbps",
+        "非主打纯专线架构，大陆各地实测速度尚未核实"
+      ],
+      "suitableFor": [
+        "预算有限的学生党或日常查阅文字/学术资料的轻度用户",
+        "需要 5 台以内设备且偏好标准月付（¥16）的人群"
+      ],
+      "sources": [
+        "https://jiediantuijian.shop/airport/firefly/",
+        "https://vip02.fireflyaff.com/#/?code=uTKLkAyC"
+      ],
+      "lastVerified": "2026-12-01",
+      "testStatus": "official-data",
+      "unverifiedFields": [
+        "高并发时段吞吐量与实际流媒体支持度"
+      ],
+      "scores": {
+        "transparency": 85,
+        "privacy": 78,
+        "flexibility": 90,
         "protocolModernity": 88
       }
     },
     {
-      "id": "nordvpn",
-      "name": "NordVPN",
-      "slug": "nordvpn",
-      "category": "老牌商业 VPN",
-      "shortTag": "NordLynx · 10 台设备",
-      "description": "知名老牌商业 VPN，自研基于 WireGuard 的 NordLynx 协议并引入混淆协议 NordWhisper 与后量子加密支持，单个账号支持 10 台设备。",
-      "officialUrl": "https://nordvpn.com/",
-      "startingPrice": 2.88,
-      "currency": "USD",
-      "billingCycleLabel": "2 年付 Basic 约 $2.88–$3.49/月（月付约 $12.99–$14.99/月）",
-      "trafficLabel": "官方不限月流量（无 GB 上限）",
+      "id": "kuajiecloud",
+      "name": "跨界",
+      "slug": "kuajiecloud",
+      "category": "全专线架构机场",
+      "shortTag": "¥20/月起 · 全专线 SS",
+      "description": "采用全专线架构与 Shadowsocks 轻量协议的跨境办公向机场服务，入门月付 ¥20 含 120GB，旗舰月付 ¥42 含 320GB。",
+      "officialUrl": "https://vip02.kuajieaff.com/#/?code=CpJKZicY",
+      "affiliateUrl": "https://vip02.kuajieaff.com/#/?code=CpJKZicY",
+      "coupon": "",
+      "startingPrice": 20,
+      "currency": "CNY",
+      "billingCycleLabel": "¥20 / 月起（旗舰 ¥42 / 月）",
+      "trafficLabel": "120 GB/月起（旗舰 320 GB/月）",
+      "monthlyPriceForPerGb": 20,
+      "monthlyTrafficGbForPerGb": 120,
+      "perGbLabel": "约 ¥0.167 / GB（¥20 ÷ 120GB）",
+      "lineType": "全专线架构",
       "plans": [
         {
-          "name": "NordVPN Basic（月付）",
+          "name": "全专线基础版",
           "cycle": "monthly",
-          "price": 12.99,
-          "currency": "USD",
-          "trafficGB": null,
-          "trafficNote": "不限流量，最多 10 台设备",
-          "multiplierNote": "无倍率机制",
-          "notes": "不同地区结账页可能含税费，月付约 $12.99–$14.99"
+          "price": 20,
+          "currency": "CNY",
+          "trafficGB": 120,
+          "trafficNote": "120 GB/月，500 Mbps 端口，4 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "¥20/月起，120GB/月全专线架构"
         },
         {
-          "name": "NordVPN Basic（1 年付折算）",
-          "cycle": "annual",
-          "price": 4.59,
-          "currency": "USD",
-          "trafficGB": null,
-          "trafficNote": "不限流量，最多 10 台设备（预付 1 年）",
-          "multiplierNote": "无倍率机制",
-          "notes": "含 30 天退款保障"
-        },
-        {
-          "name": "NordVPN Basic（2 年付折算）",
-          "cycle": "biennial",
-          "price": 2.99,
-          "currency": "USD",
-          "trafficGB": null,
-          "trafficNote": "不限流量，最多 10 台设备（预付 2 年，范围约 $2.88–$3.49/月）",
-          "multiplierNote": "无倍率机制",
-          "notes": "不含 Plus 密码管理器与云盘附加组件"
+          "name": "全专线旗舰版",
+          "cycle": "monthly",
+          "price": 42,
+          "currency": "CNY",
+          "trafficGB": 320,
+          "trafficNote": "320 GB/月，1000 Mbps 端口，6 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "Shadowsocks 轻量低开销协议"
         }
       ],
       "protocols": [
-        "NordLynx (WireGuard)",
-        "OpenVPN (UDP/TCP)",
-        "NordWhisper（混淆协议）",
-        "Post-Quantum Encryption"
+        "Shadowsocks"
       ],
       "regions": [
-        "官方全球服务器网络覆盖多国多区域（具体节点数随官网动态调整）"
+        "香港、日本、新加坡、台湾、美国、欧洲等常见区域"
       ],
-      "regionCountLabel": "全球多国区域（含专门混淆节点）",
-      "deviceLimit": "最多 10 台设备同时在线（Meshnet 免费支持最多 60 台关联设备）",
-      "deviceCount": 10,
+      "regionCountLabel": "港/日/新/台/美/欧等常规区域",
+      "deviceLimit": "4–6 台设备同时在线",
+      "deviceCount": 4,
       "aiSupport": [
-        "尚未核实（未实测各节点对 AI 服务风控稳定性）"
+        "尚未核实"
       ],
       "streamingSupport": [
-        "尚未核实（官方提供流媒体优化说明，实际表现未实测）"
+        "尚未核实"
       ],
       "advantages": [
-        "NordLynx 基于 WireGuard 架构并解决双 NAT 隐私问题，协议成熟度高",
-        "提供 NordWhisper 与专门混淆服务器配置应对深度包检测",
-        "客户端覆盖全平台与路由器，并自带免费 Meshnet 组网"
+        "Shadowsocks 协议加密开销极低，对老旧路由器、移动设备省电友好",
+        "入门 ¥20/月即可体验全专线架构，月付灵活性佳"
       ],
       "disadvantages": [
-        "套餐层级繁多（Basic/Plus/Complete/Prime），新手容易误选高价捆绑包",
-        "月付门槛高，且首期 2 年优惠到期后续费成本显著提升",
-        "受限网络环境下实时连通情况尚未核实"
+        "协议相对单一（以 Shadowsocks 为主），尚未独立核实极端网络环境下抗干扰表现"
       ],
       "suitableFor": [
-        "海外办公、跨国出差或已具备稳定基础网络的长期用户",
-        "需要最多 10 台设备及 Meshnet 异地组网功能的个人或小团队",
-        "偏好成熟桌面/移动端一体化界面、不愿手动折腾配置文件的用户"
+        "跨境电商日常后台操作、多任务轻量连接用户",
+        "在软路由或低功耗移动端注重客户端轻量运行的人群"
       ],
       "sources": [
-        "https://nordvpn.com/",
-        "https://nordvpn.com/features/"
+        "https://jiediantuijian.shop/airport/kuajiecloud/",
+        "https://vip02.kuajieaff.com/#/?code=CpJKZicY"
       ],
       "lastVerified": "2026-12-01",
       "testStatus": "official-data",
       "unverifiedFields": [
-        "中国大陆三网直连可用性",
-        "高并发时段跨境传输速度"
+        "各地区实测速度与跨境电商平台风控兼容性"
       ],
       "scores": {
         "transparency": 83,
-        "privacy": 87,
-        "flexibility": 79,
-        "protocolModernity": 93
+        "privacy": 78,
+        "flexibility": 86,
+        "protocolModernity": 82
       }
     },
     {
-      "id": "ivpn",
-      "name": "IVPN",
-      "slug": "ivpn",
-      "category": "高透明度商业 VPN",
-      "shortTag": "支持周付 · 多跳混淆",
-      "description": "专注隐私与极简透明度的商业 VPN 服务，提供罕见的 $2/周试用档、无邮箱匿名注册与多跳（Multi-hop）路由，全线支持抗量子 WireGuard。",
-      "officialUrl": "https://www.ivpn.net/pricing/",
-      "startingPrice": 2,
-      "currency": "USD",
-      "billingCycleLabel": "Standard 1 周 $2 / 月付 $6 / 年付 $60（$5/月）",
-      "trafficLabel": "官方不限月流量（无 GB 上限）",
+      "id": "yinxingren",
+      "name": "隐形人",
+      "slug": "yinxingren",
+      "category": "IEPL 纯专线机场",
+      "shortTag": "¥24/月起 · 144GB · 最多 8 设备",
+      "description": "主打 IEPL 纯专线架构的机场节点品牌，入门月付 ¥24 含 144GB（5 台设备），主力版 ¥48 含 350GB（8 台设备），提供优惠码 yxr888。",
+      "officialUrl": "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
+      "affiliateUrl": "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
+      "coupon": "yxr888",
+      "startingPrice": 24,
+      "currency": "CNY",
+      "billingCycleLabel": "¥24 / 月起（主力版 ¥48 / 月）",
+      "trafficLabel": "144 GB/月起（主力版 350 GB/月）",
+      "monthlyPriceForPerGb": 24,
+      "monthlyTrafficGbForPerGb": 144,
+      "perGbLabel": "约 ¥0.167 / GB（¥24 ÷ 144GB）",
+      "lineType": "IEPL 纯专线",
       "plans": [
         {
-          "name": "IVPN Standard（1 周）",
-          "cycle": "weekly",
-          "price": 2,
-          "currency": "USD",
-          "trafficGB": null,
-          "trafficNote": "不限流量，最多 5 台设备",
-          "multiplierNote": "无倍率机制",
-          "notes": "适合低成本短期测试与临时差旅"
-        },
-        {
-          "name": "IVPN Standard（月付）",
+          "name": "纯专线入门版",
           "cycle": "monthly",
-          "price": 6,
-          "currency": "USD",
-          "trafficGB": null,
-          "trafficNote": "不限流量，最多 5 台设备",
-          "multiplierNote": "无倍率机制",
-          "notes": "支持 WireGuard、OpenVPN、Multi-hop、混淆与 SOCKS5"
+          "price": 24,
+          "currency": "CNY",
+          "trafficGB": 144,
+          "trafficNote": "144 GB/月，500 Mbps 端口，5 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "¥24/月起，144GB/月 IEPL 纯专线，优惠码 yxr888"
         },
         {
-          "name": "IVPN Standard（年付）",
-          "cycle": "annual",
-          "price": 60,
-          "currency": "USD",
-          "trafficGB": null,
-          "trafficNote": "折合 $5.00/月，不限流量，最多 5 台设备",
-          "multiplierNote": "无倍率机制",
-          "notes": "支持 Bitcoin、Monero 与现金等隐私支付方式"
-        },
-        {
-          "name": "IVPN Pro Suite（月付/年付）",
+          "name": "纯专线主力版",
           "cycle": "monthly",
-          "price": 10,
-          "currency": "USD",
-          "trafficGB": null,
-          "trafficNote": "最多 10 台设备，年付 $100（$8.33/月），含扩展安全套件",
-          "multiplierNote": "无倍率机制",
-          "notes": "适合需要多台设备及进阶网络组件的用户"
+          "price": 48,
+          "currency": "CNY",
+          "trafficGB": 350,
+          "trafficNote": "350 GB/月，1000 Mbps 端口，8 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "支持高达 8 台设备同时在线"
         }
       ],
       "protocols": [
-        "WireGuard（支持抗量子密钥）",
-        "OpenVPN",
-        "Multi-hop 多跳",
-        "Obfuscation 混淆",
-        "SOCKS5"
+        "主流代理订阅协议（Clash / Sing-box）"
       ],
       "regions": [
-        "欧美及亚太主流公开托管节点（官方坚持自建/高透明标准，节点总量少于泛娱乐 VPN）"
+        "香港、日本、新加坡、台湾、美国、欧洲等常见区域"
       ],
-      "regionCountLabel": "精选公开节点（非海量节点路线）",
-      "deviceLimit": "Standard 5 台设备 / Pro Suite 最多 10 台设备",
+      "regionCountLabel": "港/日/新/台/美/欧等常规区域",
+      "deviceLimit": "5–8 台设备同时在线",
       "deviceCount": 5,
       "aiSupport": [
-        "尚未核实（未实测各节点对 AI 服务的识别情况）"
+        "尚未核实（参考资料面向 AI 重度用户，但本站未独立实测）"
       ],
       "streamingSupport": [
-        "尚未核实（IVPN 官方明确不承诺绕过流媒体版权地区限制）"
+        "尚未核实"
       ],
       "advantages": [
-        "罕见提供 $2/周低门槛短期档，月付 $6 价格稳定无续费涨价陷阱",
-        "无需邮箱即可生成账户，支持门罗币/比特币/现金支付",
-        "原生内置 Multi-hop 双跳、AntiTracker、混淆协议与 SOCKS5 代理"
+        "入门版即允许 5 台设备并发（主力版达 8 台），多设备容忍度高于多数同行",
+        "提供优惠码 yxr888，纯月付结构无长周期强绑"
       ],
       "disadvantages": [
-        "节点国家数量明显少于 Proton VPN 与 Surfshark",
-        "不针对流媒体解锁优化，娱乐追剧体验尚未核实且非其定位",
-        "中国大陆直接连接及混淆协议抗封锁成功率尚未核实"
+        "起步月费 ¥24，对超低预算用户门槛偏高",
+        "官方宣传的“无视晚高峰”尚未由本站完成多日实测（尚未核实）"
       ],
       "suitableFor": [
-        "需要低成本周付测试、反感自动续费套路的技术用户",
-        "重视多跳链路、开源审计与匿名支付的高隐私需求人群",
-        "不追求解锁海外影视平台、仅需要干净安全通道的用户"
+        "同时拥有电脑、手机、平板等多台设备（5–8 台）的办公与开发用户",
+        "重点关注 IEPL 纯专线架构的稳定导向人群"
       ],
       "sources": [
-        "https://www.ivpn.net/pricing/"
+        "https://jiediantuijian.shop/airport/yinxingren/",
+        "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD"
       ],
       "lastVerified": "2026-12-01",
       "testStatus": "official-data",
       "unverifiedFields": [
-        "中国大陆各运营商连通率实测",
-        "亚太节点晚高峰吞吐量实测"
+        "大陆三网晚高峰实测吞吐与 ChatGPT/Claude 风控率"
       ],
       "scores": {
-        "transparency": 97,
-        "privacy": 97,
-        "flexibility": 96,
-        "protocolModernity": 91
+        "transparency": 86,
+        "privacy": 79,
+        "flexibility": 88,
+        "protocolModernity": 88
+      }
+    },
+    {
+      "id": "feiv",
+      "name": "飞V",
+      "slug": "feiv",
+      "category": "超低入门 & 不限时机场",
+      "shortTag": "¥4.9/月起 · 含 ¥29 不限时包",
+      "description": "极低起步门槛的优化线路机场：轻量月付仅 ¥4.9 含 100GB，并罕见提供 ¥29 / 200GB 永久不清零的不限时流量包，适合学生党与备用通道。",
+      "officialUrl": "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe",
+      "affiliateUrl": "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe",
+      "coupon": "",
+      "startingPrice": 4.9,
+      "currency": "CNY",
+      "billingCycleLabel": "¥4.9 / 月起 · 不限时 200GB ¥29",
+      "trafficLabel": "100 GB/月（月付） / 200 GB（不限时不清零）",
+      "monthlyPriceForPerGb": 4.9,
+      "monthlyTrafficGbForPerGb": 100,
+      "perGbLabel": "月付 ¥0.049/GB（¥4.9÷100GB）；不限时 ¥0.145/GB（单列）",
+      "lineType": "优化线路",
+      "plans": [
+        {
+          "name": "轻量入门版",
+          "cycle": "monthly",
+          "price": 4.9,
+          "currency": "CNY",
+          "trafficGB": 100,
+          "trafficNote": "100 GB/月，300 Mbps 端口，3 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "¥4.9/月极低现金试错门槛"
+        },
+        {
+          "name": "不限时海量版",
+          "cycle": "unlimited-time",
+          "price": 29,
+          "currency": "CNY",
+          "trafficGB": 200,
+          "trafficNote": "200 GB 不限时流量，500 Mbps 端口，5 台设备",
+          "multiplierNote": "按 1x 基准折算（不按月重置，严禁当月付比较）",
+          "notes": "适合作为主力机场以外的低频应急备用节点"
+        }
+      ],
+      "protocols": [
+        "主流代理订阅协议（Clash / Sing-box）"
+      ],
+      "regions": [
+        "香港、日本、新加坡、台湾、美国、欧洲等常见区域"
+      ],
+      "regionCountLabel": "港/日/新/台/美/欧等常规区域",
+      "deviceLimit": "3–5 台设备同时在线",
+      "deviceCount": 3,
+      "aiSupport": [
+        "尚未核实"
+      ],
+      "streamingSupport": [
+        "尚未核实"
+      ],
+      "advantages": [
+        "¥4.9/月为全站最低纯月付门槛，适合低风险尝鲜或应急备用",
+        "提供稀缺的 ¥29/200GB 不限时流量包，低频使用不浪费月租"
+      ],
+      "disadvantages": [
+        "轻量版端口标称 300 Mbps 且仅限 3 台设备，定位非高端专线",
+        "购买不限时套餐需注意长期不活跃规则与晚高峰实际表现（尚未核实）"
+      ],
+      "suitableFor": [
+        "预算极其有限的学生群体",
+        "已有主力服务、需要一条极低成本备用或按需不限时通道的用户"
+      ],
+      "sources": [
+        "https://jiediantuijian.shop/airport/feiv/",
+        "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe"
+      ],
+      "lastVerified": "2026-12-01",
+      "testStatus": "official-data",
+      "unverifiedFields": [
+        "晚高峰公网拥塞表现与不限时套餐长期存活度"
+      ],
+      "scores": {
+        "transparency": 85,
+        "privacy": 77,
+        "flexibility": 98,
+        "protocolModernity": 84
+      }
+    },
+    {
+      "id": "laddercloud",
+      "name": "梯子云 LadderCloud",
+      "slug": "laddercloud",
+      "category": "中转与专线混合机场",
+      "shortTag": "¥25/月起 · 125–500GB",
+      "description": "主打优化中转与专线结合的大流量机场服务，月付 ¥25 起步含 125GB，海量专线版 ¥48 含 350GB（最高可选 500GB 方案）。",
+      "officialUrl": "https://varnexa.ladderaff.com/#/?code=eC6eLAbq",
+      "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=eC6eLAbq",
+      "coupon": "",
+      "startingPrice": 25,
+      "currency": "CNY",
+      "billingCycleLabel": "¥25 / 月起（海量版 ¥48 / 月）",
+      "trafficLabel": "125 GB/月起（最高可达 500 GB）",
+      "monthlyPriceForPerGb": 25,
+      "monthlyTrafficGbForPerGb": 125,
+      "perGbLabel": "¥0.200 / GB（¥25 ÷ 125GB）",
+      "lineType": "优化中转 / 专线",
+      "plans": [
+        {
+          "name": "中转基础版",
+          "cycle": "monthly",
+          "price": 25,
+          "currency": "CNY",
+          "trafficGB": 125,
+          "trafficNote": "125 GB/月，500 Mbps 端口，4 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "¥25/月起，125GB 高速中转"
+        },
+        {
+          "name": "海量专线版",
+          "cycle": "monthly",
+          "price": 48,
+          "currency": "CNY",
+          "trafficGB": 350,
+          "trafficNote": "350 GB/月，1000 Mbps 端口，6 台设备（另有最高 500GB 扩展档）",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "大流量下载与多设备分享导向"
+        }
+      ],
+      "protocols": [
+        "主流代理订阅协议（Clash / Sing-box）"
+      ],
+      "regions": [
+        "香港、日本、新加坡、台湾、美国、欧洲等常见区域"
+      ],
+      "regionCountLabel": "港/日/新/台/美/欧等常规区域",
+      "deviceLimit": "4–6 台设备同时在线",
+      "deviceCount": 4,
+      "aiSupport": [
+        "尚未核实"
+      ],
+      "streamingSupport": [
+        "尚未核实"
+      ],
+      "advantages": [
+        "高配弹性流量档最高可达 500GB，适合高音视频消耗人群",
+        "纯月付起步，档位梯度清晰"
+      ],
+      "disadvantages": [
+        "入门档每 GB 成本 ¥0.200/GB，性价比低于 ¥8–¥16 价位梯队",
+        "中转与专线的具体节点分配比例尚未核实"
+      ],
+      "suitableFor": [
+        "需要大流量传输与多设备分享的中重度影音用户"
+      ],
+      "sources": [
+        "https://jiediantuijian.shop/airport/laddercloud/",
+        "https://varnexa.ladderaff.com/#/?code=eC6eLAbq"
+      ],
+      "lastVerified": "2026-12-01",
+      "testStatus": "official-data",
+      "unverifiedFields": [
+        "中转节点与专线节点具体占比及大陆实测速率"
+      ],
+      "scores": {
+        "transparency": 82,
+        "privacy": 78,
+        "flexibility": 85,
+        "protocolModernity": 85
+      }
+    },
+    {
+      "id": "wavenet",
+      "name": "浪网 WaveNet",
+      "slug": "wavenet",
+      "category": "自研客户端优化机场",
+      "shortTag": "¥30/月起 · VLESS 自研优化",
+      "description": "提供自研客户端优化线路与 VLESS 先进协议的机场品牌，入门月付 ¥30 含 150GB（5 台设备），旗舰版 ¥58 含 360GB（8 台设备）。",
+      "officialUrl": "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
+      "affiliateUrl": "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
+      "coupon": "",
+      "startingPrice": 30,
+      "currency": "CNY",
+      "billingCycleLabel": "¥30 / 月起（旗舰 ¥58 / 月）",
+      "trafficLabel": "150 GB/月起（旗舰 360 GB/月）",
+      "monthlyPriceForPerGb": 30,
+      "monthlyTrafficGbForPerGb": 150,
+      "perGbLabel": "¥0.200 / GB（¥30 ÷ 150GB）",
+      "lineType": "自研客户端优化线路",
+      "plans": [
+        {
+          "name": "自研优化版",
+          "cycle": "monthly",
+          "price": 30,
+          "currency": "CNY",
+          "trafficGB": 150,
+          "trafficNote": "150 GB/月，600 Mbps 端口，5 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "¥30/月起，自研客户端优化线路"
+        },
+        {
+          "name": "自研旗舰版",
+          "cycle": "monthly",
+          "price": 58,
+          "currency": "CNY",
+          "trafficGB": 360,
+          "trafficNote": "360 GB/月，1000 Mbps 端口，8 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "支持 VLESS 协议与最高 8 台设备"
+        }
+      ],
+      "protocols": [
+        "VLESS",
+        "自研客户端集成"
+      ],
+      "regions": [
+        "香港、日本、新加坡、台湾、美国、欧洲等常见区域"
+      ],
+      "regionCountLabel": "港/日/新/台/美/欧等常规区域",
+      "deviceLimit": "5–8 台设备同时在线",
+      "deviceCount": 5,
+      "aiSupport": [
+        "尚未核实"
+      ],
+      "streamingSupport": [
+        "尚未核实"
+      ],
+      "advantages": [
+        "入门档即配 600 Mbps 端口与 5 台设备（旗舰达 8 台），硬件并发配额宽松",
+        "主打 VLESS 协议与集成客户端，降低新手手动折腾门槛"
+      ],
+      "disadvantages": [
+        "¥30/月起步价为本次收录中最高档位之一",
+        "自研客户端闭源安全审计情况与实网晚高峰速度尚未核实"
+      ],
+      "suitableFor": [
+        "不愿手动配置第三方客户端、设备数在 5–8 台的重度使用群体"
+      ],
+      "sources": [
+        "https://jiediantuijian.shop/airport/wavenet/",
+        "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy"
+      ],
+      "lastVerified": "2026-12-01",
+      "testStatus": "official-data",
+      "unverifiedFields": [
+        "自研客户端代码审计情况与大陆三网实测吞吐"
+      ],
+      "scores": {
+        "transparency": 80,
+        "privacy": 76,
+        "flexibility": 83,
+        "protocolModernity": 90
+      }
+    },
+    {
+      "id": "lingdongcloud",
+      "name": "灵动云",
+      "slug": "lingdongcloud",
+      "category": "优化节点机场",
+      "shortTag": "¥20/月起 · Trojan 协议",
+      "description": "配置均衡的 Trojan 协议优化节点机场，入门月付 ¥20 含 100GB（4 台设备），畅享月付版 ¥36 含 260GB（6 台设备）。",
+      "officialUrl": "https://varnexa.lingdongaff.com/#/?code=kd4yTgUr",
+      "affiliateUrl": "https://varnexa.lingdongaff.com/#/?code=kd4yTgUr",
+      "coupon": "",
+      "startingPrice": 20,
+      "currency": "CNY",
+      "billingCycleLabel": "¥20 / 月起（畅享版 ¥36 / 月）",
+      "trafficLabel": "100 GB/月起（畅享版 260 GB/月）",
+      "monthlyPriceForPerGb": 20,
+      "monthlyTrafficGbForPerGb": 100,
+      "perGbLabel": "¥0.200 / GB（¥20 ÷ 100GB）",
+      "lineType": "优化节点",
+      "plans": [
+        {
+          "name": "均衡基础版",
+          "cycle": "monthly",
+          "price": 20,
+          "currency": "CNY",
+          "trafficGB": 100,
+          "trafficNote": "100 GB/月，400 Mbps 端口，4 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "¥20/月起，100GB/月均衡配置"
+        },
+        {
+          "name": "畅享月付版",
+          "cycle": "monthly",
+          "price": 36,
+          "currency": "CNY",
+          "trafficGB": 260,
+          "trafficNote": "260 GB/月，800 Mbps 端口，6 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "采用 Trojan TLS 伪装协议"
+        }
+      ],
+      "protocols": [
+        "Trojan"
+      ],
+      "regions": [
+        "香港、日本、新加坡、台湾、美国、欧洲等常见区域"
+      ],
+      "regionCountLabel": "港/日/新/台/美/欧等常规区域",
+      "deviceLimit": "4–6 台设备同时在线",
+      "deviceCount": 4,
+      "aiSupport": [
+        "尚未核实"
+      ],
+      "streamingSupport": [
+        "尚未核实"
+      ],
+      "advantages": [
+        "采用 Trojan 协议模拟标准 TLS 流量，抗常规协议识别特征能力较强",
+        "套餐结构简单，纯月付起买"
+      ],
+      "disadvantages": [
+        "基础版 100GB/¥20 单价（¥0.200/GB）处于中等偏高区间",
+        "未核实具体国内入口机房归属与晚高峰实测丢包"
+      ],
+      "suitableFor": [
+        "偏好 Trojan 协议、每月流量 100–260GB 的日常办公与轻度娱乐用户"
+      ],
+      "sources": [
+        "https://jiediantuijian.shop/airport/lingdongcloud/",
+        "https://varnexa.lingdongaff.com/#/?code=kd4yTgUr"
+      ],
+      "lastVerified": "2026-12-01",
+      "testStatus": "official-data",
+      "unverifiedFields": [
+        "Trojan 节点晚高峰实际丢包率与解锁表现"
+      ],
+      "scores": {
+        "transparency": 82,
+        "privacy": 78,
+        "flexibility": 85,
+        "protocolModernity": 87
+      }
+    },
+    {
+      "id": "quanqiuyun",
+      "name": "全球云",
+      "slug": "quanqiuyun",
+      "category": "中转优化机场",
+      "shortTag": "¥20/月起 · VLESS / Trojan 双协议",
+      "description": "采用中转优化架构与 VLESS / Trojan 双主流协议的均衡型机场，经典版月付 ¥20 含 120GB，海量版 ¥38 含 300GB（优惠码 tt88）。",
+      "officialUrl": "https://sswdh.gcvipaff.com/#/?code=8N1mSmYo",
+      "affiliateUrl": "https://sswdh.gcvipaff.com/#/?code=8N1mSmYo",
+      "coupon": "tt88",
+      "startingPrice": 20,
+      "currency": "CNY",
+      "billingCycleLabel": "¥20 / 月起（海量版 ¥38 / 月）",
+      "trafficLabel": "120 GB/月起（海量版 300 GB/月）",
+      "monthlyPriceForPerGb": 20,
+      "monthlyTrafficGbForPerGb": 120,
+      "perGbLabel": "约 ¥0.167 / GB（¥20 ÷ 120GB）",
+      "lineType": "中转优化",
+      "plans": [
+        {
+          "name": "中转经典版",
+          "cycle": "monthly",
+          "price": 20,
+          "currency": "CNY",
+          "trafficGB": 120,
+          "trafficNote": "120 GB/月，500 Mbps 端口，4 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "约 ¥20/月起，优惠码 tt88"
+        },
+        {
+          "name": "中转海量版",
+          "cycle": "monthly",
+          "price": 38,
+          "currency": "CNY",
+          "trafficGB": 300,
+          "trafficNote": "300 GB/月，800 Mbps 端口，6 台设备",
+          "multiplierNote": "按 1x 基准折算",
+          "notes": "支持 VLESS / Trojan 双协议切换"
+        }
+      ],
+      "protocols": [
+        "VLESS",
+        "Trojan"
+      ],
+      "regions": [
+        "香港、日本、新加坡、台湾、美国、欧洲等常见区域"
+      ],
+      "regionCountLabel": "港/日/新/台/美/欧等常规区域",
+      "deviceLimit": "4–6 台设备同时在线",
+      "deviceCount": 4,
+      "aiSupport": [
+        "尚未核实"
+      ],
+      "streamingSupport": [
+        "尚未核实"
+      ],
+      "advantages": [
+        "同时支持 VLESS 与 Trojan 双主流抗干扰协议，切换冗余度高",
+        "提供优惠码 tt88，月付 120GB / 300GB 档位适合上班族与学生"
+      ],
+      "disadvantages": [
+        "属于中转优化架构而非全程 IEPL 纯内网专线，晚高峰表现受公网中转质量影响（尚未核实）"
+      ],
+      "suitableFor": [
+        "希望在 VLESS 与 Trojan 之间灵活切换的中等流量上班族与学生"
+      ],
+      "sources": [
+        "https://jiediantuijian.shop/airport/quanqiuyun/",
+        "https://sswdh.gcvipaff.com/#/?code=8N1mSmYo"
+      ],
+      "lastVerified": "2026-12-01",
+      "testStatus": "official-data",
+      "unverifiedFields": [
+        "中转入口线路归属及三网实测延迟"
+      ],
+      "scores": {
+        "transparency": 84,
+        "privacy": 78,
+        "flexibility": 86,
+        "protocolModernity": 90
       }
     }
   ],
@@ -469,161 +1175,287 @@ window.SITE_DATA = {
       "title": "机场推荐与 VPN 节点选型指南（2026 客观核验版）",
       "keywords": "机场推荐,机场节点,性价比机场,梯子推荐,vpn,vpn机场,vpn节点,vpn推荐",
       "category": "核心频道",
-      "summary": "jichangt.blog 提供客观可核验的机场推荐、VPN 推荐、性价比机场每 GB 单价核算、VPN 节点协议解析与 Windows/iOS/Android/macOS 新手教程。"
+      "summary": "jichangt.blog 收录 14 家机场节点价格与流量资料，提供客观的机场推荐、性价比机场每 GB 单价核算、VPN 节点协议解析与全平台新手教程。"
     },
     {
       "path": "recommend/index.html",
       "title": "VPN 推荐与梯子选型中心：按预算与场景选择",
       "keywords": "vpn推荐,梯子推荐,机场推荐",
       "category": "机场推荐",
-      "summary": "按低预算、高端办公、新手入门、高稳定性、AI 工具与流媒体六大场景，快速筛选经过官方公开资料核验的 VPN 与机场方案。"
+      "summary": "按低预算、高端专线、新手入门、高稳定性、AI 工具与流媒体六大场景，快速从 14 家机场节点品牌中筛选适合自己的方案。"
     },
     {
       "path": "recommend/budget/index.html",
-      "title": "低预算 VPN 与平价梯子选型建议：控制成本不踩坑",
+      "title": "低预算梯子与平价机场选型建议：控制成本不踩坑",
       "keywords": "低预算机场推荐,便宜VPN,平价梯子",
       "category": "机场推荐",
-      "summary": "适合月度预算有限的学生和轻度用户：客观对比免费门槛、周付/月付透明度与长周期均摊成本。"
+      "summary": "适合月度预算有限的学生和轻度用户：筛选 ¥4.9–¥16 起步的月付及年付折算低门槛方案。"
     },
     {
       "path": "recommend/premium/index.html",
-      "title": "高端稳定 VPN 与跨境办公方案选择标准",
-      "keywords": "高端机场推荐,稳定VPN,跨境办公VPN",
+      "title": "高端稳定专线机场与跨境办公方案选择标准",
+      "keywords": "高端机场推荐,IEPL专线机场,跨境办公VPN",
       "category": "机场推荐",
-      "summary": "面向远程办公、技术研发与高频跨境协作场景，解析品牌透明度、安全审计、多跳路由与跨设备能力。"
+      "summary": "面向远程办公、跨境电商与高频团队协作场景，聚焦 IEPL/IPLC 纯专线与高并发设备档位。"
     },
     {
       "path": "recommend/beginner/index.html",
       "title": "新手梯子推荐与入门选型指南：避坑与客户端说明",
       "keywords": "梯子推荐,新手VPN,第一次买机场",
       "category": "机场推荐",
-      "summary": "写给第一次接触梯子或 VPN 的新手：如何避免复杂配置、识别套路并选择正规入门方案。"
+      "summary": "写给第一次接触机场与梯子的新手：推荐低试错纯月付入门方案并讲解客户端下载与防踩坑要点。"
     },
     {
       "path": "recommend/stable/index.html",
       "title": "高稳定性 VPN 与抗干扰协议选型指南",
       "keywords": "稳定VPN推荐,抗封锁协议,高稳定机场",
       "category": "机场推荐",
-      "summary": "从协议栈与基础设施透明角度分析稳定性：WireGuard、Stealth、NordWhisper 与混淆机制说明。"
+      "summary": "从 VLESS、Trojan 等现代传输协议及双协议容灾设计角度分析抗干扰能力，注明实测尚未核实。"
     },
     {
       "path": "recommend/ai/index.html",
       "title": "AI 工具访问对 VPN 节点与 IP 纯净度的要求",
       "keywords": "AI专用VPN节点,ChatGPT节点,Claude VPN",
       "category": "机场推荐",
-      "summary": "解析访问 ChatGPT、Claude 与海外 AI API 时为何容易触发风控验证，以及选节点时的核查要点。"
+      "summary": "解析访问 ChatGPT、Claude 与海外 AI API 时为何容易触发风控验证，以及挑选机场节点时的注意事项。"
     },
     {
       "path": "recommend/streaming/index.html",
       "title": "流媒体平台对 VPN 节点与 IP 归属的识别逻辑",
       "keywords": "流媒体解锁VPN,Netflix节点,DNS防泄露",
       "category": "机场推荐",
-      "summary": "了解主流流媒体如何检测数据中心 IP 与 DNS 泄露，区分官方流媒体声明与真实未核实状态。"
+      "summary": "了解 Netflix、YouTube 等流媒体如何检测数据中心 IP 与 DNS 泄露，理性看待解锁宣传。"
     },
     {
       "path": "compare/index.html",
-      "title": "VPN 与机场参数横向比较工具：价格、协议、设备数对比",
-      "keywords": "VPN对比,机场对比,横向比较工具",
+      "title": "机场与 VPN 参数横向比较工具：价格、流量、每 GB 成本对比",
+      "keywords": "机场对比,VPN对比,横向比较工具",
       "category": "机场对比",
-      "summary": "在线横向对比 2–4 家 VPN 与节点服务，涵盖价格、套餐流量、节点地区、支持协议、设备数量、优缺点与未核实实测提示。"
+      "summary": "在线横向对比 14 家机场节点服务（2–4 家同屏），涵盖价格、流量、每 GB 单价、专线/中转线路、协议、设备限制与官网直达链接。"
     },
     {
       "path": "ranking/overall/index.html",
-      "title": "VPN 机场综合排行榜：基于公开官方资料与透明度评估",
+      "title": "VPN 机场综合排行榜：基于公开参考资料与参数透明度评估",
       "keywords": "vpn机场,机场排行,VPN排行榜",
       "category": "综合排行榜",
-      "summary": "公开透明的 VPN 与机场服务综合排行榜：仅使用价格透明度、隐私审计、计费灵活性与协议现代性四项可核验维度，严禁虚构测速。"
+      "summary": "基于 14 家机场公开价格、月度流量灵活性、套餐透明度与协议现代性四项规则生成的综合排行榜，未核实测速不参与打分。"
     },
     {
       "path": "ranking/value/index.html",
       "title": "性价比机场与单价核算排行榜：月付/年付/倍率对比",
-      "keywords": "性价比机场,每GB单价,VPN性价比排行",
+      "keywords": "性价比机场,每GB单价,机场性价比排行",
       "category": "排行榜",
-      "summary": "提供官方性价比排行与每 GB 成本核算工具：严格区分月付、年付、不限时流量包与节点倍率折算，不将未核实套餐强行排序。"
+      "summary": "按真实月付每 GB 单价对 14 家机场自动排序（微风网络 ¥0.040/GB、飞猫云月付 ¥0.046/GB、飞V ¥0.049/GB），严格区分年付折算与不限时流量包。"
     },
     {
       "path": "ranking/budget/index.html",
-      "title": "低预算 VPN 价格对比榜：月付与长期方案门槛整理",
-      "keywords": "便宜VPN排行榜,低预算机场",
+      "title": "低预算机场价格对比榜：月付、年付折算与不限时门槛",
+      "keywords": "便宜VPN排行榜,低预算机场,便宜梯子",
       "category": "排行榜",
-      "summary": "按真实起步门槛与单月现金支出排序的低预算 VPN 榜单，清楚区分 0 元免费档、$2 周付、€5 月付与 2 年预付门槛。"
+      "summary": "按起步标价从低到高排序 14 家机场，清楚标注 ¥4.9 纯月付、¥7 年付折算与 ¥20–¥30 专线起步门槛。"
     },
     {
       "path": "ranking/stable/index.html",
-      "title": "VPN 协议与基础架构稳定性对比榜",
-      "keywords": "稳定机场排行榜,抗干扰VPN协议",
+      "title": "专线架构与协议稳定性对比榜",
+      "keywords": "稳定机场排行榜,IEPL专线,VLESS协议",
       "category": "排行榜",
-      "summary": "从 WireGuard 架构、Stealth/NordWhisper 抗审查混淆协议、RAM-only 无盘节点维度对比稳定性潜力（注明实测尚未核实）。"
+      "summary": "从 VLESS/Trojan 现代抗干扰协议支持与 IEPL/IPLC 专线架构标注维度对比 14 家机场潜力（实测网速标注尚未核实）。"
     },
     {
-      "path": "airport/mullvad-vpn/index.html",
-      "title": "Mullvad VPN 品牌资料页：官方价格、设备限制与协议清单",
-      "keywords": "Mullvad VPN,VPN资料,Mullvad VPN价格",
+      "path": "airport/breezenet/index.html",
+      "title": "微风网络 Breezenet 品牌档案：价格 ¥8 / 月起（进阶 ¥18 / 月）、流量与直达入口",
+      "keywords": "微风网络 Breezenet,机场档案,微风网络 Breezenet价格,微风网络 Breezenet怎么样",
       "category": "品牌档案",
-      "summary": "查看 Mullvad VPN 的官方公开价格（€5 / 月（固定单价））、支持协议（WireGuard/OpenVPN/DAITA（抗流量分析）/Bridge 模式）、设备限制与尚未核实字段清单。"
+      "summary": "查看 微风网络 Breezenet 的套餐价格（¥8 / 月起（进阶 ¥18 / 月））、月度流量（200 GB/月起（进阶 500 GB/月））、每 GB 成本（约 ¥0.040 / GB（按入门月付 ¥8 ÷ 200GB 计））、设备限制与官网直达链接。"
     },
     {
-      "path": "airport/proton-vpn/index.html",
-      "title": "Proton VPN 品牌资料页：官方价格、设备限制与协议清单",
-      "keywords": "Proton VPN,VPN资料,Proton VPN价格",
+      "path": "airport/muguang/index.html",
+      "title": "暮光网络 品牌档案：价格 ¥20 / 月起（进阶 ¥38 / 月）、流量与直达入口",
+      "keywords": "暮光网络,机场档案,暮光网络价格,暮光网络怎么样",
       "category": "品牌档案",
-      "summary": "查看 Proton VPN 的官方公开价格（免费版 $0 / Plus 月付 $9.99（长周期约 $2.99–$4.49/月））、支持协议（WireGuard/OpenVPN (TCP/UDP)/Stealth（抗审查混淆）/IKEv2/Smart Protocol）、设备限制与尚未核实字段清单。"
+      "summary": "查看 暮光网络 的套餐价格（¥20 / 月起（进阶 ¥38 / 月））、月度流量（120 GB/月起（进阶 300 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥20 ÷ 120GB））、设备限制与官网直达链接。"
     },
     {
-      "path": "airport/surfshark/index.html",
-      "title": "Surfshark 品牌资料页：官方价格、设备限制与协议清单",
-      "keywords": "Surfshark,VPN资料,Surfshark价格",
+      "path": "airport/feimaoyun/index.html",
+      "title": "飞猫云 品牌档案：价格 年付折算 ¥7/月起 · 纯月付 ¥16/月（350GB）、流量与直达入口",
+      "keywords": "飞猫云,机场档案,飞猫云价格,飞猫云怎么样",
       "category": "品牌档案",
-      "summary": "查看 Surfshark 的官方公开价格（2 年付折合约 $2.49/月起（月付 Starter 约 $16.45/月））、支持协议（WireGuard/OpenVPN/IKEv2/IPsec）、设备限制与尚未核实字段清单。"
+      "summary": "查看 飞猫云 的套餐价格（年付折算 ¥7/月起 · 纯月付 ¥16/月（350GB））、月度流量（150 GB/月起（月付畅享版 350 GB/月））、每 GB 成本（纯月付约 ¥0.046/GB（¥16÷350GB）；年付折算约 ¥0.047/GB）、设备限制与官网直达链接。"
     },
     {
-      "path": "airport/nordvpn/index.html",
-      "title": "NordVPN 品牌资料页：官方价格、设备限制与协议清单",
-      "keywords": "NordVPN,VPN资料,NordVPN价格",
+      "path": "airport/wuyou/index.html",
+      "title": "无忧 品牌档案：价格 ¥19 / 月起（进阶 ¥36 / 月）、流量与直达入口",
+      "keywords": "无忧,机场档案,无忧价格,无忧怎么样",
       "category": "品牌档案",
-      "summary": "查看 NordVPN 的官方公开价格（2 年付 Basic 约 $2.88–$3.49/月（月付约 $12.99–$14.99/月））、支持协议（NordLynx (WireGuard)/OpenVPN (UDP/TCP)/NordWhisper（混淆协议）/Post-Quantum Encryption）、设备限制与尚未核实字段清单。"
+      "summary": "查看 无忧 的套餐价格（¥19 / 月起（进阶 ¥36 / 月））、月度流量（100 GB/月起（进阶 260 GB/月））、每 GB 成本（¥0.190 / GB（¥19 ÷ 100GB））、设备限制与官网直达链接。"
     },
     {
-      "path": "airport/ivpn/index.html",
-      "title": "IVPN 品牌资料页：官方价格、设备限制与协议清单",
-      "keywords": "IVPN,VPN资料,IVPN价格",
+      "path": "airport/lingmao/index.html",
+      "title": "灵猫 品牌档案：价格 ¥25 / 月起（旗舰 ¥48 / 月）、流量与直达入口",
+      "keywords": "灵猫,机场档案,灵猫价格,灵猫怎么样",
       "category": "品牌档案",
-      "summary": "查看 IVPN 的官方公开价格（Standard 1 周 $2 / 月付 $6 / 年付 $60（$5/月））、支持协议（WireGuard（支持抗量子密钥）/OpenVPN/Multi-hop 多跳/Obfuscation 混淆/SOCKS5）、设备限制与尚未核实字段清单。"
+      "summary": "查看 灵猫 的套餐价格（¥25 / 月起（旗舰 ¥48 / 月））、月度流量（150 GB/月起（旗舰 350 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥25 ÷ 150GB））、设备限制与官网直达链接。"
     },
     {
-      "path": "review/mullvad-vpn/index.html",
-      "title": "Mullvad VPN 深度资料评测与核验报告",
-      "keywords": "Mullvad VPN评测,Mullvad VPN怎么样,Mullvad VPN价格",
-      "category": "深度评测",
-      "summary": "Mullvad VPN 客观评测：官方套餐价格（€5 / 月（固定单价））、协议架构、设备限制、优缺点、购买注意事项及未核实实测提示。"
+      "path": "airport/flashleap/index.html",
+      "title": "闪跃 FlashLeap 品牌档案：价格 ¥24 / 月起（进阶 ¥46 / 月）、流量与直达入口",
+      "keywords": "闪跃 FlashLeap,机场档案,闪跃 FlashLeap价格,闪跃 FlashLeap怎么样",
+      "category": "品牌档案",
+      "summary": "查看 闪跃 FlashLeap 的套餐价格（¥24 / 月起（进阶 ¥46 / 月））、月度流量（150 GB/月起（进阶 360 GB/月））、每 GB 成本（¥0.160 / GB（¥24 ÷ 150GB））、设备限制与官网直达链接。"
     },
     {
-      "path": "review/proton-vpn/index.html",
-      "title": "Proton VPN 深度资料评测与核验报告",
-      "keywords": "Proton VPN评测,Proton VPN怎么样,Proton VPN价格",
-      "category": "深度评测",
-      "summary": "Proton VPN 客观评测：官方套餐价格（免费版 $0 / Plus 月付 $9.99（长周期约 $2.99–$4.49/月））、协议架构、设备限制、优缺点、购买注意事项及未核实实测提示。"
+      "path": "airport/firefly/index.html",
+      "title": "萤火虫（Firefly） 品牌档案：价格 年付折算 ¥8/月 · 标准月付 ¥16/月（160GB）、流量与直达入口",
+      "keywords": "萤火虫（Firefly）,机场档案,萤火虫（Firefly）价格,萤火虫（Firefly）怎么样",
+      "category": "品牌档案",
+      "summary": "查看 萤火虫（Firefly） 的套餐价格（年付折算 ¥8/月 · 标准月付 ¥16/月（160GB））、月度流量（60 GB/月起（标准月付 160 GB/月））、每 GB 成本（标准月付 ¥0.100/GB（¥16÷160GB）；年付折算约 ¥0.133/GB）、设备限制与官网直达链接。"
     },
     {
-      "path": "review/surfshark/index.html",
-      "title": "Surfshark 深度资料评测与核验报告",
-      "keywords": "Surfshark评测,Surfshark怎么样,Surfshark价格",
-      "category": "深度评测",
-      "summary": "Surfshark 客观评测：官方套餐价格（2 年付折合约 $2.49/月起（月付 Starter 约 $16.45/月））、协议架构、设备限制、优缺点、购买注意事项及未核实实测提示。"
+      "path": "airport/kuajiecloud/index.html",
+      "title": "跨界 品牌档案：价格 ¥20 / 月起（旗舰 ¥42 / 月）、流量与直达入口",
+      "keywords": "跨界,机场档案,跨界价格,跨界怎么样",
+      "category": "品牌档案",
+      "summary": "查看 跨界 的套餐价格（¥20 / 月起（旗舰 ¥42 / 月））、月度流量（120 GB/月起（旗舰 320 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥20 ÷ 120GB））、设备限制与官网直达链接。"
     },
     {
-      "path": "review/nordvpn/index.html",
-      "title": "NordVPN 深度资料评测与核验报告",
-      "keywords": "NordVPN评测,NordVPN怎么样,NordVPN价格",
-      "category": "深度评测",
-      "summary": "NordVPN 客观评测：官方套餐价格（2 年付 Basic 约 $2.88–$3.49/月（月付约 $12.99–$14.99/月））、协议架构、设备限制、优缺点、购买注意事项及未核实实测提示。"
+      "path": "airport/yinxingren/index.html",
+      "title": "隐形人 品牌档案：价格 ¥24 / 月起（主力版 ¥48 / 月）、流量与直达入口",
+      "keywords": "隐形人,机场档案,隐形人价格,隐形人怎么样",
+      "category": "品牌档案",
+      "summary": "查看 隐形人 的套餐价格（¥24 / 月起（主力版 ¥48 / 月））、月度流量（144 GB/月起（主力版 350 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥24 ÷ 144GB））、设备限制与官网直达链接。"
     },
     {
-      "path": "review/ivpn/index.html",
-      "title": "IVPN 深度资料评测与核验报告",
-      "keywords": "IVPN评测,IVPN怎么样,IVPN价格",
+      "path": "airport/feiv/index.html",
+      "title": "飞V 品牌档案：价格 ¥4.9 / 月起 · 不限时 200GB ¥29、流量与直达入口",
+      "keywords": "飞V,机场档案,飞V价格,飞V怎么样",
+      "category": "品牌档案",
+      "summary": "查看 飞V 的套餐价格（¥4.9 / 月起 · 不限时 200GB ¥29）、月度流量（100 GB/月（月付） / 200 GB（不限时不清零））、每 GB 成本（月付 ¥0.049/GB（¥4.9÷100GB）；不限时 ¥0.145/GB（单列））、设备限制与官网直达链接。"
+    },
+    {
+      "path": "airport/laddercloud/index.html",
+      "title": "梯子云 LadderCloud 品牌档案：价格 ¥25 / 月起（海量版 ¥48 / 月）、流量与直达入口",
+      "keywords": "梯子云 LadderCloud,机场档案,梯子云 LadderCloud价格,梯子云 LadderCloud怎么样",
+      "category": "品牌档案",
+      "summary": "查看 梯子云 LadderCloud 的套餐价格（¥25 / 月起（海量版 ¥48 / 月））、月度流量（125 GB/月起（最高可达 500 GB））、每 GB 成本（¥0.200 / GB（¥25 ÷ 125GB））、设备限制与官网直达链接。"
+    },
+    {
+      "path": "airport/wavenet/index.html",
+      "title": "浪网 WaveNet 品牌档案：价格 ¥30 / 月起（旗舰 ¥58 / 月）、流量与直达入口",
+      "keywords": "浪网 WaveNet,机场档案,浪网 WaveNet价格,浪网 WaveNet怎么样",
+      "category": "品牌档案",
+      "summary": "查看 浪网 WaveNet 的套餐价格（¥30 / 月起（旗舰 ¥58 / 月））、月度流量（150 GB/月起（旗舰 360 GB/月））、每 GB 成本（¥0.200 / GB（¥30 ÷ 150GB））、设备限制与官网直达链接。"
+    },
+    {
+      "path": "airport/lingdongcloud/index.html",
+      "title": "灵动云 品牌档案：价格 ¥20 / 月起（畅享版 ¥36 / 月）、流量与直达入口",
+      "keywords": "灵动云,机场档案,灵动云价格,灵动云怎么样",
+      "category": "品牌档案",
+      "summary": "查看 灵动云 的套餐价格（¥20 / 月起（畅享版 ¥36 / 月））、月度流量（100 GB/月起（畅享版 260 GB/月））、每 GB 成本（¥0.200 / GB（¥20 ÷ 100GB））、设备限制与官网直达链接。"
+    },
+    {
+      "path": "airport/quanqiuyun/index.html",
+      "title": "全球云 品牌档案：价格 ¥20 / 月起（海量版 ¥38 / 月）、流量与直达入口",
+      "keywords": "全球云,机场档案,全球云价格,全球云怎么样",
+      "category": "品牌档案",
+      "summary": "查看 全球云 的套餐价格（¥20 / 月起（海量版 ¥38 / 月））、月度流量（120 GB/月起（海量版 300 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥20 ÷ 120GB））、设备限制与官网直达链接。"
+    },
+    {
+      "path": "review/breezenet/index.html",
+      "title": "微风网络 Breezenet 深度评测：¥8 / 月起（进阶 ¥18 / 月）、200 GB/月起（进阶 500 GB/月）与注意事项",
+      "keywords": "微风网络 Breezenet评测,微风网络 Breezenet怎么样,微风网络 Breezenet官网",
       "category": "深度评测",
-      "summary": "IVPN 客观评测：官方套餐价格（Standard 1 周 $2 / 月付 $6 / 年付 $60（$5/月））、协议架构、设备限制、优缺点、购买注意事项及未核实实测提示。"
+      "summary": "微风网络 Breezenet 客观评测：参考套餐（¥8 / 月起（进阶 ¥18 / 月））、流量（200 GB/月起（进阶 500 GB/月））、每 GB 成本（约 ¥0.040 / GB（按入门月付 ¥8 ÷ 200GB 计））、优缺点分析与未核实测速提示。"
+    },
+    {
+      "path": "review/muguang/index.html",
+      "title": "暮光网络 深度评测：¥20 / 月起（进阶 ¥38 / 月）、120 GB/月起（进阶 300 GB/月）与注意事项",
+      "keywords": "暮光网络评测,暮光网络怎么样,暮光网络官网",
+      "category": "深度评测",
+      "summary": "暮光网络 客观评测：参考套餐（¥20 / 月起（进阶 ¥38 / 月））、流量（120 GB/月起（进阶 300 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥20 ÷ 120GB））、优缺点分析与未核实测速提示。"
+    },
+    {
+      "path": "review/feimaoyun/index.html",
+      "title": "飞猫云 深度评测：年付折算 ¥7/月起 · 纯月付 ¥16/月（350GB）、150 GB/月起（月付畅享版 350 GB/月）与注意事项",
+      "keywords": "飞猫云评测,飞猫云怎么样,飞猫云官网",
+      "category": "深度评测",
+      "summary": "飞猫云 客观评测：参考套餐（年付折算 ¥7/月起 · 纯月付 ¥16/月（350GB））、流量（150 GB/月起（月付畅享版 350 GB/月））、每 GB 成本（纯月付约 ¥0.046/GB（¥16÷350GB）；年付折算约 ¥0.047/GB）、优缺点分析与未核实测速提示。"
+    },
+    {
+      "path": "review/wuyou/index.html",
+      "title": "无忧 深度评测：¥19 / 月起（进阶 ¥36 / 月）、100 GB/月起（进阶 260 GB/月）与注意事项",
+      "keywords": "无忧评测,无忧怎么样,无忧官网",
+      "category": "深度评测",
+      "summary": "无忧 客观评测：参考套餐（¥19 / 月起（进阶 ¥36 / 月））、流量（100 GB/月起（进阶 260 GB/月））、每 GB 成本（¥0.190 / GB（¥19 ÷ 100GB））、优缺点分析与未核实测速提示。"
+    },
+    {
+      "path": "review/lingmao/index.html",
+      "title": "灵猫 深度评测：¥25 / 月起（旗舰 ¥48 / 月）、150 GB/月起（旗舰 350 GB/月）与注意事项",
+      "keywords": "灵猫评测,灵猫怎么样,灵猫官网",
+      "category": "深度评测",
+      "summary": "灵猫 客观评测：参考套餐（¥25 / 月起（旗舰 ¥48 / 月））、流量（150 GB/月起（旗舰 350 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥25 ÷ 150GB））、优缺点分析与未核实测速提示。"
+    },
+    {
+      "path": "review/flashleap/index.html",
+      "title": "闪跃 FlashLeap 深度评测：¥24 / 月起（进阶 ¥46 / 月）、150 GB/月起（进阶 360 GB/月）与注意事项",
+      "keywords": "闪跃 FlashLeap评测,闪跃 FlashLeap怎么样,闪跃 FlashLeap官网",
+      "category": "深度评测",
+      "summary": "闪跃 FlashLeap 客观评测：参考套餐（¥24 / 月起（进阶 ¥46 / 月））、流量（150 GB/月起（进阶 360 GB/月））、每 GB 成本（¥0.160 / GB（¥24 ÷ 150GB））、优缺点分析与未核实测速提示。"
+    },
+    {
+      "path": "review/firefly/index.html",
+      "title": "萤火虫（Firefly） 深度评测：年付折算 ¥8/月 · 标准月付 ¥16/月（160GB）、60 GB/月起（标准月付 160 GB/月）与注意事项",
+      "keywords": "萤火虫（Firefly）评测,萤火虫（Firefly）怎么样,萤火虫（Firefly）官网",
+      "category": "深度评测",
+      "summary": "萤火虫（Firefly） 客观评测：参考套餐（年付折算 ¥8/月 · 标准月付 ¥16/月（160GB））、流量（60 GB/月起（标准月付 160 GB/月））、每 GB 成本（标准月付 ¥0.100/GB（¥16÷160GB）；年付折算约 ¥0.133/GB）、优缺点分析与未核实测速提示。"
+    },
+    {
+      "path": "review/kuajiecloud/index.html",
+      "title": "跨界 深度评测：¥20 / 月起（旗舰 ¥42 / 月）、120 GB/月起（旗舰 320 GB/月）与注意事项",
+      "keywords": "跨界评测,跨界怎么样,跨界官网",
+      "category": "深度评测",
+      "summary": "跨界 客观评测：参考套餐（¥20 / 月起（旗舰 ¥42 / 月））、流量（120 GB/月起（旗舰 320 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥20 ÷ 120GB））、优缺点分析与未核实测速提示。"
+    },
+    {
+      "path": "review/yinxingren/index.html",
+      "title": "隐形人 深度评测：¥24 / 月起（主力版 ¥48 / 月）、144 GB/月起（主力版 350 GB/月）与注意事项",
+      "keywords": "隐形人评测,隐形人怎么样,隐形人官网",
+      "category": "深度评测",
+      "summary": "隐形人 客观评测：参考套餐（¥24 / 月起（主力版 ¥48 / 月））、流量（144 GB/月起（主力版 350 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥24 ÷ 144GB））、优缺点分析与未核实测速提示。"
+    },
+    {
+      "path": "review/feiv/index.html",
+      "title": "飞V 深度评测：¥4.9 / 月起 · 不限时 200GB ¥29、100 GB/月（月付） / 200 GB（不限时不清零）与注意事项",
+      "keywords": "飞V评测,飞V怎么样,飞V官网",
+      "category": "深度评测",
+      "summary": "飞V 客观评测：参考套餐（¥4.9 / 月起 · 不限时 200GB ¥29）、流量（100 GB/月（月付） / 200 GB（不限时不清零））、每 GB 成本（月付 ¥0.049/GB（¥4.9÷100GB）；不限时 ¥0.145/GB（单列））、优缺点分析与未核实测速提示。"
+    },
+    {
+      "path": "review/laddercloud/index.html",
+      "title": "梯子云 LadderCloud 深度评测：¥25 / 月起（海量版 ¥48 / 月）、125 GB/月起（最高可达 500 GB）与注意事项",
+      "keywords": "梯子云 LadderCloud评测,梯子云 LadderCloud怎么样,梯子云 LadderCloud官网",
+      "category": "深度评测",
+      "summary": "梯子云 LadderCloud 客观评测：参考套餐（¥25 / 月起（海量版 ¥48 / 月））、流量（125 GB/月起（最高可达 500 GB））、每 GB 成本（¥0.200 / GB（¥25 ÷ 125GB））、优缺点分析与未核实测速提示。"
+    },
+    {
+      "path": "review/wavenet/index.html",
+      "title": "浪网 WaveNet 深度评测：¥30 / 月起（旗舰 ¥58 / 月）、150 GB/月起（旗舰 360 GB/月）与注意事项",
+      "keywords": "浪网 WaveNet评测,浪网 WaveNet怎么样,浪网 WaveNet官网",
+      "category": "深度评测",
+      "summary": "浪网 WaveNet 客观评测：参考套餐（¥30 / 月起（旗舰 ¥58 / 月））、流量（150 GB/月起（旗舰 360 GB/月））、每 GB 成本（¥0.200 / GB（¥30 ÷ 150GB））、优缺点分析与未核实测速提示。"
+    },
+    {
+      "path": "review/lingdongcloud/index.html",
+      "title": "灵动云 深度评测：¥20 / 月起（畅享版 ¥36 / 月）、100 GB/月起（畅享版 260 GB/月）与注意事项",
+      "keywords": "灵动云评测,灵动云怎么样,灵动云官网",
+      "category": "深度评测",
+      "summary": "灵动云 客观评测：参考套餐（¥20 / 月起（畅享版 ¥36 / 月））、流量（100 GB/月起（畅享版 260 GB/月））、每 GB 成本（¥0.200 / GB（¥20 ÷ 100GB））、优缺点分析与未核实测速提示。"
+    },
+    {
+      "path": "review/quanqiuyun/index.html",
+      "title": "全球云 深度评测：¥20 / 月起（海量版 ¥38 / 月）、120 GB/月起（海量版 300 GB/月）与注意事项",
+      "keywords": "全球云评测,全球云怎么样,全球云官网",
+      "category": "深度评测",
+      "summary": "全球云 客观评测：参考套餐（¥20 / 月起（海量版 ¥38 / 月））、流量（120 GB/月起（海量版 300 GB/月））、每 GB 成本（约 ¥0.167 / GB（¥20 ÷ 120GB））、优缺点分析与未核实测速提示。"
     },
     {
       "path": "guides/index.html",
@@ -693,7 +1525,7 @@ window.SITE_DATA = {
       "title": "机场节点协议与线路解析：SS/Trojan/VLESS/WireGuard 对比",
       "keywords": "机场节点,vpn节点,Trojan协议,VLESS,WireGuard",
       "category": "博客文章",
-      "summary": "深入浅出讲解 Shadowsocks、Trojan、VLESS、Hysteria2 与 WireGuard（含 NordLynx/Stealth）的工作特点与使用场景。"
+      "summary": "深入浅出讲解 Shadowsocks、Trojan、VLESS、Hysteria2 与 WireGuard 协议的工作特点与使用场景。"
     },
     {
       "path": "blog/how-to-avoid-runaway-airports/index.html",

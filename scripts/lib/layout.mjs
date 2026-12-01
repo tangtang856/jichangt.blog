@@ -74,7 +74,7 @@ export function renderPage({
     { id: "home", label: "首页", file: "index.html" },
     { id: "recommend", label: "机场推荐", file: "recommend/index.html" },
     { id: "ranking", label: "机场排行", file: "ranking/overall/index.html" },
-    { id: "review", label: "机场评测", file: "review/mullvad-vpn/index.html" },
+    { id: "review", label: "机场评测", file: "review/breezenet/index.html" },
     { id: "compare", label: "机场对比", file: "compare/index.html" },
     { id: "guides", label: "使用教程", file: "guides/index.html" },
     { id: "blog", label: "博客文章", file: "blog/index.html" }
@@ -204,7 +204,7 @@ export function renderPage({
   <div class="search-modal" id="site-search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
     <div class="search-dialog">
       <div class="search-head">
-        <input id="site-search-input" type="search" placeholder="搜索关键词：性价比机场、Mullvad、WireGuard、iOS 教程..." aria-label="输入搜索词">
+        <input id="site-search-input" type="search" placeholder="搜索关键词：性价比机场、微风网络、飞猫云、iOS 教程..." aria-label="输入搜索词">
         <button type="button" class="btn btn-outline btn-sm" data-close-search>关闭</button>
       </div>
       <div class="search-results" id="site-search-results"></div>

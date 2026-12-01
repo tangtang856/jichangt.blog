@@ -33,7 +33,7 @@
 1. 网站验证通过后，在左侧菜单进入 **Sitemaps → Submit sitemap**。
 2. 提交完整地址：
    - `https://jichangt.blog/sitemap-index.xml`
-3. 确认状态变为 **Success** 且已解析 URL 数量与当前站点一致（当前共 45 个可索引页面，已自动排除 `404.html`）。
+3. 确认状态变为 **Success** 且已解析 URL 数量与当前站点一致（当前共 63 个可索引页面，已自动排除 `404.html`）。
 
 ### 3. IndexNow 验证与增量提交
 1. 确认项目根目录存在 Key 文本文件（查看 `indexnow.config.json` 中的 `key` 字段，例如 `<key>.txt`），上线后通过浏览器访问 `https://jichangt.blog/<key>.txt` 确认返回纯文本 Key。

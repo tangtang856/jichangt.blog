@@ -17,8 +17,8 @@ export function buildContentAndTrustPages(db) {
       summary: "Windows 桌面端的核心差异在于「官方专属 VPN 客户端」与「第三方多协议内核客户端（如 Clash Verge Rev / v2rayN）」。理解系统代理与虚拟网卡 TUN 模式的边界，能解决 90% 的终端、游戏或桌面应用不走代理问题。",
       sections: [
         {
-          h2: "一、区分两类客户端：官方客户端 vs 通用代理客户端",
-          p: "如果你选用的是 Mullvad、Proton VPN、Surfshark 或 NordVPN 等商业 VPN，直接从官网下载安装 Windows 安装包（.exe/.msi）即可，它们默认通过虚拟网卡接管系统全部加密流量。如果你使用的是提供 Shadowsocks/VLESS/Trojan 订阅链接的代理机场，则需要通过开源客户端（如 Clash Verge Rev、v2rayN）导入订阅链接。"
+          h2: "一、区分两类客户端：通用代理客户端 vs 自研客户端",
+          p: "绝大多数机场节点（如微风网络、飞猫云、隐形人、闪跃、全球云等）都提供标准订阅链接，在 Windows 上推荐下载开源通用客户端 Clash Verge Rev 或 v2rayN 导入订阅即可使用；部分提供自研集成客户端的服务（如浪网 WaveNet）可直接登录软件使用，但闭源软件建议谨慎核查来源。"
         },
         {
           h2: "二、系统代理与 TUN 模式的正确切换时机",
@@ -81,8 +81,8 @@ export function buildContentAndTrustPages(db) {
           p: "购买或借用第三方共享 Apple ID 时，最大的安全风险是误在系统「设置 → 顶部 Apple ID（iCloud）」登录，这会导致他人远程锁定设备（开启丢失模式勒索）或同步你的私密照片通讯录。正确做法是：仅在 App Store 右上角头像内退出并登录外区账号，或自行注册个人专属外区 Apple ID 并绑定双重认证。"
         },
         {
-          h2: "二、官方 VPN 客户端 vs 通用网络工具",
-          p: "商业 VPN（如 Mullvad、Proton VPN、Surfshark、NordVPN）在海外区 App Store 均可免费下载，登录后一键连接即可，无需额外购买客户端应用。若你使用的是按流量计费的代理机场订阅，则通常需要一次性购买 Shadowrocket、Stash 或 Quantumult X 等第三方规则工具。"
+          h2: "二、客户端选择：Shadowrocket / Stash 等规则工具",
+          p: "绝大多数按流量计费的机场订阅（VLESS / Trojan / Shadowsocks）在 iOS 端需使用外区 Apple ID 一次性购买 Shadowrocket、Stash 或 Quantumult X 等第三方规则工具，再复制机场控制台的一键订阅链接导入即可。若品牌提供独立封装客户端，也需从官网指引的合规渠道获取。"
         },
         {
           h2: "三、iOS 端省电与规则分流建议",
@@ -264,24 +264,24 @@ export function buildContentAndTrustPages(db) {
       directAnswer: "选择机场或 VPN 的核心原则是：先定需求（隐私办公 / AI 开发 / 轻量查阅），再定付费周期（首次永远优先月付或免费/周付试错），最后核验协议与设备限制，绝不因为宣传海报上的“不限速、永久用”一次性预付大额年费。",
       blocks: [
         {
-          h2: "第一步：明确你是需要「商业 VPN」还是「代理机场」",
-          p: "如果你希望开箱即用、重视公司主体透明度与安全审计，且设备都在标准桌面/移动环境，商业 VPN（如 Mullvad、Proton VPN、IVPN）更稳妥；如果你更习惯 Clash/Shadowrocket 精细分流与按月小流量计费，才会涉及代理协议机场。"
+          h2: "第一步：明确你是需要「纯月付平价机场」还是「IEPL/IPLC 专线机场」",
+          p: "如果日常只是查资料与轻度视频，¥4.9–¥16/月的平价机场（如飞V、微风网络、飞猫云畅享月付版）即可满足；如果是高频率跨境办公或对晚高峰稳定性敏感，再重点比较隐形人、闪跃 FlashLeap、灵猫、跨界等专线定位方案。"
         },
         {
           h2: "第二步：核对同时在线设备与客户端生态",
-          p: "统计自己手头常驻设备数量：手机 + 电脑通常至少需要 2 台，加上平板或备用机可能需要 5 台以上。例如 Mullvad 与 IVPN Standard 支持 5 台，Proton VPN Plus 与 NordVPN 支持 10 台，Surfshark 不限设备数。"
+          p: "统计自己手头常驻设备数量：手机 + 电脑通常至少需要 2 台，加上平板或备用机可能需要 4–6 台。例如飞V、萤火虫入门档为 3 台，微风、暮光、无忧等入门档为 4 台，隐形人与浪网 WaveNet 支持 5–8 台设备。"
         },
         {
-          h2: "第三步：看懂真实账单周期，警惕“折合月均”文字游戏",
-          p: "许多海外商业 VPN 首屏显示 $2.49–$2.99/月，前提往往是一次性预付 24 个月费用，且两年后按原价自动续费；而固定月付（如 Mullvad €5/月）虽然标价数字看起来更高，但总现金支出反而可控。"
+          h2: "第三步：看懂真实账单周期，警惕“年付折算”文字游戏",
+          p: "部分服务商标注的低起步价（如飞猫云 ¥7/月起、萤火虫 ¥8/月起）属于年付折算月均价；而纯月付（如微风网络 ¥8/月、飞V ¥4.9/月）才能真正做到按月低现金试错。"
         },
         {
           h2: "第四步：核验协议支持与抗干扰备份能力",
-          p: "WireGuard 是目前性能效率极高的现代协议，但单一 UDP 协议在部分受限网络环境下可能被阻断，因此具备混淆/抗审查备份协议（如 Stealth、NordWhisper 或 Bridge 模式）尤为关键。"
+          p: "优先选择支持 VLESS、Trojan 或具备双协议切换（如全球云支持 VLESS / Trojan 双协议）的服务，以降低单一协议特征受限带来的断连风险。"
         },
         {
-          h2: "第五步：检查支付隐私与退款机制",
-          p: "仔细查看是否需要实名信息、是否提供 14 天或 30 天退款保障，以及特定加密货币支付是否排除在退款范围内（例如 Mullvad 现金支付不支持退款）。"
+          h2: "第五步：检查优惠码、支付方式与账号安全",
+          p: "结账前核对是否有可用优惠码（如 weifeng90、flycat888、wuyou666、shanyue、yxr888、tt88），并使用独立备用邮箱注册，避免复用核心个人密码。"
         },
         {
           h2: "第六步：小成本实测自己的本地网络",
@@ -338,8 +338,8 @@ export function buildContentAndTrustPages(db) {
           p: "部分服务商出售“不限时 200GB 套餐”，虽然流量不清零，但仍可能附带“超过 90 天未活跃自动回收账号”或“仅限低优先级中转节点”等条款。它属于一次性消耗包，绝不能直接与按月重置的订阅相比较。"
         },
         {
-          h2: "四、不限流量商业 VPN 怎么对比性价比？",
-          p: "由于 Mullvad、Proton VPN、Surfshark 等不限月流量，无法用固定 GB 做除法。最客观的对比方式是看「真实月度支出 ÷ 同时在线设备数」：如果你有 8 台设备，不限设备的 Surfshark 2 年付分摊成本会显著低于只允许 5 台设备的单月方案。"
+          h2: "四、不限时流量包适合哪类人？",
+          p: "如果你已有主力节点、只是偶尔出差或低频应急，可以选择类似飞V ¥29/200GB 的不限时流量包，避免月租过期作废；但需留意不限时套餐通常不能直接按月付公式与其他包月产品混排。"
         }
       ],
       relatedRecommend: { label: "使用在线每 GB 成本计算器", file: "ranking/value/index.html" }
@@ -348,25 +348,25 @@ export function buildContentAndTrustPages(db) {
       slug: "airport-node-protocols-compared",
       title: "机场节点协议与线路解析：SS/Trojan/VLESS/WireGuard 对比 | jichangt.blog",
       h1: "机场节点常用协议与线路架构全解析",
-      desc: "深入浅出讲解 Shadowsocks、Trojan、VLESS、Hysteria2 与 WireGuard（含 NordLynx/Stealth）的工作特点与使用场景。",
+      desc: "深入浅出讲解 Shadowsocks、Trojan、VLESS、Hysteria2 与 WireGuard 协议的工作特点与使用场景。",
       kw: "机场节点,vpn节点,Trojan协议,VLESS,WireGuard",
-      directAnswer: "主流 VPN 与机场节点协议并无绝对“最强”之分：WireGuard 以极简代码、高吞吐与低功耗成为商业 VPN 首选；Trojan 与 VLESS（配合 Reality/XTLS）注重伪装正常 HTTPS 流量特征；Hysteria2 基于 QUIC 优化高丢包弱网环境；而传统 Shadowsocks 则逐步向 AEAD2022 演进。",
+      directAnswer: "主流 VPN 与机场节点协议并无绝对“最强”之分：WireGuard 以极简代码、高吞吐与低功耗著称；Trojan 与 VLESS（配合 Reality/XTLS）注重伪装正常 HTTPS 流量特征；Hysteria2 基于 QUIC 优化高丢包弱网环境；而 Shadowsocks 则以轻量省电见长。",
       blocks: [
         {
-          h2: "1. WireGuard（及 NordLynx 等商业变体）",
-          p: "特点是内核级转发效率高、移动切换无感、代码库极精简易于审计。弱点是原生 UDP 握手特征较明显，在严格限制 UDP 或深度包检测环境中往往需要搭配桥接或混淆层。"
+          h2: "1. WireGuard（隧道级现代协议）",
+          p: "特点是内核级转发效率高、移动切换无感、代码库极精简易于审计。弱点是原生 UDP 握手特征较明显，在严格限制 UDP 或深度包检测环境中往往需要搭配混淆层。"
         },
         {
           h2: "2. Trojan 与 VLESS + Reality",
-          p: "这类代理协议的核心思路是把代理数据包裹在标准 TLS 1.3 加密流量中，模拟常规 HTTPS 网站访问特征。Reality 更是省去了自备域名与暴露 TLS 证书特征的烦恼，常见于现代节点分发体系。"
+          p: "这类代理协议的核心思路是把代理数据包裹在标准 TLS 1.3 加密流量中，模拟常规 HTTPS 网站访问特征（如微风网络、暮光、浪网、灵动云、全球云均有采用）。"
         },
         {
           h2: "3. Hysteria2（基于 QUIC / UDP）",
-          p: "针对跨国长距离高丢包链路设计的拥塞控制方案，在晚高峰丢包严重的公网上往往能跑出更高的瞬时带宽；但部分地区运营商会对大流量 UDP 进行 QoS 限速，导致表现因地而异。"
+          p: "针对跨国长距离高丢包链路设计的拥塞控制方案，在晚高峰丢包严重的公网上往往能跑出更高的瞬时带宽；但部分地区运营商会对大流量 UDP 进行 QoS 限速，导致表现因地制宜。"
         },
         {
-          h2: "4. Stealth 与专用混淆协议",
-          p: "如 Proton VPN 的 Stealth 协议基于 TLS 伪装，旨在绕过常规 VPN 特征拦截。对于不想手动折腾订阅参数的新手，选择自带多协议自动切换（Smart Protocol）的官方客户端会省心很多。"
+          h2: "4. Shadowsocks（轻量通用协议）",
+          p: "如跨界、无忧等依然保留或支持 Shadowsocks/AEAD，优势在于几乎全平台客户端与软路由完美兼容、CPU 加密开销极低。"
         }
       ],
       relatedRecommend: { label: "查看高稳定性与抗干扰专题", file: "recommend/stable/index.html" }
@@ -548,7 +548,7 @@ export function buildContentAndTrustPages(db) {
       answer: "节点倍率（Multiplier）是指当你通过该节点传输 1GB 真实数据时，机场后台会按「1GB × 倍率」扣除你套餐中的可用流量额度。",
       detail: [
         "例如：你使用标注「2x」的专线节点下载了 10GB 视频，后台会扣除 20GB 套餐流量；如果使用标注「0.5x」的低成本节点下载 10GB，则仅扣除 5GB。",
-        "因此，比较不同按流量计费机场的价格时，必须把常用节点的倍率除进总流量中（可用我们的性价比单价计算器直接换算）。商业 VPN（如 Mullvad、Proton VPN）一般不限流量且没有倍率概念。"
+        "因此，比较不同按流量计费机场的价格时，必须把常用节点的倍率除进总流量中（可用我们的性价比单价计算器直接换算）。"
       ],
       guideLink: { label: "前往每 GB 单价计算器与排行榜", file: "ranking/value/index.html" }
     },
@@ -561,7 +561,7 @@ export function buildContentAndTrustPages(db) {
       answer: "系统代理仅在操作系统里登记一个 HTTP/SOCKS 代理地址，是否遵循由每个软件自己决定；TUN 模式则创建一块虚拟网卡，从网络层强制接管几乎所有程序的流量。",
       detail: [
         "日常仅用浏览器查资料时，开启系统代理轻量且无需管理员权限；当你运行终端命令（git/npm/curl）、游戏客户端、UWP 应用或部分忽略系统设置的桌面工具时，必须开启 TUN 模式。",
-        "注意：商业 VPN 客户端（如 WireGuard、Mullvad、NordVPN）默认工作的就是类似 TUN 的虚拟网卡隧道模式。"
+        "注意：系统级商业 VPN 客户端默认工作的也是虚拟网卡隧道模式；在 Clash/Sing-box 中开启 TUN 模式即可获得同等的全局接管效果。"
       ],
       guideLink: { label: "查看 Windows 与 macOS 教程配置细节", file: "guides/windows/index.html" }
     },
@@ -586,7 +586,7 @@ export function buildContentAndTrustPages(db) {
       kw: "DNS泄露,分流规则,VPN隐私保护",
       answer: "DNS 泄露是指你的网络流量虽然已经走上了加密隧道，但把“我要访问哪个域名”的 DNS 查询请求仍然明文发给了本地网络运营商，从而暴露访问意图或拿到错误的污染 IP。",
       detail: [
-        "现代商业 VPN 客户端（如 Mullvad、Proton VPN、IVPN）通常内置强制隧道 DNS（Tunnel DNS）防止泄露；在第三方分流客户端中，则需要正确配置 Fake-IP 或远程 DoH（DNS over HTTPS）分流规则。",
+        "在 Clash、Shadowrocket 或 Sing-box 分流客户端中，需要正确配置 Fake-IP 或远程 DoH（DNS over HTTPS）分流规则以防止本地运营商泄露或污染解析。",
         "正确配置后，国内域名走本地解析保证秒开，境外域名统一交由远端安全解析。"
       ],
       guideLink: { label: "查看 iOS 与 Android 分流配置教程", file: "guides/ios/index.html" }

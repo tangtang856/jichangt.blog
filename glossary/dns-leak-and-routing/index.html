@@ -34,7 +34,7 @@
         <a class="nav-link" href="../../index.html">首页</a>
         <a class="nav-link" href="../../recommend/index.html">机场推荐</a>
         <a class="nav-link" href="../../ranking/overall/index.html">机场排行</a>
-        <a class="nav-link" href="../../review/mullvad-vpn/index.html">机场评测</a>
+        <a class="nav-link" href="../../review/breezenet/index.html">机场评测</a>
         <a class="nav-link" href="../../compare/index.html">机场对比</a>
         <a class="nav-link" href="../../guides/index.html">使用教程</a>
         <a class="nav-link active" href="../../blog/index.html">博客文章</a>
@@ -62,7 +62,7 @@
           <p style="margin:0">DNS 泄露是指你的网络流量虽然已经走上了加密隧道，但把“我要访问哪个域名”的 DNS 查询请求仍然明文发给了本地网络运营商，从而暴露访问意图或拿到错误的污染 IP。</p>
         </div>
         <h2>详细原理解析</h2>
-        <p>现代商业 VPN 客户端（如 Mullvad、Proton VPN、IVPN）通常内置强制隧道 DNS（Tunnel DNS）防止泄露；在第三方分流客户端中，则需要正确配置 Fake-IP 或远程 DoH（DNS over HTTPS）分流规则。</p>
+        <p>在 Clash、Shadowrocket 或 Sing-box 分流客户端中，需要正确配置 Fake-IP 或远程 DoH（DNS over HTTPS）分流规则以防止本地运营商泄露或污染解析。</p>
         <p>正确配置后，国内域名走本地解析保证秒开，境外域名统一交由远端安全解析。</p>
         <h2>关联教程与实战页面</h2>
         <ul>
@@ -128,7 +128,7 @@
   <div class="search-modal" id="site-search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
     <div class="search-dialog">
       <div class="search-head">
-        <input id="site-search-input" type="search" placeholder="搜索关键词：性价比机场、Mullvad、WireGuard、iOS 教程..." aria-label="输入搜索词">
+        <input id="site-search-input" type="search" placeholder="搜索关键词：性价比机场、微风网络、飞猫云、iOS 教程..." aria-label="输入搜索词">
         <button type="button" class="btn btn-outline btn-sm" data-close-search>关闭</button>
       </div>
       <div class="search-results" id="site-search-results"></div>

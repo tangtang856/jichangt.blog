@@ -4,21 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>机场节点协议与线路解析：SS/Trojan/VLESS/WireGuard 对比 | jichangt.blog</title>
-  <meta name="description" content="深入浅出讲解 Shadowsocks、Trojan、VLESS、Hysteria2 与 WireGuard（含 NordLynx/Stealth）的工作特点与使用场景。">
+  <meta name="description" content="深入浅出讲解 Shadowsocks、Trojan、VLESS、Hysteria2 与 WireGuard 协议的工作特点与使用场景。">
   <meta name="keywords" content="机场节点,vpn节点,Trojan协议,VLESS,WireGuard">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://jichangt.blog/blog/airport-node-protocols-compared/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
   <meta property="og:title" content="机场节点协议与线路解析：SS/Trojan/VLESS/WireGuard 对比 | jichangt.blog">
-  <meta property="og:description" content="深入浅出讲解 Shadowsocks、Trojan、VLESS、Hysteria2 与 WireGuard（含 NordLynx/Stealth）的工作特点与使用场景。">
+  <meta property="og:description" content="深入浅出讲解 Shadowsocks、Trojan、VLESS、Hysteria2 与 WireGuard 协议的工作特点与使用场景。">
   <meta property="og:url" content="https://jichangt.blog/blog/airport-node-protocols-compared/">
   <meta property="og:site_name" content="机场图鉴 · jichangt.blog">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="机场节点协议与线路解析：SS/Trojan/VLESS/WireGuard 对比 | jichangt.blog">
-  <meta name="twitter:description" content="深入浅出讲解 Shadowsocks、Trojan、VLESS、Hysteria2 与 WireGuard（含 NordLynx/Stealth）的工作特点与使用场景。">
+  <meta name="twitter:description" content="深入浅出讲解 Shadowsocks、Trojan、VLESS、Hysteria2 与 WireGuard 协议的工作特点与使用场景。">
   <link rel="stylesheet" href="../../css/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"机场节点常用协议与线路架构全解析","description":"深入浅出讲解 Shadowsocks、Trojan、VLESS、Hysteria2 与 WireGuard（含 NordLynx/Stealth）的工作特点与使用场景。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"jichangt.blog 编辑部"},"publisher":{"@type":"Organization","name":"jichangt.blog"},"mainEntityOfPage":"https://jichangt.blog/blog/airport-node-protocols-compared/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"机场节点常用协议与线路架构全解析","description":"深入浅出讲解 Shadowsocks、Trojan、VLESS、Hysteria2 与 WireGuard 协议的工作特点与使用场景。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"jichangt.blog 编辑部"},"publisher":{"@type":"Organization","name":"jichangt.blog"},"mainEntityOfPage":"https://jichangt.blog/blog/airport-node-protocols-compared/"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangt.blog/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://jichangt.blog/blog/"},{"@type":"ListItem","position":3,"name":"机场节点常用协议与线路架构全解析","item":"https://jichangt.blog/blog/airport-node-protocols-compared/"}]}</script>
 </head>
 <body>
@@ -34,7 +34,7 @@
         <a class="nav-link" href="../../index.html">首页</a>
         <a class="nav-link" href="../../recommend/index.html">机场推荐</a>
         <a class="nav-link" href="../../ranking/overall/index.html">机场排行</a>
-        <a class="nav-link" href="../../review/mullvad-vpn/index.html">机场评测</a>
+        <a class="nav-link" href="../../review/breezenet/index.html">机场评测</a>
         <a class="nav-link" href="../../compare/index.html">机场对比</a>
         <a class="nav-link" href="../../guides/index.html">使用教程</a>
         <a class="nav-link active" href="../index.html">博客文章</a>
@@ -52,7 +52,7 @@
     <section class="page-head">
       <div class="container">
         <h1>机场节点常用协议与线路架构全解析</h1>
-        <p class="section-subtitle">深入浅出讲解 Shadowsocks、Trojan、VLESS、Hysteria2 与 WireGuard（含 NordLynx/Stealth）的工作特点与使用场景。</p>
+        <p class="section-subtitle">深入浅出讲解 Shadowsocks、Trojan、VLESS、Hysteria2 与 WireGuard 协议的工作特点与使用场景。</p>
         <div class="page-meta">
           <span>栏目：选型指南</span>
           <span>发布日期：2026-12-01</span>
@@ -64,12 +64,12 @@
       <article class="article-body">
         <div class="callout">
           <div class="callout-title">直接结论</div>
-          <p style="margin:0">主流 VPN 与机场节点协议并无绝对“最强”之分：WireGuard 以极简代码、高吞吐与低功耗成为商业 VPN 首选；Trojan 与 VLESS（配合 Reality/XTLS）注重伪装正常 HTTPS 流量特征；Hysteria2 基于 QUIC 优化高丢包弱网环境；而传统 Shadowsocks 则逐步向 AEAD2022 演进。</p>
+          <p style="margin:0">主流 VPN 与机场节点协议并无绝对“最强”之分：WireGuard 以极简代码、高吞吐与低功耗著称；Trojan 与 VLESS（配合 Reality/XTLS）注重伪装正常 HTTPS 流量特征；Hysteria2 基于 QUIC 优化高丢包弱网环境；而 Shadowsocks 则以轻量省电见长。</p>
         </div>
-        <h2>1. WireGuard（及 NordLynx 等商业变体）</h2><p>特点是内核级转发效率高、移动切换无感、代码库极精简易于审计。弱点是原生 UDP 握手特征较明显，在严格限制 UDP 或深度包检测环境中往往需要搭配桥接或混淆层。</p>
-        <h2>2. Trojan 与 VLESS + Reality</h2><p>这类代理协议的核心思路是把代理数据包裹在标准 TLS 1.3 加密流量中，模拟常规 HTTPS 网站访问特征。Reality 更是省去了自备域名与暴露 TLS 证书特征的烦恼，常见于现代节点分发体系。</p>
-        <h2>3. Hysteria2（基于 QUIC / UDP）</h2><p>针对跨国长距离高丢包链路设计的拥塞控制方案，在晚高峰丢包严重的公网上往往能跑出更高的瞬时带宽；但部分地区运营商会对大流量 UDP 进行 QoS 限速，导致表现因地而异。</p>
-        <h2>4. Stealth 与专用混淆协议</h2><p>如 Proton VPN 的 Stealth 协议基于 TLS 伪装，旨在绕过常规 VPN 特征拦截。对于不想手动折腾订阅参数的新手，选择自带多协议自动切换（Smart Protocol）的官方客户端会省心很多。</p>
+        <h2>1. WireGuard（隧道级现代协议）</h2><p>特点是内核级转发效率高、移动切换无感、代码库极精简易于审计。弱点是原生 UDP 握手特征较明显，在严格限制 UDP 或深度包检测环境中往往需要搭配混淆层。</p>
+        <h2>2. Trojan 与 VLESS + Reality</h2><p>这类代理协议的核心思路是把代理数据包裹在标准 TLS 1.3 加密流量中，模拟常规 HTTPS 网站访问特征（如微风网络、暮光、浪网、灵动云、全球云均有采用）。</p>
+        <h2>3. Hysteria2（基于 QUIC / UDP）</h2><p>针对跨国长距离高丢包链路设计的拥塞控制方案，在晚高峰丢包严重的公网上往往能跑出更高的瞬时带宽；但部分地区运营商会对大流量 UDP 进行 QoS 限速，导致表现因地制宜。</p>
+        <h2>4. Shadowsocks（轻量通用协议）</h2><p>如跨界、无忧等依然保留或支持 Shadowsocks/AEAD，优势在于几乎全平台客户端与软路由完美兼容、CPU 加密开销极低。</p>
         <h2>相关专题与工具推荐</h2>
         <ul>
           <li><a href="../../recommend/stable/index.html">查看高稳定性与抗干扰专题</a></li>
@@ -143,7 +143,7 @@
   <div class="search-modal" id="site-search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
     <div class="search-dialog">
       <div class="search-head">
-        <input id="site-search-input" type="search" placeholder="搜索关键词：性价比机场、Mullvad、WireGuard、iOS 教程..." aria-label="输入搜索词">
+        <input id="site-search-input" type="search" placeholder="搜索关键词：性价比机场、微风网络、飞猫云、iOS 教程..." aria-label="输入搜索词">
         <button type="button" class="btn btn-outline btn-sm" data-close-search>关闭</button>
       </div>
       <div class="search-results" id="site-search-results"></div>
