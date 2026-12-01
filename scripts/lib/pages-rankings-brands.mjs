@@ -112,10 +112,15 @@ function rankingLayout({
         .join("\n      ")}
 
       <h2>数据来源与核验时间</h2>
-      <p>更新时间：${esc(db.metadata.lastUpdated)}。本榜单价格、流量及线路类型引用自参考来源：</p>
-      <ul>
-        ${allSources.slice(0, 14).map((u) => `<li><a href="${esc(u)}" rel="nofollow noopener" target="_blank">${esc(u)}</a></li>`).join("\n        ")}
-      </ul>
+      <p>更新时间：${esc(db.metadata.lastUpdated)}。以下为全部 14 家品牌官方直达与核验入口：</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem">
+        ${sortedAirports
+          .map(
+            (a) =>
+              `<a class="btn btn-outline btn-sm" href="${esc(a.affiliateUrl || a.officialUrl)}" rel="nofollow noopener noreferrer" target="_blank">立刻前往${esc(a.name.replace(/\s+[A-Za-z]+$/, ""))}</a>`
+          )
+          .join("\n        ")}
+      </div>
       ${renderPager(filePath, prevRank, nextRank)}
     </div>
     <aside class="sidebar">
@@ -513,10 +518,9 @@ export function buildRankingsAndBrandPages(db) {
           <ul style="margin:0">${a.unverifiedFields.map((x) => `<li>${esc(x)}：<strong>尚未核实</strong></li>`).join("")}</ul>
         </div>
 
-        <h2>适合人群与参考来源</h2>
+        <h2>适合人群与官方入口</h2>
         <ul>${a.suitableFor.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        <p><strong>参考来源：</strong></p>
-        <ul>${a.sources.map((s) => `<li><a href="${esc(s)}" rel="nofollow noopener" target="_blank">${esc(s)}</a></li>`).join("")}</ul>
+        <p><strong>数据核对与官网直达：</strong> <a class="btn btn-primary btn-sm" href="${esc(affLink)}" rel="nofollow noopener noreferrer" target="_blank">立刻前往${esc(a.name.replace(/\s+[A-Za-z]+$/, ""))}</a></p>
 
         <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.25rem">
           <a class="btn btn-primary" href="${esc(rel(filePath, `review/${a.slug}/index.html`))}">阅读 ${esc(a.name)} 17 项深度评测</a>
@@ -746,7 +750,8 @@ export function buildRankingsAndBrandPages(db) {
           .join("、")} 放在一起对比，或查看 <a href="${esc(rel(filePath, "ranking/value/index.html"))}">性价比每 GB 排行榜</a>。</p>
 
         <h2>16. 数据来源</h2>
-        <ul>${a.sources.map((s) => `<li><a href="${esc(s)}" rel="nofollow noopener" target="_blank">${esc(s)}</a></li>`).join("")}</ul>
+        <p>以上套餐价格、流量配额与协议信息核对自公开官方渠道（核验日期：${esc(a.lastVerified)}）。</p>
+        <p><a class="btn btn-primary btn-sm" href="${esc(affLink)}" rel="nofollow noopener noreferrer" target="_blank">立刻前往${esc(a.name.replace(/\s+[A-Za-z]+$/, ""))}</a></p>
 
         <h2>17. 最后核验日期与未核实汇总</h2>
         <p>最后核对日期：<strong>${esc(a.lastVerified)}</strong>。尚未核实清单：${esc(a.unverifiedFields.join("；"))}。</p>
